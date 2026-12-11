@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>时境 · Atlas of Time</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="panel.css">
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="earth.jpg" as="image">
+</head>
+<body>
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <main>
+    <div id="stage" tabindex="0">
+      <canvas id="planet"></canvas>
+      <canvas id="detailMap" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></canvas>
+      <canvas id="overlay"></canvas>
+      <div id="places"></div>
+    </div>
+    <div id="shade"></div>
+    <img id="caravan" src="caravan.png" alt="">
+    <article>
+      <div class="era"><i></i><span id="era"></span></div>
+      <h1></h1>
+      <p id="description"></p>
+      <div class="actions">
+        <button id="tour" class="primary"></button>
+        <button id="detail"></button>
+        <button id="save" class="round" data-icon="bookmark"></button>
+      </div>
+      <section id="progress" hidden>
+        <div><strong></strong><button id="stop" data-icon="close"></button></div>
+        <input id="scrub" type="range" min="0" max="1000" value="0">
+      </section>
+    </article>
+    <aside>
+      <button id="layers" data-icon="layers"></button>
+      <div><button id="plus" data-icon="plus"></button><button id="minus" data-icon="minus"></button></div>
+      <span id="zoomValue"></span><button id="reset" data-icon="target"></button>
+    </aside>
+    <div id="options" hidden></div>
+    <div id="placeCard" hidden></div>
+    <div id="mapKey"><b></b><span></span></div>
+  </main>
+  <header>
+    <button id="brand">
+      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.45">
+        <circle cx="24" cy="24" r="17.8"/><ellipse cx="24" cy="24" rx="8.1" ry="17.8" transform="rotate(26 24 24)"/>
+        <path d="M8 17Q20 30 40 31M13 10Q22 21 42 23M6 25Q14 36 35 38"/>
+        <path d="M10 19C-12 41 15 38 33 25S49 4 36 10" stroke-width="2.05"/>
+        <path d="M34 1l1.5 5.5L41 8l-5.5 1.5L34 15l-1.5-5.5L27 8l5.5-1.5Z" fill="currentColor" stroke="none"/>
+      </svg>
+      <span>时境<small>ATLAS OF TIME</small></span>
+    </button>
+    <nav><button id="explore" class="active"></button><button id="history"></button><button id="favorites"></button></nav>
+    <div class="tools">
+      <button id="search" data-icon="search"></button>
+      <div class="language"><button id="zh">中文</button><button id="en">EN</button></div>
+      <button id="full" data-icon="expand"></button>
+    </div>
+  </header>
+  <section id="sidebar">
+    <div class="panelTitle"><strong id="panelLabel"></strong><button id="fold"></button></div>
+    <div class="filterLine"><button id="all"></button><button id="none"></button><button id="edit"></button></div>
+    <div id="filters"></div>
+    <input type="search" id="find" autocomplete="off">
+    <div id="count"></div>
+    <div id="results"></div>
+  </section>
+  <button id="catalog"></button>
+  <section id="epoch"><button id="older" data-icon="previous"></button><button id="snapshot"></button><button id="newer" data-icon="next"></button></section>
+  <footer>
+    <div class="controls">
+      <button id="previous" data-icon="previous"></button>
+      <button id="play" class="round" data-icon="play"></button>
+      <button id="next" data-icon="next"></button>
+    </div>
+    <div id="timeline">
+      <div id="ticks"></div>
+      <div id="rail"></div>
+      <div id="years"></div>
+      <div id="cursor"><span></span><i></i></div>
+      <input type="range" min="-3000" max="2000" step="1" id="year">
+    </div>
+    <button id="speed">1×</button>
+    <button id="info" data-icon="info"></button>
+  </footer>
+  <dialog>
+    <div class="modalHead"><h2></h2><button id="close" data-icon="close"></button></div>
+    <input type="search" id="query" autocomplete="off">
+    <section id="content"></section>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
