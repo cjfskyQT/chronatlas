@@ -3,6 +3,10 @@ import * as THREE from "./three.js";
 const RAD = Math.PI / 180;
 const MAX_CACHE = 256;
 const MAX_INFLIGHT = 20;
+const MERC_LIMIT = 85.051128;
+
+const mercY = deg => Math.asinh(Math.tan(THREE.MathUtils.clamp(deg, -MERC_LIMIT, MERC_LIMIT) * RAD));
+const wrapLon = d => ((d % 360) + 540) % 360 - 180;
 
 const SOURCES = {
   imagery: (z, x, y) => `https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${y}/${x}`,
@@ -49,6 +53,39 @@ const FRAG = `
   }
 `;
 
+const FLAT_VERT = `
+  varying vec2 vUv;
+  void main() {
+    vUv = uv;
+    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+  }
+`;
+
+const FLAT_FRAG = `
+  varying vec2 vUv;
+  uniform sampler2D map;
+  uniform float opacity;
+  uniform float grid;
+  uniform float isRelief;
+  uniform vec4 tileBounds; // lon0Deg, lon1Deg, mercYBottom, mercYTop
+  void main() {
+    vec3 base = texture2D(map, vUv).rgb;
+    vec3 color = isRelief > 0.5
+      ? mix(base, base * vec3(0.95, 0.89, 0.76), 0.42) * 0.96
+      : base * 0.96;
+    color += vec3(0.004, 0.016, 0.032);
+    if (grid > 0.5) {
+      float lonDeg = mix(tileBounds.x, tileBounds.y, vUv.x);
+      float mY = mix(tileBounds.z, tileBounds.w, vUv.y);
+      float latDeg = degrees(2.0 * atan(exp(mY)) - 1.57079632679);
+      vec2 coords = vec2(lonDeg / 15.0, latDeg / 15.0);
+      vec2 g = abs(fract(coords - 0.5) - 0.5) / max(fwidth(coords), vec2(0.0001));
+      color += 0.13 * vec3(0.7, 0.85, 1.0) * (1.0 - min(min(g.x, g.y), 1.0));
+    }
+    gl_FragColor = vec4(color, opacity);
+  }
+`;
+
 function posOnSphere(lonDeg, latDeg, r) {
   const lon = lonDeg * RAD;
   const lat = latDeg * RAD;
@@ -73,8 +110,8 @@ function buildPatchGeometry(z, tx, ty) {
 
   for (let iy = 0; iy <= seg; iy++) {
     const vFrac = iy / seg;
-    const mercY = Math.PI * (1 - 2 * (ty + vFrac) / n);
-    const latDeg = Math.atan(Math.sinh(mercY)) / RAD;
+    const mercYVal = Math.PI * (1 - 2 * (ty + vFrac) / n);
+    const latDeg = Math.atan(Math.sinh(mercYVal)) / RAD;
     for (let ix = 0; ix <= seg; ix++) {
       const uFrac = ix / seg;
       const lonDeg = ((tx + uFrac) / n) * 360 - 180;
@@ -115,7 +152,7 @@ function buildPatchGeometry(z, tx, ty) {
 
 function lonLatToTile(lonDeg, latDeg, z) {
   const n = 1 << z;
-  const clampedLat = THREE.MathUtils.clamp(latDeg, -85.051128, 85.051128);
+  const clampedLat = THREE.MathUtils.clamp(latDeg, -MERC_LIMIT, MERC_LIMIT);
   const latRad = clampedLat * RAD;
   const wrappedLon = ((lonDeg + 180) % 360 + 360) % 360;
   const tx = Math.min(n - 1, Math.max(0, Math.floor((wrappedLon / 360) * n)));
@@ -126,20 +163,57 @@ function lonLatToTile(lonDeg, latDeg, z) {
   return [tx, ty];
 }
 
-export function createTileLayer(world, getMaxAnisotropy, onTileLoaded) {
+export function createTileLayer(world, getMaxAnisotropy, onTileLoaded, flatParent = null) {
   const group = new THREE.Group();
   world.add(group);
+
+  const flatGroup = flatParent ? new THREE.Group() : null;
+  if (flatParent && flatGroup) flatParent.add(flatGroup);
+  const unitPlane = flatGroup ? new THREE.PlaneGeometry(1, 1) : null;
 
   const cache = new Map();
   const inflight = new Map();
   const queue = [];
   let stamp = 0;
 
+  function ensureFlatMesh(entry) {
+    if (!flatGroup || entry.flatMesh) return entry.flatMesh;
+    const n = 1 << entry.z;
+    const lon0 = (entry.x / n) * 360 - 180;
+    const lon1 = ((entry.x + 1) / n) * 360 - 180;
+    const myTop = Math.PI * (1 - 2 * entry.y / n);
+    const myBot = Math.PI * (1 - 2 * (entry.y + 1) / n);
+    const mat = new THREE.ShaderMaterial({
+      uniforms: {
+        map: { value: entry.texture },
+        opacity: { value: 1 },
+        grid: { value: 0 },
+        isRelief: { value: entry.style === "relief" ? 1 : 0 },
+        tileBounds: { value: new THREE.Vector4(lon0, lon1, myBot, myTop) }
+      },
+      vertexShader: FLAT_VERT,
+      fragmentShader: FLAT_FRAG,
+      transparent: true,
+      depthWrite: false,
+      depthTest: false
+    });
+    const mesh = new THREE.Mesh(unitPlane, mat);
+    mesh.renderOrder = entry.z;
+    mesh.visible = false;
+    flatGroup.add(mesh);
+    entry.flatMesh = mesh;
+    return mesh;
+  }
+
   function disposeEntry(entry) {
     if (entry.mesh) {
       group.remove(entry.mesh);
       entry.mesh.geometry.dispose();
       entry.mesh.material.dispose();
+    }
+    if (entry.flatMesh && flatGroup) {
+      flatGroup.remove(entry.flatMesh);
+      entry.flatMesh.material.dispose();
     }
     if (entry.texture) entry.texture.dispose();
   }
@@ -149,7 +223,7 @@ export function createTileLayer(world, getMaxAnisotropy, onTileLoaded) {
       let oldestKey = null;
       let oldestStamp = Infinity;
       for (const [k, v] of cache) {
-        if (!v.mesh?.visible && v.lastUsed < oldestStamp) {
+        if (!v.mesh?.visible && !v.flatMesh?.visible && v.lastUsed < oldestStamp) {
           oldestStamp = v.lastUsed;
           oldestKey = k;
         }
@@ -240,6 +314,7 @@ export function createTileLayer(world, getMaxAnisotropy, onTileLoaded) {
             y: job.y,
             texture: tex,
             mesh,
+            flatMesh: null,
             lastUsed: stamp
           });
           evictIfNeeded();
@@ -266,11 +341,29 @@ export function createTileLayer(world, getMaxAnisotropy, onTileLoaded) {
     return null;
   }
 
-  function update({ zoom, lon, lat, radius, cx, cy, w, h, invQuat, enabled, relief, grid }) {
-    stamp++;
+  function hideAll() {
     for (const entry of cache.values()) {
       if (entry.mesh) entry.mesh.visible = false;
+      if (entry.flatMesh) entry.flatMesh.visible = false;
     }
+  }
+
+  function pruneInflightAndQueue(style, targetZ) {
+    for (const [k, rec] of inflight) {
+      if (rec.style !== style || rec.z > targetZ || rec.z < targetZ - 1) {
+        rec.controller.abort();
+        inflight.delete(k);
+      }
+    }
+    for (let i = queue.length - 1; i >= 0; i--) {
+      if (queue[i].style !== style || queue[i].z !== targetZ) queue.splice(i, 1);
+    }
+  }
+
+  function update({ zoom, lon, lat, radius, cx, cy, w, h, invQuat, enabled, relief, grid }) {
+    stamp++;
+    hideAll();
+    if (flatGroup) flatGroup.visible = false;
     if (!enabled || zoom < 1.65) {
       group.visible = false;
       queue.length = 0;
@@ -331,16 +424,7 @@ export function createTileLayer(world, getMaxAnisotropy, onTileLoaded) {
       }
     }
 
-    // Abort stale in-flight fetches and prune queue for other styles or far zooms
-    for (const [k, rec] of inflight) {
-      if (rec.style !== style || rec.z > targetZ || rec.z < targetZ - 1) {
-        rec.controller.abort();
-        inflight.delete(k);
-      }
-    }
-    for (let i = queue.length - 1; i >= 0; i--) {
-      if (queue[i].style !== style || queue[i].z !== targetZ) queue.splice(i, 1);
-    }
+    pruneInflightAndQueue(style, targetZ);
 
     group.visible = true;
     const tiles = [...needed.values()].sort((a, b) => a.dist - b.dist);
@@ -351,7 +435,6 @@ export function createTileLayer(world, getMaxAnisotropy, onTileLoaded) {
         loaded.mesh.material.uniforms.opacity.value = fade;
         loaded.mesh.material.uniforms.grid.value = grid;
       } else {
-        // Keep already-loaded parent tile visible underneath while child loads
         for (let pz = targetZ - 1; pz >= 3; pz--) {
           const shift = targetZ - pz;
           const pKey = `${style}/${pz}/${t.x >> shift}/${t.y >> shift}`;
@@ -371,6 +454,99 @@ export function createTileLayer(world, getMaxAnisotropy, onTileLoaded) {
     pumpQueue();
   }
 
+  function placeFlatMesh(entry, lon, centerMy, scale2D, cx, cy, h, fade, grid) {
+    const mesh = ensureFlatMesh(entry);
+    if (!mesh) return;
+    const n = 1 << entry.z;
+    const tileLonCenter = ((entry.x + 0.5) / n) * 360 - 180;
+    const myTop = Math.PI * (1 - 2 * entry.y / n);
+    const myBot = Math.PI * (1 - 2 * (entry.y + 1) / n);
+    const tileMyCenter = 0.5 * (myTop + myBot);
+    const screenX = cx + wrapLon(tileLonCenter - lon) * RAD * scale2D;
+    const screenY = cy - (tileMyCenter - centerMy) * scale2D;
+    const tileW = (2 * Math.PI / n) * scale2D;
+    const tileH = (myTop - myBot) * scale2D;
+    mesh.position.set(screenX, h - screenY, 0.1 + entry.z * 0.05);
+    mesh.scale.set(tileW + 0.6, tileH + 0.6, 1);
+    mesh.visible = true;
+    mesh.material.uniforms.opacity.value = fade;
+    mesh.material.uniforms.grid.value = grid;
+  }
+
+  function update2D({ zoom, lon, lat, scale2D, cx, cy, w, h, enabled, relief, grid }) {
+    stamp++;
+    hideAll();
+    group.visible = false;
+    if (!flatGroup || !enabled || zoom < 1.35) {
+      if (flatGroup) flatGroup.visible = false;
+      queue.length = 0;
+      return;
+    }
+
+    const style = relief ? "relief" : "imagery";
+    const fade = THREE.MathUtils.clamp((zoom - 1.35) / 0.55, 0, 1);
+    const targetZ = THREE.MathUtils.clamp(
+      Math.round(Math.log2((2 * Math.PI * scale2D) / 256) + 0.35),
+      3,
+      10
+    );
+    const n = 1 << targetZ;
+    const centerMy = mercY(lat);
+
+    const myTop = Math.min(Math.PI, centerMy + (cy + 32) / scale2D);
+    const myBot = Math.max(-Math.PI, centerMy - (h - cy + 32) / scale2D);
+    const tyMin = THREE.MathUtils.clamp(Math.floor(((1 - myTop / Math.PI) / 2) * n), 0, n - 1);
+    const tyMax = THREE.MathUtils.clamp(Math.floor(((1 - myBot / Math.PI) / 2) * n), 0, n - 1);
+
+    const halfLonDeg = Math.min(179, ((Math.max(cx, w - cx) + 48) / (scale2D * RAD)));
+    const lonLeft = lon - Math.min(179, (cx + 48) / (scale2D * RAD));
+    const lonRight = lon + Math.min(179, (w - cx + 48) / (scale2D * RAD));
+    const txStart = Math.floor(((lonLeft + 180) / 360) * n);
+    const txEnd = Math.floor(((lonRight + 180) / 360) * n);
+
+    const needed = new Map();
+    const maxCols = Math.min(n, txEnd - txStart + 1);
+    for (let ty = tyMin; ty <= tyMax; ty++) {
+      const myC = Math.PI * (1 - 2 * (ty + 0.5) / n);
+      const sy = cy - (myC - centerMy) * scale2D;
+      for (let i = 0; i < maxCols; i++) {
+        const tx = ((txStart + i) % n + n) % n;
+        const id = `${tx},${ty}`;
+        if (needed.has(id)) continue;
+        const tLon = ((tx + 0.5) / n) * 360 - 180;
+        const dLon = wrapLon(tLon - lon);
+        if (Math.abs(dLon) > halfLonDeg + 360 / n) continue;
+        const sx = cx + dLon * RAD * scale2D;
+        needed.set(id, { x: tx, y: ty, dist: Math.hypot(sx - cx, sy - cy) });
+      }
+    }
+
+    pruneInflightAndQueue(style, targetZ);
+
+    flatGroup.visible = true;
+    const tiles = [...needed.values()].sort((a, b) => a.dist - b.dist);
+    for (const t of tiles) {
+      const loaded = requestTile(style, targetZ, t.x, t.y, t.dist);
+      if (loaded) {
+        placeFlatMesh(loaded, lon, centerMy, scale2D, cx, cy, h, fade, grid);
+      } else {
+        for (let pz = targetZ - 1; pz >= 3; pz--) {
+          const shift = targetZ - pz;
+          const pKey = `${style}/${pz}/${t.x >> shift}/${t.y >> shift}`;
+          const parent = cache.get(pKey);
+          if (parent) {
+            parent.lastUsed = stamp;
+            placeFlatMesh(parent, lon, centerMy, scale2D, cx, cy, h, fade, grid);
+            break;
+          }
+        }
+      }
+    }
+
+    queue.sort((a, b) => a.priority - b.priority);
+    pumpQueue();
+  }
+
   function dispose() {
     queue.length = 0;
     for (const rec of inflight.values()) rec.controller.abort();
@@ -378,7 +554,9 @@ export function createTileLayer(world, getMaxAnisotropy, onTileLoaded) {
     for (const entry of cache.values()) disposeEntry(entry);
     cache.clear();
     world.remove(group);
+    if (flatParent && flatGroup) flatParent.remove(flatGroup);
+    if (unitPlane) unitPlane.dispose();
   }
 
-  return { update, dispose };
+  return { update, update2D, dispose };
 }

@@ -1,0 +1,64 @@
+{
+  "version": 2,
+  "events": [
+    {
+      "id": "event-Wuchang_Uprising",
+      "type": "revolution",
+      "year": 1911,
+      "zh": "武昌起义",
+      "en": "Wuchang Uprising",
+      "summary": "十月十日，武昌起义爆发，各省相继响应，清朝统治走向终结。",
+      "description": "The October 10 uprising triggered a wave of provincial revolts that brought Qing rule to an end.",
+      "lon": 114.3,
+      "lat": 30.55,
+      "place": "武昌",
+      "location": "Wuchang",
+      "region": "east-asia",
+      "calendar": "gregorian",
+      "reviewStatus": "sourced",
+      "date": "1911-10-10",
+      "datePrecision": "day",
+      "geoPrecision": "city",
+      "polityIds": [
+        "china-qing"
+      ],
+      "sources": [
+        {
+          "title": "Office of the Historian · The Chinese Revolution of 1911",
+          "url": "https://history.state.gov/milestones/1899-1913/chinese-rev",
+          "retrieved": "2026-12-12"
+        },
+        {
+          "title": "Foreign Relations of the United States · 1915, Document 43",
+          "url": "https://history.state.gov/historicaldocuments/frus1915/d43",
+          "retrieved": "2026-12-12"
+        }
+      ],
+      "detail": {
+        "backgroundZh": "清末立宪改革推进缓慢，铁路国有化引发的抗议加剧了地方与朝廷的冲突。",
+        "backgroundEn": "Slow constitutional reform and opposition to railway nationalization aggravated tensions between the provinces and the Qing court.",
+        "processZh": "武昌新军起义后，多个省份相继宣布脱离清廷。革命派代表在南京筹组临时政府。",
+        "processEn": "Following the revolt in Wuchang, provinces broke with the court. Revolutionary delegates organized a provisional government in Nanjing.",
+        "impactZh": "清帝于次年二月退位，延续两千多年的帝制结束。",
+        "impactEn": "The Qing emperor abdicated the following February, ending more than two millennia of imperial rule."
+      },
+      "phases": [
+        {
+          "date": "1911-10-10",
+          "zh": "武昌起义",
+          "en": "Wuchang Uprising"
+        },
+        {
+          "date": "1912-01-01",
+          "zh": "南京临时政府成立",
+          "en": "Provisional government in Nanjing"
+        },
+        {
+          "date": "1912-02-12",
+          "zh": "清帝退位",
+          "en": "Abdication of the Qing emperor"
+        }
+      ]
+    }
+  ]
+}

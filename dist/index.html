@@ -6,6 +6,7 @@
   <title>时境 · Atlas of Time</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="panel.css">
+  <link rel="stylesheet" href="inspector.css">
   <link rel="icon" href="data:,">
   <link rel="preload" href="earth.jpg" as="image">
 </head>
@@ -40,7 +41,11 @@
       <span id="zoomValue"></span><button id="reset" data-icon="target"></button>
     </aside>
     <div id="options" hidden></div>
-    <div id="placeCard" hidden></div>
+    <section id="inspector" hidden aria-live="polite">
+      <div class="profileHead"><span id="profileKind"></span><button id="collapseProfile" data-icon="minus"></button><button id="closeProfile" data-icon="close"></button></div>
+      <h2 id="profileName"></h2>
+      <div id="profileTabs"></div><div id="profileBody"></div>
+    </section>
     <div id="mapKey"><b></b><span></span></div>
     <div id="scaleBar" aria-hidden="true"><span></span><i></i></div>
   </main>
@@ -71,6 +76,13 @@
   </section>
   <button id="catalog"></button>
   <section id="epoch"><button id="older" data-icon="previous"></button><button id="snapshot"></button><button id="newer" data-icon="next"></button></section>
+  <section id="dateTools">
+    <button id="viewMode"></button>
+    <button id="dateBack" data-icon="previous"></button>
+    <button id="stepSize" aria-expanded="false"></button>
+    <button id="dateNext" data-icon="next"></button>
+    <div id="stepMenu" hidden></div>
+  </section>
   <footer>
     <div class="controls">
       <button id="previous" data-icon="previous"></button>

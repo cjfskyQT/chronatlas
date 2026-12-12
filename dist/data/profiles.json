@@ -1,0 +1,76 @@
+{
+  "polities": {
+    "Qing Empire": {
+      "aliases": [
+        "Manchu Empire"
+      ],
+      "id": "china-qing",
+      "span": [
+        1644,
+        1912
+      ],
+      "note": [
+        "以北京为都的统治时期。康熙、雍正、乾隆三朝相继执政。",
+        "The period of Qing rule from Beijing included the successive reigns of Kangxi, Yongzheng and Qianlong."
+      ],
+      "sources": [
+        {
+          "title": "Columbia University · China, Timeline of Historical Periods",
+          "url": "https://afe.easia.columbia.edu/timelines/china_timeline.htm",
+          "retrieved": "2026-12-12"
+        },
+        {
+          "title": "Office of the Historian · The Chinese Revolution of 1911",
+          "url": "https://history.state.gov/milestones/1899-1913/chinese-rev",
+          "retrieved": "2026-12-12"
+        },
+        {
+          "title": "Foreign Relations of the United States · 1915, Document 43",
+          "url": "https://history.state.gov/historicaldocuments/frus1915/d43",
+          "retrieved": "2026-12-12"
+        },
+        {
+          "title": "Smithsonian · Qing dynasty",
+          "url": "https://asia.si.edu/education/educator-resources/teaching-china-with-the-smithsonian/explore-by-dynasty/qing-dynasty/",
+          "retrieved": "2026-12-12"
+        }
+      ]
+    },
+    "Ming Empire": {
+      "aliases": [
+        "Ming Chinese Empire"
+      ],
+      "id": "china-ming",
+      "span": [
+        1368,
+        1644
+      ],
+      "note": [
+        "明代先后以南京、北京为都。",
+        "The Ming court governed first from Nanjing and later from Beijing."
+      ],
+      "sources": [
+        {
+          "title": "Columbia University · China, Timeline of Historical Periods",
+          "url": "https://afe.easia.columbia.edu/timelines/china_timeline.htm",
+          "retrieved": "2026-12-12"
+        }
+      ]
+    }
+  },
+  "cities": {
+    "Beijing": {
+      "aliases": [
+        "大都（元代）",
+        "Dadu under the Yuan"
+      ],
+      "sources": [
+        {
+          "title": "Columbia University · China, Timeline of Historical Periods",
+          "url": "https://afe.easia.columbia.edu/timelines/china_timeline.htm",
+          "retrieved": "2026-12-12"
+        }
+      ]
+    }
+  }
+}

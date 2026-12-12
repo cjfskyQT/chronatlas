@@ -1,0 +1,82 @@
+{
+  "version": 2,
+  "packs": [
+    "packs/americas-oceania.json",
+    "packs/east-asia.json"
+  ],
+  "summaries": {
+    "packs/americas-oceania.json": {
+      "version": 2,
+      "events": [
+        {
+          "id": "event-Haitian_Declaration_of_Independence",
+          "type": "state",
+          "year": 1804,
+          "zh": "海地独立",
+          "en": "Haitian Independence",
+          "summary": "海地在戈纳伊夫宣布独立，结束法国殖民统治。",
+          "description": "Haiti declared independence at Gonaïves, ending French colonial rule.",
+          "lon": -72.69,
+          "lat": 19.45,
+          "place": "戈纳伊夫",
+          "location": "Gonaïves",
+          "region": "mesoamerica-caribbean",
+          "calendar": "gregorian",
+          "reviewStatus": "sourced",
+          "date": "1804-01-01",
+          "datePrecision": "day",
+          "geoPrecision": "city",
+          "source": "https://today.duke.edu/showcase/haitideclaration/declarationstext.html"
+        },
+        {
+          "id": "event-Haitian_Revolution",
+          "type": "revolution",
+          "year": 1791,
+          "zh": "海地革命爆发",
+          "en": "Haitian Revolution",
+          "summary": "北部种植园的被奴役者发动起义。长期斗争最终促成海地在 1804 年独立。",
+          "description": "Enslaved people rose on northern plantations. The long struggle culminated in Haitian independence in 1804.",
+          "lon": -72.2,
+          "lat": 19.7,
+          "place": "圣多明各北部",
+          "location": "Northern Saint-Domingue",
+          "region": "mesoamerica-caribbean",
+          "calendar": "gregorian",
+          "reviewStatus": "sourced",
+          "date": "1791-08",
+          "datePrecision": "month",
+          "geoPrecision": "region",
+          "source": "https://history.state.gov/milestones/1784-1800/haitian-rev"
+        }
+      ]
+    },
+    "packs/east-asia.json": {
+      "version": 2,
+      "events": [
+        {
+          "id": "event-Wuchang_Uprising",
+          "type": "revolution",
+          "year": 1911,
+          "zh": "武昌起义",
+          "en": "Wuchang Uprising",
+          "summary": "十月十日，武昌起义爆发，各省相继响应，清朝统治走向终结。",
+          "description": "The October 10 uprising triggered a wave of provincial revolts that brought Qing rule to an end.",
+          "lon": 114.3,
+          "lat": 30.55,
+          "place": "武昌",
+          "location": "Wuchang",
+          "region": "east-asia",
+          "calendar": "gregorian",
+          "reviewStatus": "sourced",
+          "date": "1911-10-10",
+          "datePrecision": "day",
+          "geoPrecision": "city",
+          "polityIds": [
+            "china-qing"
+          ],
+          "source": "https://history.state.gov/milestones/1899-1913/chinese-rev"
+        }
+      ]
+    }
+  }
+}

@@ -1,4 +1,6 @@
-import {events,categories,editor} from "./library.js";
+import {parseDate,encodeDate,displayDate,stepDate} from "./calendar.js";
+import {createInspector} from "./inspector.js";
+import {events,categories,editor,packError} from "./library.js";
 import {drawTerritories,nearest} from "./territory.js";
 import {years} from "./maps/years.js";
 let fullList=events(),routes=fullList;
@@ -49,6 +51,112 @@ let playing=false,touring=false,fraction=0,auto=false,focused=-1;
 let toastTimer,lastTime=0;
 const t=(zh,en)=>language?en:zh;
 const word=key=>text[key][language];
+let currentDate=parseDate(year);
+let unit="1";
+const units=[["100","100 年","100 yr"],["10","10 年","10 yr"],["1","1 年","1 yr"],["month","1 月","1 mo"],["day","1 日","1 day"]];
+function projectionLabel(){
+  const flat=globe.viewMode()==="2d";
+  $("viewMode").setAttribute("aria-pressed",flat);
+  $("viewMode").dataset.mode=globe.viewMode();
+  $("viewMode").textContent=flat?"3D":"2D";
+  describe("viewMode",flat?t("切换到三维地球","Switch to 3D globe"):t("切换到平面地图","Switch to 2D map"));
+  describe("stage",flat?t("二维地图，拖动或用方向键平移","2D map. Drag or use arrow keys to pan."):word("stage"));
+}
+$("viewMode").onclick=()=>{
+  localStorage.setItem("atlas.viewMode",globe.toggleViewMode());
+  projectionLabel();
+  writeHash();
+};
+function dateTools(){
+  projectionLabel();
+  const menu=$("stepMenu");
+  menu.replaceChildren();
+  for(const [value,zh,en] of units){
+    const button=document.createElement("button");
+    button.textContent=t(zh,en);
+    if(unit===value)$("stepSize").textContent=button.textContent;
+    button.setAttribute("aria-pressed",unit===value);
+    button.onclick=()=>{unit=value;toggleSteps(false);dateTools()};
+    menu.append(button);
+  }
+  describe("stepSize",t("选择日期步长","Date interval"));
+  describe("dateBack",t("往前推 ","Earlier by ")+$("stepSize").textContent);
+  describe("dateNext",t("往后推 ","Later by ")+$("stepSize").textContent);
+}
+function toggleSteps(open){
+  $("stepMenu").hidden=!open;
+  $("stepSize").setAttribute("aria-expanded",open);
+}
+$("stepSize").onclick=()=>toggleSteps($("stepMenu").hidden);
+document.addEventListener("click",event=>{
+  if(!event.target.closest("#dateTools"))toggleSteps(false);
+});
+function step(direction){
+  toggleSteps(false);
+  enterHistory(stepDate(currentDate,unit,direction));
+}
+$("dateBack").onclick=()=>step(-1);
+$("dateNext").onclick=()=>step(1);
+function visit(id, showDetails=true){
+  const event=fullList.find(e=>e.id===id);
+  if(!event)return;
+  if(!routes.some(e=>e.id===id)){
+    active.add(event.type);
+    $("find").value="";
+    filter();
+    renderPanel();
+  }
+  select(routes.findIndex(e=>e.id===id));
+  if(showDetails)inspector.show("event",id);
+}
+const inspector=createInspector({
+  t,lang:()=>language,all:()=>fullList,year:()=>year,visit,move:globe.look,
+  jump:value=>enterHistory(parseDate(value),false,true),mapSources:openMapSources
+});
+function inspect(type,id){
+  manual();
+  stopHistory();
+  $("options").hidden=true;
+  inspector.show(type,id);
+}
+function writeHash(){
+  const [lon,lat,z]=globe.view();
+  const state=new URLSearchParams({
+    date:encodeDate(currentDate),lon:lon.toFixed(5),lat:lat.toFixed(5),z:z.toFixed(3),
+    lang:language?"en":"zh"
+  });
+  if(!historyMode)state.set("event",current.id);
+  const chosen=inspector.selected;
+  if(chosen){
+    state.set(chosen.type==="event"?"detail":chosen.type,chosen.id);
+    if(chosen.tab)state.set("tab",chosen.tab);
+  }
+
+  if(globe.viewMode()==="2d")state.set("view","2d");
+  const hash="#"+state;
+  if(hash!==location.hash)history.replaceState(null,"",hash);
+}
+function readHash(){
+  const state=new URLSearchParams(location.hash.slice(1));
+  if(!state.has("date")&&!state.has("event"))return;
+  inspector.close();
+  if(state.has("lang"))language=Number(state.get("lang")==="en");
+  globe.setViewMode(state.get("view"));
+  const id=state.get("event");
+  const dateValue=parseDate(state.get("date"));
+  if(id && fullList.some(e=>e.id===id)){
+    visit(id,false);
+  }else if(dateValue)enterHistory(dateValue);
+  localize();
+  const view=["lon","lat","z"].map(k=>state.has(k)?Number(state.get(k)):NaN);
+  if(view.every(Number.isFinite) && Math.abs(view[0])<=180 && Math.abs(view[1])<=90)globe.look(...view);
+  if(state.has("detail")){
+    const tab=Number(state.get("tab"));
+    inspector.show("event",state.get("detail"),[0,1,2,3].includes(tab)?tab:0);
+  }else if(state.has("city"))inspector.show("city",state.get("city"));
+  else if(state.has("region"))inspector.show("region",state.get("region"));
+}
+window.addEventListener("hashchange",readHash);
 const date=value=>language?Math.abs(value)+(value<0?" BCE":" CE"):(value<0?"公元前 ":"公元 ")+Math.abs(value)+" 年";
 function describe(id,label){
   $(id).title=label;$(id).setAttribute("aria-label",label);
@@ -68,7 +176,10 @@ function timeline(){
   $("timeline").style.setProperty("--at",at+"%");
   $("year").value=year;$("year").setAttribute("aria-valuetext",date(year));
   const badge=$("cursor").querySelector("span");
-  badge.textContent=date(year);
+  badge.textContent=displayDate(currentDate,language);
+  $("year").setAttribute("aria-valuetext",badge.textContent);
+  $("dateBack").disabled=stepDate(currentDate,unit,-1)===currentDate;
+  $("dateNext").disabled=stepDate(currentDate,unit,1)===currentDate;
   badge.style.transform="translateX("+(-50+Math.max(0,10-at)*3-Math.max(0,at-90)*3)+"%)";
 }
 function ticks(){
@@ -90,7 +201,7 @@ function playback(){
 function hero(){
   document.querySelector("article").hidden=historyMode||!routes.length;
   $("mapKey").hidden=historyMode||!routes.length||!globe.layers.route;
-  $("era").textContent=current.tag[language]+"  ·  "+date(current.year);
+  $("era").textContent=current.tag[language]+"  ·  "+displayDate(parseDate(current.record?.date||current.year),language);
   const title=document.querySelector("h1");
   title.textContent=current.title[language];title.classList.toggle("long",title.textContent.length>(language?15:5));
   $("description").textContent=current.description[language];
@@ -122,21 +233,17 @@ function localize(){
   $("query").placeholder=t("搜索事件、地点或年份","Search events, places or years");
   $("query").setAttribute("aria-label",$("query").placeholder);
   options();ticks();hero();globe.language(language);renderPanel();updateMap();
-  if(focused>=0)placeCard(focused);
+  dateTools();inspector.refresh();
   if(touring)progressLabel();
 }
 function clearPlace(){
-  focused=-1;$("placeCard").hidden=true;globe.clear();
-}
-function placeCard(idx){
-  const [x,y,zh,en]=current.points[idx];
-  const card=$("placeCard");card.hidden=false;
-  card.innerHTML='<button aria-label="'+word("close")+'">'+icon("close")+'</button><strong>'+escapeText(t(zh,en))+'</strong><span>'+escapeText(current.title[language])+" · "+date(current.year)+'</span><span>'+Math.abs(y).toFixed(2)+"° "+(y<0?"S":"N")+" &nbsp; "+Math.abs(x).toFixed(2)+"° "+(x<0?"W":"E")+'</span>';
-  card.querySelector("button").onclick=clearPlace;
+  focused=-1;globe.clear();
 }
 function showPlace(idx){
   if(touring)endTour(false);
-  focused=idx;globe.focus(idx);placeCard(idx);$("options").hidden=true;
+  inspect("city",current.points[idx].slice(0,2).join(","));
+  focused=idx;
+  globe.focus(idx);
 }
 function endTour(reset=true){
   playing=touring=auto=false;fraction=0;globe.end();clearPlace();playback();
@@ -144,9 +251,12 @@ function endTour(reset=true){
 }
 function select(i,keepYear=false,near=false){
   if(!routes.length)return;
-  stopHistory();historyMode=false;
+  inspector.close();stopHistory();historyMode=false;
   endTour(false);index=(i+routes.length)%routes.length;current=routes[index];
-  if(!keepYear)year=current.year;
+  if(!keepYear){
+    year=current.year;
+    currentDate=parseDate(current.record?.date||year);
+  }
   globe.route(current,language,near);hero();$("options").hidden=true;updateMap();highlight();
 }
 function progressLabel(){
@@ -156,6 +266,7 @@ function progressLabel(){
   $("scrub").value=Math.round(fraction*1000);
 }
 function start(sequence){
+  inspector.close();
   if(playing){playing=false;playback();return}
   if(!touring){auto=sequence;year=current.year;timeline()}
   clearPlace();touring=playing=true;lastTime=performance.now();
@@ -175,7 +286,10 @@ function tick(now){
   requestAnimationFrame(tick);
 }
 function manual(){if(playing){playing=false;playback()}clearPlace()}
-globe.setup(showPlace,manual,name=>toast(name?name+" · "+date(mapYear):t("该区域暂无标注","No mapped region here")));
+globe.setup(showPlace,manual,name=>{
+  if(name)inspect("region",name);
+  else toast(t("该区域暂无标注","No mapped region here"));
+},city=>inspect("city",city.slice(0,2).join(",")));
 $("tour").onclick=()=>start(false);
 $("play").onclick=()=>historyMode?playHistory():start(true);
 $("stop").onclick=()=>endTour();
@@ -236,16 +350,12 @@ function list(mode){
 }
 function link(url,label){return '<a target="_blank" rel="noopener noreferrer" href="'+escapeText(url)+'">'+label+'</a>'}
 function open(mode){
+  if(mode==="detail")return inspect("event",current.id);
   manual();$("options").hidden=true;
-  dialog.querySelector("h2").textContent=mode==="detail"?current.title[language]:word(mode);
+  dialog.querySelector("h2").textContent=word(mode);
   $("query").hidden=!["search","catalog"].includes(mode);$("query").value="";
   const content=$("content");content.replaceChildren();
-  if(mode==="edit"){editor(content,t,refreshLibrary)}else if(mode==="detail"){
-    content.innerHTML="<p>"+date(current.year)+" · "+current.tag[language]+"</p><p>"+escapeText((current.note||current.description)[language])+"</p>"+link(current.source,t("查看历史资料","Historical source"));
-    current.points.forEach(([x,y,zh,en],idx)=>{
-      if(zh)row(t("定位","Locate"),t(zh,en),t(en,zh),()=>showPlace(idx));
-    });
-  }else if(mode==="info"){
+  if(mode==="edit"){editor(content,t,refreshLibrary)}else if(mode==="info"){
     content.innerHTML="<p>"+t("拖动地球旋转，滚轮或双指缩放，点击地名定位。左侧可多选分类。拖动时间轴进入疆域模式，地图采用最近的资料年份，底部播放键按资料年代演变。放大后点击圆点查看所选分类的跨年代事件。","Drag to rotate, scroll or pinch to zoom, and select a label to locate a place. Filter events on the left. Scrubbing opens territory mode using the nearest mapped year. Play steps through snapshots. Zoom in for event markers across all dates.")+"</p><p>"+
       t(`疆域层包含 ${years.length} 幅地图。边界为近似范围，虚线表示概略范围或地方治理。点右上角地图年份可查看该图的资料年代与说明。地表采用现代影像。`,`${years.length} snapshots show approximate extents. Dashed lines mark generalized outlines or local administration. Select the map year for its source dates and notes. The globe uses modern imagery.`)+"</p>"+
       link("https://github.com/aourednik/historical-basemaps","A. Ourednik · Historical Basemaps")+link("maps-license.txt","GPL-3.0")+link("maps/sources.json",t("地图版本","Map versions"))+link("https://science.nasa.gov/resource/blue-marble/","NASA Blue Marble")+link("https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9","Esri World Imagery / Relief")+link("https://github.com/vasturiano/three-globe/tree/master/example/img",t("地球纹理","Earth textures"))+link("https://www.naturalearthdata.com/","Natural Earth")+link("three-license.txt","Three.js");
@@ -260,7 +370,7 @@ $("close").onclick=()=>dialog.close();
 dialog.onclick=e=>{if(e.target===dialog&&e.clientX<dialog.getBoundingClientRect().left||e.target===dialog&&e.clientX>dialog.getBoundingClientRect().right)dialog.close()};
 document.addEventListener("keydown",e=>{
   if(dialog.open)return;
-  if(e.key==="Escape"){if(!$("options").hidden)$("options").hidden=true;else if(focused>=0)clearPlace();else endTour()}
+  if(e.key==="Escape"){if(inspector.selected)inspector.close();else if(!$("stepMenu").hidden)toggleSteps(false);else if(!$("options").hidden)$("options").hidden=true;else if(focused>=0)clearPlace();else endTour()}
   if(e.key==="/"&&!e.ctrlKey&&e.target.tagName!=="INPUT"){e.preventDefault();open("search")}
 });
 window.addEventListener("resize",ticks);
@@ -270,7 +380,9 @@ function escapeText(value){
 let snapshotSources;
 async function openMapSources(){
   manual();
+  if(mapYear!==nearest(year))await updateMap();
   const visible=mapYear;
+  if(visible!==nearest(year)){toast(t("地图仍在加载","Map is still loading"));return}
   const body=$("content");
   dialog.querySelector("h2").textContent=t("疆域资料","Territory sources")+" · "+date(visible);
   $("query").hidden=true;
@@ -309,10 +421,17 @@ function stopHistory(){
   clearInterval(historyTimer);historyTimer=null;
   $("play").innerHTML=icon("play");
 }
-function enterHistory(value,keepPlaying=false){
+function enterHistory(value,keepPlaying=false,keepProfile=false){
+  if(!keepProfile)inspector.close();
   if(!keepPlaying)stopHistory();
-  if(!historyMode){endTour(false);globe.empty()}
-  historyMode=true;year=value;
+  if(!historyMode){
+    const view=globe.view();
+    endTour(false);globe.empty();globe.look(...view);
+  }
+  historyMode=true;
+  currentDate=typeof value==="number"?parseDate(value):value;
+  year=currentDate.year;
+  if(keepProfile)inspector.refresh();
   if(!globe.layers.borders&&!globe.layers.cultures){globe.toggle("borders");options()}
   hero();highlight();updateMap();
   $("play").innerHTML=icon(historyTimer?"pause":"play");
@@ -350,10 +469,10 @@ function highlight(){
   const item=$("results").querySelector(".on");
   if(item)item.scrollIntoView({block:"nearest"});
   globe.markers(routes,historyMode?null:current.id,indices=>{
-    if(indices.length===1){select(indices[0],false,true);return}
+    if(indices.length===1){select(indices[0],false,true);inspect("event",current.id);return}
     manual();$("query").hidden=true;$("content").replaceChildren();
     dialog.querySelector("h2").textContent=t("附近事件","Nearby events");
-    for(const i of indices){const event=routes[i];row(date(event.year),event.title[language],event.tag[language],()=>select(i,false,true))}
+    for(const i of indices){const event=routes[i];row(date(event.year),event.title[language],event.tag[language],()=>{select(i,false,true);inspect("event",current.id)})}
     dialog.showModal();
   });
 }
@@ -368,7 +487,7 @@ function renderPanel(){
     const name=document.createElement("span"),count=document.createElement("small");
     label.className="filterRow";input.type="checkbox";input.checked=active.has(c.id);input.value=c.id;
     name.textContent=t(c.zh,c.en);label.title=name.textContent;
-    count.textContent=fullList.filter(r=>r.type===c.id).length;
+    count.textContent=fullList.filter(r=>r.groups.includes(c.id)).length;
     input.onchange=()=>{if(input.checked)active.add(c.id);else active.delete(c.id);filter()};
     label.append(input,name,count);$("filters").append(label);
   }
@@ -380,7 +499,7 @@ function results(){
   routes.forEach((r,i)=>{
     const button=document.createElement("button"),label=document.createElement("small");
     button.className="eventLink";button.dataset.id=r.id;
-    label.textContent=date(r.year);button.append(label,r.title[language]);
+    label.textContent=displayDate(parseDate(r.record?.date||r.year),language);button.append(label,r.title[language]);
     button.title=r.title[language];
     button.onclick=()=>{select(i);if(small.matches)fold(true)};
     $("results").append(button);
@@ -390,10 +509,10 @@ function results(){
 function filter(){
   localStorage.setItem("atlas.types",JSON.stringify([...active]));
   const q=$("find").value.trim().toLowerCase().replaceAll("’","'");
-  routes=fullList.filter(r=>active.has(r.type)&&[r.year,date(r.year),...r.title,...r.tag,...r.points.flatMap(p=>p.slice(2))].join(" ").toLowerCase().replaceAll("’","'").includes(q));
+  routes=fullList.filter(r=>r.groups.some(id=>active.has(id))&&[r.year,date(r.year),...r.title,...r.tag,...r.points.flatMap(p=>p.slice(2))].join(" ").toLowerCase().replaceAll("’","'").includes(q));
   const retained=routes.findIndex(r=>r.id===current.id);
   index=retained>=0?retained:routes.reduce((best,r,i)=>Math.abs(r.year-year)<Math.abs(routes[best].year-year)?i:best,0);
-  if(!routes.length)enterHistory(year);
+  if(!routes.length)enterHistory(currentDate);
   else if(!historyMode&&retained<0)select(index);
   else if(historyMode&&(routes.length===1||$("results").childElementCount===0))select(index);
   ticks();results();
@@ -402,16 +521,20 @@ function enableAll(){
   $("find").value="";categories().forEach(c=>active.add(c.id));filter();renderPanel();
 }
 function refreshLibrary(data){
-  fullList=events();data.types.forEach(c=>active.add(c.id));data.events.forEach(e=>active.add(e.type));
+  inspector.close();fullList=events();
+  for(const id of active)if(!categories().some(c=>c.id===id))active.delete(id);
+  data.types.forEach(c=>active.add(c.id));data.events.forEach(e=>active.add(e.type));
   $("find").value="";filter();renderPanel();
   const added=data.events.at(-1);
   if(added)select(routes.findIndex(r=>r.id===added.id));
+  else if(!historyMode && routes.length)select(index);
 }
 function init(){
+  if(localStorage.getItem("atlas.viewMode")==="2d")globe.setViewMode("2d");
   $("catalog").onclick=()=>fold(false);$("fold").onclick=()=>fold(true);
   $("find").oninput=filter;$("all").onclick=enableAll;
   $("none").onclick=()=>{active.clear();filter();renderPanel()};
-  $("history").onclick=()=>enterHistory(year);
+  $("history").onclick=()=>enterHistory(currentDate);
   $("older").onclick=()=>stepMap(-1);$("newer").onclick=()=>stepMap(1);
   $("snapshot").onclick=()=>{
     if(!globe.layers.borders&&!globe.layers.cultures){globe.toggle("borders");options();updateMap();return}
@@ -419,6 +542,8 @@ function init(){
     openMapSources();
   };
   small.onchange=()=>fold(small.matches);
-  select(index);filter();localize();globe.resize();requestAnimationFrame(tick);
+  select(index);filter();localize();globe.resize();readHash();requestAnimationFrame(tick);
+  setInterval(writeHash,300);
+  if(packError)toast(t("部分数据包未加载，请刷新","Some packs could not load. Reload to retry."));
 }
 init();

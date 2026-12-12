@@ -14,6 +14,8 @@ let previousYear,transitionStart=-Infinity;
 const motion=matchMedia("(prefers-reduced-motion: reduce)");
 const transitionDuration=360;
 for(const layer of [texture,previousTexture]){
+  layer.wrapS=THREE.RepeatWrapping;
+  layer.wrapT=THREE.ClampToEdgeWrapping;
   layer.minFilter=THREE.LinearMipmapLinearFilter;
   layer.magFilter=THREE.LinearFilter;
 }
@@ -30,7 +32,7 @@ let generation=0,regions=[],visibleYear;
 let showPolities=true,showCultures=false;
 let i18n={},aliasColor=new Map(),metaReady=false,metaPromise=null;
 
-function ensureMeta(){
+export function ensureMeta(){
   if(metaReady)return Promise.resolve();
   if(metaPromise)return metaPromise;
   metaPromise=Promise.all([
@@ -206,10 +208,26 @@ export function drawVectorTerritories(dc,w,h,project,pos,zoom,alpha,viewBox,onDe
   renderVectors(lookup.get(visibleYear),fine,dc,w,h,project,pos,zoom,alpha*mix,viewBox,oldKeys,transition?alpha*Math.sin(Math.PI*mix):0);
 }
 
+function traceFlatRing(dc,changed,highlight,unwrapped,shiftX){
+  let prevX=Infinity,prevY=Infinity,started=false;
+  for(let i=0;i<unwrapped.length;i++){
+    const x=unwrapped[i].x+shiftX,y=unwrapped[i].y;
+    if(!started){
+      dc.moveTo(x,y);if(highlight)changed.moveTo(x,y);prevX=x;prevY=y;started=true;
+    }else if(i===unwrapped.length-1||Math.abs(x-prevX)+Math.abs(y-prevY)>=0.75){
+      dc.lineTo(x,y);if(highlight)changed.lineTo(x,y);prevX=x;prevY=y;
+    }
+  }
+  if(started){dc.closePath();if(highlight)changed.closePath()}
+}
+
 function renderVectors(features,detail,dc,w,h,project,pos,zoom,alpha,viewBox,oldKeys,accent=0){
   if(!features)return;
   const scale=detail?0.001:0.01;
   const margin=80;
+  const is2D=Boolean(viewBox?.is2D);
+  const wrapPx=viewBox?.wrapPx||0;
+  const halfWrap=wrapPx*0.5;
 
   dc.save();
   dc.lineJoin="round";
@@ -229,6 +247,35 @@ function renderVectors(features,detail,dc,w,h,project,pos,zoom,alpha,viewBox,old
     const changed=new Path2D();
     for(const ring of rings){
       if(ring.length<6)continue;
+      if(is2D&&wrapPx>0){
+        const unwrapped=[];
+        let minX=Infinity,minY=Infinity,maxX=-Infinity,maxY=-Infinity;
+        let prevX=0;
+        for(let i=0;i<ring.length;i+=2){
+          const p=project(pos([ring[i]*scale,ring[i+1]*scale]));
+          let x=p.x;
+          if(i>0){
+            while(x-prevX>halfWrap)x-=wrapPx;
+            while(x-prevX<-halfWrap)x+=wrapPx;
+          }
+          prevX=x;
+          if(x<minX)minX=x;if(x>maxX)maxX=x;
+          if(p.y<minY)minY=p.y;if(p.y>maxY)maxY=p.y;
+          unwrapped.push({x,y:p.y});
+        }
+        if(maxY<-margin||minY>h+margin)continue;
+        const highlight=oldKeys&&kind==="polity"&&!oldKeys.has(ringKey(owner,ring));
+        const shifts=[0];
+        if(maxX>viewBox.cx+halfWrap)shifts.push(-wrapPx);
+        if(minX<viewBox.cx-halfWrap)shifts.push(wrapPx);
+        for(const s of shifts){
+          if(minX+s>w+margin||maxX+s<-margin)continue;
+          hasVisible=true;
+          traceFlatRing(dc,changed,highlight,unwrapped,s);
+        }
+        continue;
+      }
+
       const projected=[];
       let frontCount=0,minX=Infinity,minY=Infinity,maxX=-Infinity,maxY=-Infinity;
       for(let i=0;i<ring.length;i+=2){

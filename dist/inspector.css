@@ -1,0 +1,96 @@
+#dateTools,#stepMenu,#inspector{
+  position:absolute;
+  z-index:3;
+  background:#0a1727f5;
+  border:1px solid var(--line);
+  border-radius:10px;
+  box-shadow:0 10px 36px #02081244;
+}
+#dateTools{
+  right:3.5vw;
+  top:calc(var(--top) + 66px);
+  display:flex;
+  align-items:center;
+  padding:2px 6px;
+  color:#c9d7e8;
+}
+#dateTools button{height:30px;font-size:14px;min-width:26px}
+#dateTools svg{width:15px}
+#stepSize{width:70px;color:var(--gold)}
+#stepSize::after{content:"";width:5px;height:5px;border:solid currentColor;border-width:0 1px 1px 0;transform:rotate(45deg) translateY(-2px)}
+#stepMenu{display:grid;top:calc(100% + 5px);right:0;width:100%;padding:5px}
+#stepMenu button:hover,#stepMenu [aria-pressed=true]{color:var(--gold);background:#ffffff0b}
+#inspector{
+  top:calc(var(--top) + 18px);
+  left:calc(var(--panel) + 20px);
+  max-height:calc(100dvh - var(--top) - var(--bar) - 36px);
+  width:min(380px,calc((100vw - var(--panel)) * .43));
+  display:flex;flex-direction:column;
+  padding:16px 22px 20px;
+  overflow-wrap:anywhere;
+  backdrop-filter:blur(14px);
+}
+.inspecting article,.inspecting #caravan,.inspecting #mapKey{display:none}
+.profileHead{display:flex;align-items:center;gap:8px}
+.profileHead button{color:#c2d1e2;width:28px;height:30px}
+#profileKind{flex:1;color:var(--gold);font-size:14px}
+.profileHead,#profileName,#profileTabs{flex-shrink:0}
+#profileBody{min-height:0}
+#profileName{font:600 28px/1.25 var(--serif);margin:8px 0 14px;max-height:3.75em;overflow:auto}
+#profileTabs{display:flex;font-size:14px;gap:6px}
+#profileTabs button{padding:6px 0 9px;flex:1;border-bottom:2px solid transparent;color:#b4c2d7}
+#profileTabs [aria-pressed=true]{color:var(--gold);border-color:var(--gold)}
+#profileBody{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#54647766 transparent;border-top:1px solid var(--line);color:#d9e3ef}
+#profileBody p{margin:12px 0;line-height:1.78}
+#profileBody h3{margin:18px 0 6px;font:600 16px/1.55 var(--serif);color:var(--gold)}
+#profileBody small{display:block;color:#aabbd0;margin-bottom:12px}
+#profileBody button,#profileBody a{display:block;width:100%;text-align:left;white-space:normal;padding:10px 5px;border-bottom:1px solid #b8cfee1f;font-size:15px}
+#profileBody a{color:#a6d3f1;text-underline-offset:4px}
+#profileBody button:hover{background:#eac57c12}
+#profileBody .samples{display:grid;grid-template-columns:repeat(2,1fr)}
+.compact #profileBody,.compact #profileTabs{display:none}
+.compact #profileName{margin-bottom:0;font-size:20px}
+.compact #collapseProfile::after{content:"";position:absolute;width:12px;height:2px;background:currentColor;transform:rotate(90deg)}
+.myRecord{display:flex;gap:8px}
+.myRecord button:first-child{flex:1;white-space:normal;overflow-wrap:anywhere}
+.myRecord button:last-child{background:transparent;color:#ffc9af}
+#description{max-height:24vh;overflow:auto;pointer-events:auto;overflow-wrap:anywhere}
+h1{overflow-wrap:anywhere}
+@media(max-width:800px),(max-height:560px){
+  #inspector{left:12px;right:12px;top:auto;bottom:calc(var(--bar) + 8px);width:auto;max-height:48dvh;padding:10px 16px 14px}
+  #profileName{font-size:23px;margin:4px 0 8px}
+  #dateTools{top:112px;right:12px;padding:0 3px}
+  #dateTools button{font-size:13px}
+  aside{top:154px}
+  #profileTabs{gap:2px}
+  #description{max-height:16vh}
+}
+@media(max-height:640px) and (orientation:landscape){
+  #inspector{top:98px;max-height:none;width:min(44vw,365px)}
+  #dateTools{top:52px;right:230px}
+  aside{top:100px;bottom:auto}
+  #profileName{font-size:18px}
+}
+@media(max-width:370px){#epoch{right:6px}#catalog{left:6px;padding:7px}#profileTabs{font-size:13px}}
+#dateTools #viewMode{
+  width:42px;min-height:30px;
+  border-right:1px solid var(--line);
+  color:var(--gold);font-weight:600;
+  padding-right:6px;
+}
+#stepMenu{width:calc(100% - 46px)}
+.view-2d #caravan{display:none}
+.view-2d #shade{background:linear-gradient(90deg,#030810fa var(--panel),#030810cd calc(var(--panel) + 18vw),transparent 62%)}
+@media(max-width:800px){
+  .view-2d #shade{background:linear-gradient(#050c17a8,transparent 27%,#050c1755 47%,#050c17ea 60%,#050c17 78%)}
+  #dateTools #viewMode{width:38px}
+}
+@media(max-height:560px) and (orientation:landscape){#dateTools{right:210px}}
+body:has(#history.active):not(.inspecting) #shade{
+  background:linear-gradient(#030810a8,transparent 18%,transparent 80%,#0308109c);
+}
+body.view-2d header{background:linear-gradient(#030810e8,#030810a1)}
+@media(max-width:480px){
+  #cursor span{letter-spacing:0;max-width:150px}
+  #profileTabs button{min-height:38px}
+}
