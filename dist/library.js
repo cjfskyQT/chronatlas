@@ -53,6 +53,12 @@ function validateEvent(item, known, version) {
     requireText(phase, ["zh","en"]);
     if (!parseDate(phase.date)) throw Error("phase date");
   }
+  if (item.animation){
+    const {kind,from,model}=item.animation;
+    if(!string(kind) || (model!==undefined && !string(model)))throw Error("animation");
+    if(from && (!Array.isArray(from) || from.length!==2 || !from.every(Number.isFinite) ||
+        Math.abs(from[0])>180 || Math.abs(from[1])>90))throw Error("animation.from");
+  }
   if (item.disputes) requireText(item.disputes, ["zh","en"]);
   if (item.detail) {
     for (const part of ["background","process","impact"]) {
@@ -138,13 +144,15 @@ try {
   }
 } catch { packError = true; }
 
+export const stories = await getJSON("tours.json").catch(()=>({animations:{},tours:[]}));
 export function events() {
   const labels = new Map(categories().map(c => [c.id,[c.zh,c.en]]));
   return [...catalog.values(), ...library.events.map(item => point(item, library.version))]
     .sort((a,b) => a.year-b.year || (a.record?.date || "").localeCompare(b.record?.date || ""))
     .map(event => {
       const groups = [...new Set([event.type,...(event.record?.types || [])])];
-      return {...event, groups, tag:event.tag || [0,1].map(i=>groups.map(id=>labels.get(id)[i]).join(" · "))};
+      const animation=event.record?.animation || stories.animations[event.id] || {kind:"point"};
+      return {...event, animation, groups, tag:event.tag || [0,1].map(i=>groups.map(id=>labels.get(id)[i]).join(" · "))};
     });
 }
 const equal = (a,b) => {

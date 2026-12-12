@@ -1,0 +1,193 @@
+{
+  "animations": {
+    "journey--500": {
+      "kind": "route",
+      "model": "rider"
+    },
+    "journey--138": {
+      "kind": "route",
+      "model": "rider"
+    },
+    "journey-750": {
+      "kind": "route",
+      "model": "camel"
+    },
+    "journey-1325": {
+      "kind": "route",
+      "model": "camel"
+    },
+    "journey-629": {
+      "kind": "route",
+      "model": "camel"
+    },
+    "journey-1804": {
+      "kind": "route",
+      "model": "rider"
+    },
+    "journey-399": {
+      "kind": "route",
+      "model": "camel",
+      "switchAt": 0.41,
+      "nextModel": "ship"
+    },
+    "journey-1405": {
+      "kind": "voyage",
+      "model": "ship"
+    },
+    "journey-1497": {
+      "kind": "voyage",
+      "model": "ship"
+    },
+    "journey-1519": {
+      "kind": "voyage",
+      "model": "ship"
+    },
+    "journey-1869": {
+      "kind": "route",
+      "model": "train"
+    },
+    "journey-1924": {
+      "kind": "route",
+      "model": "plane"
+    },
+    "event-Suez_Canal": {
+      "kind": "voyage",
+      "model": "steamer"
+    },
+    "event-Battle_of_Marathon": {
+      "kind": "battle"
+    },
+    "event-Battle_of_Red_Cliffs": {
+      "kind": "battle"
+    },
+    "event-Battle_of_Talas": {
+      "kind": "battle"
+    },
+    "event-Battle_of_Hastings": {
+      "kind": "battle"
+    },
+    "event-Battle_of_Gaugamela": {
+      "kind": "battle"
+    },
+    "event-Fall_of_Constantinople": {
+      "kind": "campaign"
+    },
+    "event-Fall_of_Tenochtitlan": {
+      "kind": "campaign"
+    },
+    "event-Cai_Lun": {
+      "kind": "diffusion"
+    },
+    "event-Jikji": {
+      "kind": "diffusion"
+    },
+    "event-Gutenberg_Bible": {
+      "kind": "diffusion"
+    },
+    "event-Diamond_Sutra": {
+      "kind": "diffusion"
+    },
+    "event-History_of_the_World_Wide_Web": {
+      "kind": "diffusion"
+    },
+    "event-1755_Lisbon_earthquake": {
+      "kind": "disaster"
+    },
+    "event-1883_eruption_of_Krakatoa": {
+      "kind": "disaster"
+    },
+    "event-Eruption_of_Mount_Vesuvius_in_79_AD": {
+      "kind": "disaster"
+    },
+    "event-Ming_dynasty": {
+      "kind": "expansion"
+    },
+    "event-Transition_from_Ming_to_Qing": {
+      "kind": "expansion",
+      "from": [
+        123.43,
+        41.8
+      ],
+      "source": "https://whc.unesco.org/uploads/nominations/1004ter.pdf#page=517"
+    },
+    "event-Tang_dynasty": {
+      "kind": "expansion"
+    },
+    "event-Song_dynasty": {
+      "kind": "expansion"
+    }
+  },
+  "tours": [
+    {
+      "zh": "商路与远航",
+      "en": "Caravans and oceans",
+      "events": [
+        "journey--500",
+        "journey-750",
+        "journey-1405",
+        "journey-1519",
+        "event-Suez_Canal"
+      ]
+    },
+    {
+      "zh": "从纸张到印刷",
+      "en": "Paper and print",
+      "events": [
+        "event-Cai_Lun",
+        "event-Diamond_Sutra",
+        "event-Jikji",
+        "event-Gutenberg_Bible"
+      ]
+    },
+    {
+      "zh": "古代战场与围城",
+      "en": "Battles and sieges",
+      "events": [
+        "event-Battle_of_Marathon",
+        "event-Battle_of_Red_Cliffs",
+        "event-Battle_of_Talas",
+        "event-Battle_of_Hastings",
+        "event-Battle_of_Gaugamela",
+        "event-Fall_of_Constantinople",
+        "event-Fall_of_Tenochtitlan"
+      ]
+    },
+    {
+      "zh": "王朝与都城",
+      "en": "Dynasties and capitals",
+      "events": [
+        "event-Tang_dynasty",
+        "event-Song_dynasty",
+        "event-Ming_dynasty",
+        "event-Transition_from_Ming_to_Qing"
+      ]
+    },
+    {
+      "zh": "火山、地震与海啸",
+      "en": "Volcanoes, earthquakes and tsunamis",
+      "events": [
+        "event-Eruption_of_Mount_Vesuvius_in_79_AD",
+        "event-1755_Lisbon_earthquake",
+        "event-1883_eruption_of_Krakatoa"
+      ]
+    },
+    {
+      "zh": "交通的变革",
+      "en": "Transport transformed",
+      "events": [
+        "journey-1869",
+        "event-Suez_Canal",
+        "journey-1924"
+      ]
+    },
+    {
+      "zh": "大西洋革命",
+      "en": "Atlantic revolutions",
+      "events": [
+        "event-Storming_of_the_Bastille",
+        "event-Haitian_Revolution",
+        "event-Haitian_Declaration_of_Independence"
+      ]
+    }
+  ]
+}

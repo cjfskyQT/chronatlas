@@ -113,6 +113,8 @@ export function createInspector({t,lang,all,year,visit,move,jump,mapSources}){
           add("p",t(r.disputes.zh,r.disputes.en));
         }
         sources(r.sources || [{url:event.source,title:new URL(event.source).hostname}]);
+        const url=event.animation?.source;
+        if(typeof url==="string" && /^https?:\/\//i.test(url))sources([{url,title:t("动画参考资料","Animation reference")}]);
       }]
     ];
     sections.forEach(([label,render],i)=>{

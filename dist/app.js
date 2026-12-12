@@ -1,6 +1,6 @@
 import {parseDate,encodeDate,displayDate,stepDate} from "./calendar.js";
 import {createInspector} from "./inspector.js";
-import {events,categories,editor,packError} from "./library.js";
+import {events,categories,editor,packError,stories} from "./library.js";
 import {drawTerritories,nearest,regionAt} from "./territory.js";
 import {years} from "./maps/years.js";
 let fullList=events(),routes=fullList;
@@ -34,7 +34,7 @@ const icon=key=>'<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.
 document.querySelectorAll("[data-icon]").forEach(el=>el.innerHTML=icon(el.dataset.icon));
 const dialog=document.querySelector("dialog");
 const text={
-  explore:["探索地球","Explore"],catalog:["历史事件","Events"], favorites:["我的收藏","Saved"],
+  stories:["专题导览","Story tours"],explore:["探索地球","Explore"],catalog:["历史事件","Events"], favorites:["我的收藏","Saved"],
   search:["搜索","Search"],full:["全屏切换","Toggle fullscreen"],layers:["地图图层","Map layers"],
   plus:["放大","Zoom in"],minus:["缩小","Zoom out"],reset:["重置视角","Reset view"],close:["关闭","Close"],
   previous:["上一事件","Previous event"],next:["下一事件","Next event"],speed:["切换播放速度","Change playback speed"],
@@ -197,6 +197,7 @@ function playback(){
   describe("play",playing?t("暂停","Pause"):t("连续播放事件","Play events in sequence"));
   $("tour").innerHTML=icon(playing?"pause":"play")+(playing?t("暂停动画","Pause"):touring?t("继续播放","Resume"):t("播放动画","Play tour"));
   $("progress").hidden=!touring;
+  document.body.classList.toggle("storyPlaying",Boolean(story));
   document.body.classList.toggle("touring",touring);
   $("caravan").hidden=historyMode||!routes.length||touring||!["journey--138","journey-750"].includes(current.id);
 }
@@ -225,8 +226,8 @@ function localize(){
   document.title=t("时境 · 三维历史地图","Atlas of Time · 3D History");
   localStorage.setItem("atlas.language",language?"en":"zh");
   for(const id of Object.keys(text))if($(id))describe(id,word(id));
-  for(const id of ["explore","history","favorites","catalog"]){
-    $(id).innerHTML=icon(id==="favorites"?"bookmark":id==="history"?"layers":id)+"<span>"+word(id)+"</span>";
+  for(const id of ["explore","history","stories","favorites","catalog"]){
+    $(id).innerHTML=icon(id==="stories"?"book":id==="favorites"?"bookmark":id==="history"?"layers":id)+"<span>"+word(id)+"</span>";
   }
   for(const id of ["zh","en"]){
     const selected=(id==="en")===Boolean(language);
@@ -247,7 +248,40 @@ function showPlace(idx){
   focused=idx;
   globe.focus(idx);
 }
+let story=null;
+function playChapter(tour,chapter){
+  if(chapter<0)return;
+  if(chapter>=tour.events.length){
+    endTour();
+    toast(t("导览结束","Tour complete"));
+    return;
+  }
+  const id=tour.events[chapter];
+  if(!routes.some(e=>e.id===id)){
+    const event=fullList.find(e=>e.id===id);
+    if(!event)return;
+    active.add(event.type);
+    $("find").value="";
+    filter();
+    renderPanel();
+  }
+  select(routes.findIndex(e=>e.id===id));
+  story={tour,chapter};
+  if(small.matches)fold(true);
+  start(false);
+}
+function storyList(){
+  for(const tour of stories.tours){
+    const sequence=tour.events.map(id=>fullList.find(e=>e.id===id));
+    if(sequence.some(e=>!e))continue;
+    row(t(sequence.length+" 站",sequence.length+" stops"),t(tour.zh,tour.en),
+      sequence.map(e=>e.title[language]).join(" · "),()=>playChapter(tour,0));
+  }
+}
 function endTour(reset=true){
+  story=null;
+  describe("previous",word("previous"));
+  describe("next",word("next"));
   playing=touring=auto=false;fraction=0;globe.end();clearPlace();playback();
   if(reset)globe.reset();
 }
@@ -265,6 +299,27 @@ function progressLabel(){
   const stations=current.points.map((point,i)=>({name:point[2+language],at:globe.distance(i)})).filter(s=>s.name);
   const i=stations.findLastIndex(s=>s.at<=fraction);
   $("progress").querySelector("strong").textContent=stations[i].name+(stations[i+1]?"  →  "+stations[i+1].name:"");
+  const heading=$("progress").querySelector("strong");
+  if(story){
+    heading.textContent=t(story.tour.zh,story.tour.en)+" · "+(story.chapter+1)+" / "+story.tour.events.length;
+    describe("previous",t("上一站","Previous stop"));
+    describe("next",t("下一站","Next stop"));
+  }
+  const notes={
+    battle:["交锋示意","Battle diagram"],campaign:["围城示意","Siege diagram"],
+    disaster:["冲击波示意","Illustrative shock waves"],diffusion:["传播示意","Diffusion diagram"],
+    expansion:["都城与疆域","Capital and territory"],voyage:["航行示意","Illustrative voyage"]
+  };
+  const explanation=notes[current.animation.kind];
+  const subtitle=$("subtitle");
+  const sentence=current.description[language].split(/(?<=[。！？])|(?<=[.!?]) +/).filter(Boolean);
+  const caption=sentence[Math.min(sentence.length-1,Math.floor(fraction*sentence.length))];
+  const parts=[];
+  if(explanation)parts.push(t(...explanation));
+  if(story||small.matches)parts.push(caption);
+  const value=parts.join(" · ");
+  if(subtitle.textContent!==value)subtitle.textContent=value;
+  subtitle.hidden=!subtitle.textContent;
   $("scrub").value=Math.round(fraction*1000);
 }
 function start(sequence){
@@ -277,11 +332,12 @@ function start(sequence){
 }
 function tick(now){
   if(playing){
-    const duration=current.point?6000:Math.max(15000,current.points.length*1450);
+    const duration=current.point?(story?9500:6000):Math.max(15000,current.points.length*1450);
     fraction=Math.min(1,fraction+Math.max(0,Math.min(120,now-lastTime))*speed/duration);
     lastTime=now;globe.seek(fraction);progressLabel();
     if(fraction>=1){
-      if(auto&&index+1<routes.length){select(index+1);start(true)}
+      if(story)playChapter(story.tour,story.chapter+1);
+      else if(auto&&index+1<routes.length){select(index+1);start(true)}
       else endTour();
     }
   }
@@ -307,8 +363,8 @@ $("scrub").oninput=()=>{fraction=Number($("scrub").value)/1000;globe.seek(fracti
 $("speed").onclick=()=>{
   speed=({1:1.5,1.5:2,2:4,4:.5,.5:1})[speed];$("speed").textContent=speed+"×";if(historyTimer){stopHistory();playHistory()}
 };
-$("next").onclick=()=>historyMode?stepMap(1):select(index+1);
-$("previous").onclick=()=>historyMode?stepMap(-1):select(index-1);
+$("next").onclick=()=>story?playChapter(story.tour,story.chapter+1):historyMode?stepMap(1):select(index+1);
+$("previous").onclick=()=>story?playChapter(story.tour,Math.max(0,story.chapter-1)):historyMode?stepMap(-1):select(index-1);
 $("year").oninput=e=>{
   enterHistory(Number(e.target.value)||1);
 };
@@ -365,7 +421,7 @@ function open(mode){
   dialog.querySelector("h2").textContent=word(mode);
   $("query").hidden=!["search","catalog"].includes(mode);$("query").value="";
   const content=$("content");content.replaceChildren();
-  if(mode==="edit"){editor(content,t,refreshLibrary)}else if(mode==="info"){
+  if(mode==="stories"){storyList()}else if(mode==="edit"){editor(content,t,refreshLibrary)}else if(mode==="info"){
     content.innerHTML="<p>"+t("拖动地球旋转，滚轮或双指缩放，点击地名定位。左侧可多选分类。拖动时间轴进入疆域模式，地图采用最近的资料年份，底部播放键按资料年代演变。放大后点击圆点查看所选分类的跨年代事件。","Drag to rotate, scroll or pinch to zoom, and select a label to locate a place. Filter events on the left. Scrubbing opens territory mode using the nearest mapped year. Play steps through snapshots. Zoom in for event markers across all dates.")+"</p><p>"+
       t(`疆域层包含 ${years.length} 幅地图。边界为近似范围，虚线表示概略范围或地方治理。点右上角地图年份可查看该图的资料年代与说明。地表采用现代影像。`,`${years.length} snapshots show approximate extents. Dashed lines mark generalized outlines or local administration. Select the map year for its source dates and notes. The globe uses modern imagery.`)+"</p>"+
       link("https://github.com/aourednik/historical-basemaps","A. Ourednik · Historical Basemaps")+link("maps-license.txt","GPL-3.0")+link("maps/sources.json",t("地图版本","Map versions"))+link("https://science.nasa.gov/resource/blue-marble/","NASA Blue Marble")+link("https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9","Esri World Imagery / Relief")+link("https://github.com/vasturiano/three-globe/tree/master/example/img",t("地球纹理","Earth textures"))+link("https://www.naturalearthdata.com/","Natural Earth")+link("three-license.txt","Three.js");
@@ -375,7 +431,7 @@ function open(mode){
   dialog.showModal();content.scrollTop=0;
   if(!$("query").hidden)$("query").focus();
 }
-for(const id of ["edit","favorites","search","detail","info"])$(id).onclick=()=>open(id);
+for(const id of ["edit","favorites","search","detail","info","stories"])$(id).onclick=()=>open(id);
 $("close").onclick=()=>dialog.close();
 dialog.onclick=e=>{if(e.target===dialog&&e.clientX<dialog.getBoundingClientRect().left||e.target===dialog&&e.clientX>dialog.getBoundingClientRect().right)dialog.close()};
 document.addEventListener("keydown",e=>{

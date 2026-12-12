@@ -1,6 +1,7 @@
+import {effect} from "./effects.js";
 import * as THREE from "./three.js";
 import { miniatures } from "./miniatures.js";
-import { texture,previousTexture,transitionMix,mapPixels,configureTexture,drawVectorTerritories,drawPolityLabels,setVisibility } from "./territory.js";
+import { texture,previousTexture,transitionMix,highlightCapital,mapPixels,configureTexture,drawVectorTerritories,drawPolityLabels,setVisibility } from "./territory.js";
 import { createTileLayer } from "./tiles.js";
 
 const rad = Math.PI / 180;
@@ -500,6 +501,26 @@ function computeVecBlend(showRegions){
   if(!showRegions)return 0;
   return viewMode==="2d"?clamp((zoom-1.4)/0.4,0,1):clamp((zoom-2.0)/0.6,0,1);
 }
+function showModel(r){
+  if(tour===null || !route || !route.animation.model){
+    model(null,null);
+    return false;
+  }
+  const samples=paths[0].samples;
+  let point=project(samples[0]),dx=1;
+  if(samples.length>1){
+    const at=tour*(samples.length-1),i=Math.min(Math.floor(at),samples.length-2);
+    point=project(samples[i].clone().lerp(samples[i+1],at-i));
+    dx=project(samples[i+1]).x-project(samples[i]).x;
+  }else{
+    point.x+=(tour-.5)*100;
+  }
+  if(point.z<=.05){model(null,null);return false}
+  const size=mobile?15:22;
+  model(route.animation,tour,{x:(point.x-cx)/r,y:(cy-point.y)/r},size/r,dx,tour*Math.max(12,samples.length*.16));
+  modelBox={x:point.x,y:point.y-size*1.45,width:size*3.4};
+  return true;
+}
 function renderWorld(mix){
   material.uniforms.mapMix.value=mix;
   flatMaterial.uniforms.mapMix.value=mix;
@@ -531,21 +552,12 @@ function renderWorld(mix){
       webgl.autoClear=false;
       webgl.clear();
       webgl.render(flatScene,flatCamera);
-      if(tour!==null&&route&&!route.point){
-        const samples=paths[0].samples;
-        const at=tour*(samples.length-1),i=Math.min(Math.floor(at),samples.length-2);
-        const samplePt=samples[i].clone().lerp(samples[i+1],at-i);
-        const sp=project(samplePt);
-        const dx=project(samples[i+1]).x-project(samples[i]).x;
-        const size=mobile?15:22;
-        const camPt={x:(sp.x-cx)/r,y:(cy-sp.y)/r,z:1};
+      if(showModel(r)){
         world.visible=false;
-        model(route.year,tour,camPt,size/r,dx,tour*samples.length*.16);
-        modelBox={x:sp.x,y:sp.y-size*1.45,width:size*3.4};
         webgl.clearDepth();
         webgl.render(scene,camera);
         world.visible=true;
-      }else model(null,null);
+      }
       webgl.autoClear=true;
     }else softwareFlat(borderUniform,mix);
     canvas.style.filter="";
@@ -561,15 +573,7 @@ function renderWorld(mix){
           grid:Number(layers.grid)
         });
       }
-      if(tour!==null&&route&&!route.point){
-        const samples=paths[0].samples;
-        const at=tour*(samples.length-1),i=Math.min(Math.floor(at),samples.length-2);
-        const p=samples[i].clone().lerp(samples[i+1],at-i).applyQuaternion(world.quaternion);
-        const dx=project(samples[i+1]).x-project(samples[i]).x;
-        const size=mobile?15:22;
-        model(route.year,p.z>.05?tour:null,p,size/r,dx,tour*samples.length*.16);
-        if(p.z>.05)modelBox={x:cx+p.x*r,y:cy-p.y*r-size*1.45,width:size*3.4};
-      }else model(null,null);
+      showModel(r);
       webgl.autoClear=true;
       webgl.render(scene,camera);
     }else softwareGlobe(r,borderUniform,mix);
@@ -617,12 +621,11 @@ function drawRoutes(time){
   ctx.clearRect(0,0,w,h);
   ctx.lineCap="round";ctx.lineJoin="round";
   if(route.point&&tour!==null){
-    const p=project(labels[0].node);
-    if(p.z>0){
-      const phase=(tour*4)%1;
-      ctx.strokeStyle="rgba(255,212,131,"+(1-phase)+")";ctx.lineWidth=2;
-      ctx.beginPath();ctx.arc(p.x,p.y,10+phase*64,0,Math.PI*2);ctx.stroke();
+    if(route.animation.kind==="expansion" && layers.borders){
+      const viewBox=computeViewBox(world.quaternion.clone().invert());
+      highlightCapital(ctx,w,h,project,pos,viewBox,route.points[0],tour);
     }
+    effect(ctx,route.animation,tour,route.points[0],project,pos);
   }
   if(layers.route&&!route.point)paths.forEach(({samples},index)=>{
     const data=samples.map(project);
@@ -691,7 +694,8 @@ function seek(t){
   tour=t;
   if(route.point){
     const [x,y]=route.points[0];
-    target=[x+9*Math.sin(2*Math.PI*t),y,1+1.28*Math.sin(Math.PI*t)];
+    const arc=Math.sin(Math.PI*t);
+    target=[x+2*Math.sin(2*Math.PI*t),y,1.3+arc*(route.animation.kind==="expansion"?3:1.7)];
     return;
   }
   const {samples}=paths[0];

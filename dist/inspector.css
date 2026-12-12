@@ -94,3 +94,30 @@ body.view-2d header{background:linear-gradient(#030810e8,#030810a1)}
   #cursor span{letter-spacing:0;max-width:150px}
   #profileTabs button{min-height:38px}
 }
+
+#subtitle{font-size:16px;line-height:1.65;color:#f6f2e7;margin:10px 0 4px;max-height:19vh;overflow:auto;pointer-events:auto}
+.storyPlaying #description{display:none}
+.storyPlaying #progress{max-width:380px}
+#progress strong{font-weight:500}
+#progress{border-top:1px solid #eac57c55;padding-top:12px}
+#progress #stop{min-width:30px}
+@media(min-width:801px) and (max-width:1120px){
+  nav{gap:16px} nav button{font-size:14px;gap:5px}nav svg{display:none}
+}
+@media(max-width:800px){
+  nav{gap:5px;margin-right:6px}
+  nav button{width:27px}
+  #subtitle{max-height:13vh;font-size:14px}
+  #progress{padding-top:6px}
+}
+@media(max-width:385px){#brand small{display:none}#brand span{font-size:17px}.tools{gap:4px}#brand svg{width:27px}}
+@media(max-height:620px) and (min-width:600px){
+ .touring article{top:20vh;bottom:auto}
+ .touring h1,.touring h1.long{font-size:27px!important}
+ .touring #description{display:none}
+ #progress{margin-top:6px;padding-top:4px}
+ #subtitle{font-size:14px;max-height:13vh}
+}
+
+.touring header{background:linear-gradient(#030810e8,#03081080)}
+@media(max-width:800px){.touring #scaleBar{display:none}}

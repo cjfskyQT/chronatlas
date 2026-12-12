@@ -25,7 +25,7 @@ def build_previews():
         for event in pack["events"]:
             if event.get("sources"):
                 event["source"] = event.pop("sources")[0]["url"]
-            for field in ["detail", "phases", "disputes", "causes", "effects", "animation"]:
+            for field in ["detail", "phases", "disputes", "causes", "effects"]:
                 event.pop(field, None)
         previews[path] = pack
     manifest["summaries"] = previews

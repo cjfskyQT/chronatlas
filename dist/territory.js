@@ -444,3 +444,13 @@ export function regionAt(lon,lat,lang){
 export function mapPixels(previous=false){
   return (previous?previousContext:c).getImageData(0,0,map.width,map.height);
 }
+
+export function highlightCapital(ctx,w,h,project,pos,viewBox,center,t){
+  if(!showPolities || visibleYear===undefined)return;
+  const name=regionAt(center[0],center[1],1);
+  if(!name)return;
+  const features=cache.get(visibleYear)?.filter(row=>row[0]===name);
+  if(!features?.length)return;
+  const pulse=Math.sin(Math.PI*t)**2;
+  renderVectors(features,false,ctx,w,h,project,pos,1,.24*pulse,viewBox,new Set(),pulse);
+}
