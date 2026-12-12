@@ -1,0 +1,116 @@
+{
+  "base": 200,
+  "notes": {
+    "zh": "公元 220 年末的分治示意。北为曹魏，蜀、吴先标刘备和孙权辖区，避免提前写入其称帝日期。",
+    "en": "Schematic division at the end of 220. Cao Wei is shown in the north. Liu Bei and Sun Quan are labeled by their contemporary domains."
+  },
+  "references": [
+    "https://afe.easia.columbia.edu/timelines/china_timeline.htm",
+    "https://www.metmuseum.org/toah/ht/05/eac.html"
+  ],
+  "operations": [
+    {
+      "op": "rename",
+      "match": [
+        "Han"
+      ],
+      "name": "Cao Wei",
+      "owner": "Cao Wei",
+      "style": "approximate"
+    },
+    {
+      "op": "partition",
+      "match": [
+        "Cao Wei"
+      ],
+      "name": "Liu Bei's domain",
+      "clip": [
+        [
+          94,
+          30
+        ],
+        [
+          100,
+          22
+        ],
+        [
+          109,
+          22
+        ],
+        [
+          111,
+          29
+        ],
+        [
+          109.8,
+          32.2
+        ],
+        [
+          106.5,
+          33.3
+        ],
+        [
+          101,
+          34.3
+        ],
+        [
+          94,
+          33
+        ]
+      ],
+      "owner": "Liu Bei's domain",
+      "style": "approximate"
+    },
+    {
+      "op": "partition",
+      "match": [
+        "Cao Wei"
+      ],
+      "name": "Sun Quan's domain",
+      "clip": [
+        [
+          102,
+          26
+        ],
+        [
+          104,
+          21
+        ],
+        [
+          109,
+          15
+        ],
+        [
+          125,
+          16
+        ],
+        [
+          127,
+          33.3
+        ],
+        [
+          119,
+          33.3
+        ],
+        [
+          115,
+          32.5
+        ],
+        [
+          111,
+          31.5
+        ],
+        [
+          109.8,
+          32.2
+        ],
+        [
+          109,
+          27
+        ]
+      ],
+      "owner": "Sun Quan's domain",
+      "style": "approximate"
+    }
+  ]
+}

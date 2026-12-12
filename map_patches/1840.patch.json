@@ -1,0 +1,21 @@
+{
+  "base": 1815,
+  "notes": {
+    "zh": "以 1815 年世界图为底图，清沿用其粗略疆界。未提前标出 1842 年割让的香港岛；其他地区仍是近邻背景。",
+    "en": "The 1815 world map supplies approximate Qing boundaries. Hong Kong Island’s 1842 cession is not applied to 1840. Other regions retain the base chronology."
+  },
+  "references": [
+    "https://history.state.gov/countries/china",
+    "https://afe.easia.columbia.edu/timelines/china_timeline.htm"
+  ],
+  "operations": [
+    {
+      "op": "rename",
+      "match": [
+        "Manchu Empire"
+      ],
+      "name": "Qing Empire",
+      "owner": "Qing Empire"
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "base": -200,
+  "notes": {
+    "zh": "该年标记刘邦称帝。汉朝外缘沿用前 200 年概略线，岭南控制范围未详。",
+    "en": "This year marks Liu Bang's accession. Han's outline is carried from 200 BCE and does not resolve detailed control in the far south."
+  },
+  "references": [
+    "https://afe.easia.columbia.edu/timelines/china_timeline.htm"
+  ],
+  "operations": [
+    {
+      "op": "rename",
+      "match": [
+        "Han Empire"
+      ],
+      "name": "Western Han",
+      "owner": "Han Empire",
+      "style": "approximate"
+    },
+    {
+      "op": "partition",
+      "match": [
+        "Western Han"
+      ],
+      "name": "Nanyue",
+      "clip": [
+        [
+          102,
+          21
+        ],
+        [
+          106,
+          23.6
+        ],
+        [
+          109,
+          24.5
+        ],
+        [
+          112,
+          25.2
+        ],
+        [
+          116.7,
+          25.55
+        ],
+        [
+          120,
+          24
+        ],
+        [
+          120,
+          17
+        ],
+        [
+          102,
+          17
+        ]
+      ],
+      "style": "approximate"
+    }
+  ]
+}

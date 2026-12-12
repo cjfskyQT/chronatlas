@@ -38,7 +38,7 @@ const text={
   info:["使用说明与资料来源","Guide and sources"],year:["历史时间轴","Timeline"],stop:["结束动画","End tour"],
   stage:["三维地球，拖动或用方向键旋转","3D globe. Drag or use arrow keys to rotate."],scrub:["动画进度","Tour progress"],
   brand:["返回丝绸之路","Return to the Silk Road"],detail:["事件详情","Details"],
-  geography:["近景现代地理参考","Modern geography at close range"],borders:["历史疆域与文化区","Historical regions"],history:["疆域演变","Territories"],edit:["管理数据","Manage data"],fold:["收起菜单","Collapse menu"],
+  geography:["近景现代地理参考","Modern geography at close range"],borders:["政权疆域","Polities & states"],cultures:["文化与族群分布","Cultures & peoples"],hdTiles:["高清卫星底图","HD satellite tiles"],relief:["地形晕渲底图","Shaded relief map"],history:["疆域演变","Territories"],edit:["管理数据","Manage data"],fold:["收起菜单","Collapse menu"],
   older:["上一幅历史地图","Earlier map"],newer:["下一幅历史地图","Later map"],labels:["地名","Place names"],route:["历史路线","Routes"],grid:["经纬网","Graticule"]
 };
 let language=localStorage.getItem("atlas.language")==="en"?1:0;
@@ -247,8 +247,8 @@ function open(mode){
     });
   }else if(mode==="info"){
     content.innerHTML="<p>"+t("拖动地球旋转，滚轮或双指缩放，点击地名定位。左侧可多选分类。拖动时间轴进入疆域模式，地图采用最近的资料年份，底部播放键按资料年代演变。放大后点击圆点查看所选分类的跨年代事件。","Drag to rotate, scroll or pinch to zoom, and select a label to locate a place. Filter events on the left. Scrubbing opens territory mode using the nearest mapped year. Play steps through snapshots. Zoom in for event markers across all dates.")+"</p><p>"+
-      t("疆域采用 52 幅历史地图，包含政权及文化区。边界近似，空白处表示未标注。已暂时隐藏 700 年、1400 年两处朝代冲突区域。年份表示启程年或代表年代，站点间的轨迹和动画时长均为示意。地球采用现代地表影像。各事件详情附有参考资料，收藏保存在当前浏览器。","52 maps show approximate political and cultural regions. Blank areas lack data. Two misdated regions in 700 and 1400 are withheld. Dates indicate departure or a representative year. Paths and timing are illustrative. The globe uses present-day imagery. Each event links to a reference. Saved events stay in this browser.")+"</p>"+
-      link("https://github.com/aourednik/historical-basemaps","A. Ourednik · Historical Basemaps")+link("maps-license.txt","GPL-3.0")+link("maps/sources.json",t("地图版本","Map versions"))+link("https://science.nasa.gov/resource/blue-marble/","NASA Blue Marble")+link("https://github.com/vasturiano/three-globe/tree/master/example/img",t("地球纹理","Earth textures"))+link("https://www.naturalearthdata.com/","Natural Earth")+link("three-license.txt","Three.js");
+      t(`疆域层包含 ${years.length} 幅地图。边界为近似范围，虚线表示概略范围或地方治理。点右上角地图年份可查看该图的资料年代与说明。地表采用现代影像。`,`${years.length} snapshots show approximate extents. Dashed lines mark generalized outlines or local administration. Select the map year for its source dates and notes. The globe uses modern imagery.`)+"</p>"+
+      link("https://github.com/aourednik/historical-basemaps","A. Ourednik · Historical Basemaps")+link("maps-license.txt","GPL-3.0")+link("maps/sources.json",t("地图版本","Map versions"))+link("https://science.nasa.gov/resource/blue-marble/","NASA Blue Marble")+link("https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9","Esri World Imagery / Relief")+link("https://github.com/vasturiano/three-globe/tree/master/example/img",t("地球纹理","Earth textures"))+link("https://www.naturalearthdata.com/","Natural Earth")+link("three-license.txt","Three.js");
   }else{
     $("query").oninput=()=>list(mode);list(mode);
   }
@@ -267,6 +267,44 @@ window.addEventListener("resize",ticks);
 function escapeText(value){
   const el=document.createElement("span");el.textContent=value;return el.innerHTML.replaceAll('"',"&quot;");
 }
+let snapshotSources;
+async function openMapSources(){
+  manual();
+  const visible=mapYear;
+  const body=$("content");
+  dialog.querySelector("h2").textContent=t("疆域资料","Territory sources")+" · "+date(visible);
+  $("query").hidden=true;
+  body.textContent=t("正在读取资料…","Loading sources…");
+  stopHistory();
+  dialog.showModal();
+  try{
+    snapshotSources??=await fetch("maps/sources.json").then(response=>{
+      if(!response.ok)throw Error(response.status);
+      return response.json();
+    });
+    if(!dialog.open||body.textContent!==t("正在读取资料…","Loading sources…"))return;
+    const snapshot=snapshotSources.find(entry=>entry.year===visible);
+    body.replaceChildren();
+    const status=document.createElement("p");
+    status.textContent=snapshot.kind==="upstream"?t("上游地图 · 边界近似","Upstream snapshot · approximate borders"):
+      snapshot.kind==="corrected"?t("已纠偏 · 边界近似","Corrected snapshot · approximate borders"):
+      t("关键年份重建 · 局部修订","Reconstructed year · selected regions revised");
+    body.append(status);
+    if(snapshot.notes){
+      const note=document.createElement("p");
+      note.textContent=snapshot.notes[language?"en":"zh"];
+      body.append(note);
+    }
+    const sources=document.createElement("section");
+    for(const entry of snapshot.geometrySources){
+      sources.insertAdjacentHTML("beforeend",link(entry.url,t("底图几何","Base geometry")+" · "+date(entry.year)));
+    }
+    snapshot.references?.forEach((url,i)=>sources.insertAdjacentHTML("beforeend",link(url,t("参考资料 ","Reference ")+(i+1))));
+    body.append(sources);
+  }catch{
+    if(dialog.open&&body.textContent===t("正在读取资料…","Loading sources…"))body.textContent=t("资料加载失败，请重试。","Sources could not load. Try again.");
+  }
+}
 function stopHistory(){
   clearInterval(historyTimer);historyTimer=null;
   $("play").innerHTML=icon("play");
@@ -275,7 +313,7 @@ function enterHistory(value,keepPlaying=false){
   if(!keepPlaying)stopHistory();
   if(!historyMode){endTour(false);globe.empty()}
   historyMode=true;year=value;
-  if(!globe.layers.borders){globe.toggle("borders");options()}
+  if(!globe.layers.borders&&!globe.layers.cultures){globe.toggle("borders");options()}
   hero();highlight();updateMap();
   $("play").innerHTML=icon(historyTimer?"pause":"play");
   describe("play",historyTimer?t("暂停演变","Pause changes"):t("播放疆域演变","Play territory changes"));
@@ -297,7 +335,7 @@ async function updateMap(){
     const result=await drawTerritories(year);
     if(request!==loading||!result)return;
     mapYear=result;globe.mapped();
-    $("snapshot").textContent=globe.layers.borders?t("疆域 · ","Map · ")+date(result):t("显示疆域","Show regions");
+    $("snapshot").textContent=(globe.layers.borders||globe.layers.cultures)?t("疆域 · ","Map · ")+date(result):t("显示疆域","Show regions");
     describe("snapshot",t("查看疆域年代与资料","View map dates and sources"));
   }catch{
     if(request===loading)$("snapshot").textContent=t("加载失败，重试","Retry loading map");
@@ -376,9 +414,9 @@ function init(){
   $("history").onclick=()=>enterHistory(year);
   $("older").onclick=()=>stepMap(-1);$("newer").onclick=()=>stepMap(1);
   $("snapshot").onclick=()=>{
-    if(!globe.layers.borders){globe.toggle("borders");options();updateMap();return}
+    if(!globe.layers.borders&&!globe.layers.cultures){globe.toggle("borders");options();updateMap();return}
     if(mapYear!==nearest(year)){updateMap();return}
-    open("info");
+    openMapSources();
   };
   small.onchange=()=>fold(small.matches);
   select(index);filter();localize();globe.resize();requestAnimationFrame(tick);

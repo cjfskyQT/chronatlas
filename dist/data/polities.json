@@ -1,0 +1,656 @@
+{
+  "version": 1,
+  "polities": [
+    {
+      "polityId": "china-xia",
+      "zh": "夏朝",
+      "en": "Xia",
+      "kind": "polity",
+      "color": "#d49b57",
+      "aliases": [
+        "Xia"
+      ]
+    },
+    {
+      "polityId": "china-zhou",
+      "zh": "周朝",
+      "en": "Zhou",
+      "kind": "polity",
+      "color": "#c9845b",
+      "aliases": [
+        "Zhou states",
+        "Zhoa",
+        "Wu"
+      ]
+    },
+    {
+      "polityId": "china-qin",
+      "zh": "秦",
+      "en": "Qin",
+      "kind": "polity",
+      "color": "#a85f4b",
+      "aliases": [
+        "Qin"
+      ]
+    },
+    {
+      "polityId": "china-han",
+      "zh": "汉朝",
+      "en": "Han Empire",
+      "kind": "polity",
+      "color": "#d16c56",
+      "aliases": [
+        "Han Empire",
+        "Han"
+      ]
+    },
+    {
+      "polityId": "china-jin",
+      "zh": "晋朝",
+      "en": "Jin Empire",
+      "kind": "polity",
+      "color": "#b47c99",
+      "aliases": [
+        "Jin",
+        "Jin Empire"
+      ]
+    },
+    {
+      "polityId": "china-toba-wei",
+      "zh": "北魏",
+      "en": "Northern Wei",
+      "kind": "polity",
+      "color": "#84a4c4",
+      "aliases": [
+        "Toba Wei"
+      ]
+    },
+    {
+      "polityId": "china-sui",
+      "zh": "隋朝",
+      "en": "Sui Empire",
+      "kind": "polity",
+      "color": "#cfa35b",
+      "aliases": [
+        "Sui Empire"
+      ]
+    },
+    {
+      "polityId": "china-tang",
+      "zh": "唐朝",
+      "en": "Tang Empire",
+      "kind": "polity",
+      "color": "#e29a53",
+      "aliases": [
+        "Tang Empire"
+      ]
+    },
+    {
+      "polityId": "china-song",
+      "zh": "宋朝",
+      "en": "Song Empire",
+      "kind": "polity",
+      "color": "#73ad96",
+      "aliases": [
+        "Song Empire"
+      ]
+    },
+    {
+      "polityId": "china-liao",
+      "zh": "辽朝",
+      "en": "Liao Dynasty",
+      "kind": "polity",
+      "color": "#8b88ba",
+      "aliases": [
+        "Liao"
+      ]
+    },
+    {
+      "polityId": "china-xixia",
+      "zh": "西夏",
+      "en": "Western Xia",
+      "kind": "polity",
+      "color": "#c49464",
+      "aliases": [
+        "Xixia"
+      ]
+    },
+    {
+      "polityId": "mongol-yuan",
+      "zh": "蒙古帝国 / 大汗国",
+      "en": "Mongol Empire / Great Khanate",
+      "kind": "polity",
+      "color": "#8896c7",
+      "aliases": [
+        "Mongol Empire",
+        "Great Khanate",
+        "Mongols"
+      ]
+    },
+    {
+      "polityId": "china-ming",
+      "zh": "明朝",
+      "en": "Ming Empire",
+      "kind": "polity",
+      "color": "#c95d4c",
+      "aliases": [
+        "Ming Chinese Empire",
+        "Ming Empire"
+      ]
+    },
+    {
+      "polityId": "china-qing",
+      "zh": "清朝",
+      "en": "Qing Empire",
+      "kind": "polity",
+      "color": "#d4b357",
+      "aliases": [
+        "Qing Empire",
+        "Manchu Empire"
+      ]
+    },
+    {
+      "polityId": "china-modern",
+      "zh": "中国",
+      "en": "China",
+      "kind": "polity",
+      "color": "#d16358",
+      "aliases": [
+        "China",
+        "Chinese Warlords",
+        "Chinese warlords"
+      ]
+    },
+    {
+      "polityId": "tibet",
+      "zh": "吐蕃 / 西藏",
+      "en": "Tibet",
+      "kind": "polity",
+      "color": "#b688c2",
+      "aliases": [
+        "Tibetan Empire",
+        "Tufan Empire",
+        "Tibet",
+        "Zhangzhung Kingdom"
+      ]
+    },
+    {
+      "polityId": "japan",
+      "zh": "日本",
+      "en": "Japan",
+      "kind": "polity",
+      "color": "#cf7b88",
+      "aliases": [
+        "Yamato",
+        "Imperial Japan (Fujiwara)",
+        "Shogun Japan (Kamakura)",
+        "Japan (Warring States)",
+        "Tokugawa shogunate",
+        "Japan",
+        "Imperial Japan",
+        "Empire of Japan",
+        "Japan (USA)"
+      ]
+    },
+    {
+      "polityId": "korea",
+      "zh": "朝鲜半岛",
+      "en": "Korea",
+      "kind": "polity",
+      "color": "#729acb",
+      "aliases": [
+        "Gojoseon",
+        "Koguryo",
+        "Paekche",
+        "Silla",
+        "Silia",
+        "Goryeo",
+        "Korea",
+        "Korea, Republic of",
+        "Korea, Democratic People's Republic of"
+      ]
+    },
+    {
+      "polityId": "vietnam",
+      "zh": "越南",
+      "en": "Vietnam",
+      "kind": "polity",
+      "color": "#85c2a7",
+      "aliases": [
+        "Đại Việt",
+        "Annam",
+        "Tonkin",
+        "Cochin China",
+        "Vietnam"
+      ]
+    },
+    {
+      "polityId": "siam-thailand",
+      "zh": "暹罗 / 泰国",
+      "en": "Siam / Thailand",
+      "kind": "polity",
+      "color": "#7ab39e",
+      "aliases": [
+        "Ayutthaya",
+        "Sukhothai",
+        "Kingdom of Sukhotai",
+        "Rattanakosin Kingdom",
+        "Siam",
+        "Thailand"
+      ]
+    },
+    {
+      "polityId": "khmer-cambodia",
+      "zh": "高棉 / 柬埔寨",
+      "en": "Khmer / Cambodia",
+      "kind": "polity",
+      "color": "#9599c7",
+      "aliases": [
+        "Funan",
+        "Chen-La",
+        "Khmer Empire",
+        "Cambodia"
+      ]
+    },
+    {
+      "polityId": "burma",
+      "zh": "缅甸",
+      "en": "Burma / Myanmar",
+      "kind": "polity",
+      "color": "#a9af74",
+      "aliases": [
+        "Pagan",
+        "Kingdom of Pagan",
+        "Bagan",
+        "Ava",
+        "Pegu",
+        "Burmese kingdoms",
+        "Burma"
+      ]
+    },
+    {
+      "polityId": "india-delhi-mughal",
+      "zh": "印度 / 莫卧儿",
+      "en": "India / Mughal",
+      "kind": "polity",
+      "color": "#d49a63",
+      "aliases": [
+        "Mauryan Empire",
+        "Gupta Empire",
+        "Sultanate of Delhi",
+        "Mughal Empire",
+        "Maratha Confederacy",
+        "Maratha",
+        "India",
+        "British Raj"
+      ]
+    },
+    {
+      "polityId": "persia-iran",
+      "zh": "波斯 / 伊朗",
+      "en": "Persia / Iran",
+      "kind": "polity",
+      "color": "#66adb6",
+      "aliases": [
+        "Achaemenid Empire",
+        "Parthia",
+        "Parthian Empire",
+        "Sasanian Empire",
+        "Safavid Empire",
+        "Persia",
+        "Persi",
+        "Iran"
+      ]
+    },
+    {
+      "polityId": "arab-caliphates",
+      "zh": "阿拉伯诸帝国",
+      "en": "Arab Caliphates",
+      "kind": "polity",
+      "color": "#6eb387",
+      "aliases": [
+        "Umayyad Caliphate",
+        "Abbasid Caliphate",
+        "Fatimid Caliphate"
+      ]
+    },
+    {
+      "polityId": "ottoman-turkey",
+      "zh": "奥斯曼帝国 / 土耳其",
+      "en": "Ottoman Empire / Turkey",
+      "kind": "polity",
+      "color": "#c9696b",
+      "aliases": [
+        "Ottoman Empire",
+        "Ottoman Sultanate",
+        "Turkey",
+        "Republic of Turkey"
+      ]
+    },
+    {
+      "polityId": "rome-byzantine",
+      "zh": "罗马 / 拜占庭",
+      "en": "Roman / Byzantine Empire",
+      "kind": "polity",
+      "color": "#b8688c",
+      "aliases": [
+        "Roman Republic",
+        "Roman Empire",
+        "Western Roman Empire",
+        "Eastern Roman Empire",
+        "Byzantine Empire",
+        "Rome"
+      ]
+    },
+    {
+      "polityId": "egypt",
+      "zh": "埃及",
+      "en": "Egypt",
+      "kind": "polity",
+      "color": "#cfa85c",
+      "aliases": [
+        "Egypt",
+        "Ptolemaic Kingdom",
+        "Mamluke Sultanate"
+      ]
+    },
+    {
+      "polityId": "russia-ussr",
+      "zh": "俄罗斯 / 苏联",
+      "en": "Russia / USSR",
+      "kind": "polity",
+      "color": "#7ea87e",
+      "aliases": [
+        "Grand Duchy of Moscow",
+        "Tsardom of Muscovy",
+        "Russian Empire",
+        "Russia",
+        "USSR"
+      ]
+    },
+    {
+      "polityId": "france",
+      "zh": "法国",
+      "en": "France",
+      "kind": "polity",
+      "color": "#6892c9",
+      "aliases": [
+        "Frankish Kingdom",
+        "Carolingian Empire",
+        "West Francia",
+        "Kingdom of France",
+        "France",
+        "French Indochina",
+        "French Indo-China",
+        "French West Africa",
+        "French Equatorial Africa"
+      ]
+    },
+    {
+      "polityId": "uk-england",
+      "zh": "英国 / 大不列颠",
+      "en": "United Kingdom / England",
+      "kind": "polity",
+      "color": "#cf727c",
+      "aliases": [
+        "England",
+        "England and Ireland",
+        "Great Britain",
+        "United Kingdom",
+        "United Kingdom of Great Britain and Ireland",
+        "UK",
+        "British Raj",
+        "British East India Company"
+      ]
+    },
+    {
+      "polityId": "spain",
+      "zh": "西班牙",
+      "en": "Spain",
+      "kind": "polity",
+      "color": "#d6b05c",
+      "aliases": [
+        "Castile",
+        "Castilla",
+        "Castille",
+        "Aragón",
+        "Spanish Habsburg",
+        "Spain",
+        "Viceroyalty of New Spain",
+        "Viceroyalty of Peru",
+        "Viceroyalty of New Granada",
+        "Viceroyalty of the Río de la Plata"
+      ]
+    },
+    {
+      "polityId": "portugal",
+      "zh": "葡萄牙",
+      "en": "Portugal",
+      "kind": "polity",
+      "color": "#6ba683",
+      "aliases": [
+        "Portugal",
+        "Portuguese Brazil",
+        "Portuguese East Africa",
+        "Portuguese Guinea",
+        "Angola (Portugal)",
+        "Mozambique (Portugal)"
+      ]
+    },
+    {
+      "polityId": "germany-hre",
+      "zh": "神圣罗马帝国 / 德国",
+      "en": "HRE / Germany",
+      "kind": "polity",
+      "color": "#9c8f78",
+      "aliases": [
+        "East Francia",
+        "Holy Roman Empire",
+        "Prussia",
+        "North German Confederation",
+        "German Empire",
+        "Germany"
+      ]
+    },
+    {
+      "polityId": "austria-habsburg",
+      "zh": "奥地利 / 奥匈帝国",
+      "en": "Austria / Austria-Hungary",
+      "kind": "polity",
+      "color": "#bfa97a",
+      "aliases": [
+        "Habsburg Austria",
+        "Austrian Empire",
+        "Austria Hungary",
+        "Austro-Hungarian Empire",
+        "Austria"
+      ]
+    },
+    {
+      "polityId": "italy",
+      "zh": "意大利",
+      "en": "Italy",
+      "kind": "polity",
+      "color": "#7db58c",
+      "aliases": [
+        "Italy",
+        "Kingdom of Italy",
+        "Papal States",
+        "Venice",
+        "Kingdom of Sardinia",
+        "Sardinia-Piedmont"
+      ]
+    },
+    {
+      "polityId": "netherlands",
+      "zh": "荷兰",
+      "en": "Netherlands",
+      "kind": "polity",
+      "color": "#d68c54",
+      "aliases": [
+        "Dutch Republic",
+        "Netherlands",
+        "Neterlands",
+        "United Kingdom of Netherlands",
+        "Dutch East Indies",
+        "Netherlands Indies"
+      ]
+    },
+    {
+      "polityId": "poland-lithuania",
+      "zh": "波兰 / 波兰立陶宛",
+      "en": "Poland / Poland-Lithuania",
+      "kind": "polity",
+      "color": "#c97b96",
+      "aliases": [
+        "Poland",
+        "Poland-Lithuania",
+        "Polish–Lithuanian Commonwealth",
+        "Lithuania"
+      ]
+    },
+    {
+      "polityId": "sweden",
+      "zh": "瑞典",
+      "en": "Sweden",
+      "kind": "polity",
+      "color": "#6996bf",
+      "aliases": [
+        "Sweden",
+        "Sweden–Norway"
+      ]
+    },
+    {
+      "polityId": "denmark-norway",
+      "zh": "丹麦 / 丹麦-挪威",
+      "en": "Denmark / Denmark-Norway",
+      "kind": "polity",
+      "color": "#bf7373",
+      "aliases": [
+        "Denmark",
+        "Danemark",
+        "Denmark-Norway",
+        "Norway",
+        "Kingdom of Norway"
+      ]
+    },
+    {
+      "polityId": "ethiopia",
+      "zh": "埃塞俄比亚",
+      "en": "Ethiopia",
+      "kind": "polity",
+      "color": "#84b06b",
+      "aliases": [
+        "Axum",
+        "Abyssinia",
+        "Ethiopia"
+      ]
+    },
+    {
+      "polityId": "morocco",
+      "zh": "摩洛哥",
+      "en": "Morocco",
+      "kind": "polity",
+      "color": "#ba7663",
+      "aliases": [
+        "Idrisid Caliphate",
+        "Almoravid dynasty",
+        "Almohad Caliphate",
+        "Merinides",
+        "Wattasid Caliphate",
+        "Watassid Morocco",
+        "Morocco"
+      ]
+    },
+    {
+      "polityId": "west-africa-empires",
+      "zh": "西非诸帝国（加纳/马里/桑海）",
+      "en": "West African Empires",
+      "kind": "polity",
+      "color": "#c79a56",
+      "aliases": [
+        "Empire of Ghana",
+        "Ghana",
+        "Mali",
+        "Songhai"
+      ]
+    },
+    {
+      "polityId": "kanem-bornu",
+      "zh": "加涅姆-博尔努",
+      "en": "Kanem-Bornu",
+      "kind": "polity",
+      "color": "#9f87ba",
+      "aliases": [
+        "Kanem",
+        "Kanem-Bornu"
+      ]
+    },
+    {
+      "polityId": "usa",
+      "zh": "美国",
+      "en": "United States",
+      "kind": "polity",
+      "color": "#678fc2",
+      "aliases": [
+        "United States",
+        "United States of America",
+        "USA"
+      ]
+    },
+    {
+      "polityId": "mexico-aztec",
+      "zh": "墨西哥 / 阿兹特克",
+      "en": "Mexico / Aztec",
+      "kind": "polity",
+      "color": "#75ab79",
+      "aliases": [
+        "Aztec Empire",
+        "Mexico"
+      ]
+    },
+    {
+      "polityId": "peru-inca",
+      "zh": "秘鲁 / 印加",
+      "en": "Peru / Inca",
+      "kind": "polity",
+      "color": "#c98c5b",
+      "aliases": [
+        "Inca Empire",
+        "Peru"
+      ]
+    },
+    {
+      "polityId": "brazil",
+      "zh": "巴西",
+      "en": "Brazil",
+      "kind": "polity",
+      "color": "#76b06b",
+      "aliases": [
+        "Kingdom of Brazil",
+        "Brazil"
+      ]
+    },
+    {
+      "polityId": "canada",
+      "zh": "加拿大",
+      "en": "Canada",
+      "kind": "polity",
+      "color": "#c96e6e",
+      "aliases": [
+        "New France",
+        "Canada"
+      ]
+    },
+    {
+      "polityId": "australia",
+      "zh": "澳大利亚",
+      "en": "Australia",
+      "kind": "polity",
+      "color": "#73a9b8",
+      "aliases": [
+        "Australia"
+      ]
+    }
+  ]
+}

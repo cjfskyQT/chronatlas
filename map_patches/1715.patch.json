@@ -1,0 +1,30 @@
+{
+  "notes": {
+    "zh": "该年源图已无后明割据面。统一清朝名号，增补西台湾的概略行政范围；其余沿用原图。",
+    "en": "The upstream map already lacks a post-Ming holdout. Qing naming is normalized and approximate western Taiwan administration is carried forward."
+  },
+  "references": [
+    "https://afe.easia.columbia.edu/timelines/china_timeline.htm",
+    "https://assets.cambridge.org/97805212/43322/excerpt/9780521243322_excerpt.pdf"
+  ],
+  "operations": [
+    {
+      "op": "rename",
+      "match": [
+        "Manchu Empire"
+      ],
+      "name": "Qing Empire",
+      "owner": "Qing Empire"
+    },
+    {
+      "op": "add_feature",
+      "name": "Western Taiwan (Qing)",
+      "from": {
+        "year": 1700,
+        "name": "Western Taiwan (Qing)"
+      },
+      "owner": "Qing Empire",
+      "style": "approximate"
+    }
+  ]
+}

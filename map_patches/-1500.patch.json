@@ -1,0 +1,67 @@
+{
+  "notes": {
+    "zh": "移除过早出现的王国标签。早商色面仅表示郑州与黄河中游核心分布，外围控制范围未定。",
+    "en": "Removed anachronistic kingdom labels. The early Shang area represents a core around Zhengzhou and the middle Yellow River. Its outer reach is uncertain."
+  },
+  "references": [
+    "https://www.metmuseum.org/toah/ht/03/eac.html"
+  ],
+  "operations": [
+    {
+      "op": "remove",
+      "match": [
+        "Zhoa",
+        "Kingdom of David and Solomon",
+        "Wu"
+      ]
+    },
+    {
+      "op": "add_feature",
+      "name": "Early Shang core",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              109.5,
+              34
+            ],
+            [
+              110.4,
+              35.5
+            ],
+            [
+              112.9,
+              36.4
+            ],
+            [
+              115.8,
+              35.3
+            ],
+            [
+              116.4,
+              33.8
+            ],
+            [
+              114.4,
+              32.4
+            ],
+            [
+              112.6,
+              32.4
+            ],
+            [
+              110.7,
+              33.2
+            ],
+            [
+              109.5,
+              34
+            ]
+          ]
+        ]
+      },
+      "style": "approximate"
+    }
+  ]
+}

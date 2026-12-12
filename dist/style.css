@@ -71,6 +71,8 @@ aside div{display:grid;justify-items:center}
 #mapKey{position:absolute;bottom:calc(var(--bar) + 3vh);left:65%;transform:translateX(-50%);gap:10px;font-size:13px;color:#c5d3e2;letter-spacing:.07em;text-shadow:0 1px 6px #000}
 #mapKey b{width:32px;height:2px;background:var(--gold);position:relative}
 #mapKey b:after{content:"";position:absolute;left:13px;top:-2px;width:6px;height:6px;border-radius:100%;background:#fff6cb;box-shadow:0 0 8px #ffa52f}
+#scaleBar{position:absolute;right:calc(3.5vw + 64px);bottom:calc(var(--bar) + 3vh);display:flex;flex-direction:column;align-items:flex-end;gap:4px;font-size:12px;color:#dce8f5;letter-spacing:.04em;text-shadow:0 1px 4px #000,0 0 8px #000;pointer-events:none}
+#scaleBar i{display:block;height:5px;border:1.5px solid #e6c68b;border-top:none;box-shadow:0 1px 4px #0009}
 .place{position:absolute;pointer-events:auto;color:#fff5df;text-shadow:0 1px 4px #000,0 1px 8px #000,0 0 3px #000;font-size:15px;letter-spacing:.04em;font-weight:600;line-height:1.2;transform:translate(-50%,-50%);height:30px;min-width:26px}
 .place.major{font-size:18px;color:#ffdd95}
 footer{height:var(--bar);bottom:0;background:linear-gradient(#0a1523df,#07101bee);border-top:1px solid #c4dcf235;backdrop-filter:blur(16px);padding:0 3.6vw;gap:2vw}
@@ -145,6 +147,7 @@ h2{font:600 26px/1.4 var(--serif);color:#fae5bb}
  #ticks i:not(.big):not(.med){display:none}
  #speed{min-width:38px;font-size:13px}
  #progress{margin-top:10px}body.touring #description{display:none}
+ #scaleBar{right:4vw;bottom:calc(var(--bar) + 1.6vh);font-size:11px}
  #toast{bottom:auto;top:70px}
 }
 @media(max-height:680px) and (max-width:800px){

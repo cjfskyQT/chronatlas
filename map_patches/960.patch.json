@@ -1,0 +1,207 @@
+{
+  "base": 1000,
+  "notes": {
+    "zh": "从 1000 年宋的范围取开封周边北宋核心。保留南唐、吴越和北汉的近似活动区，避免将之后的统一提前。",
+    "en": "Uses the 1000 Song outline for a clipped Northern Song core. Southern Tang, Wuyue and Northern Han are shown as generalized regions."
+  },
+  "references": [
+    "https://afe.easia.columbia.edu/timelines/china_timeline.htm",
+    "https://www.metmuseum.org/toah/ht/07/eac.html"
+  ],
+  "operations": [
+    {
+      "op": "remove",
+      "match": [
+        "Song Empire",
+        "Xixia"
+      ]
+    },
+    {
+      "op": "add_feature",
+      "name": "Northern Song",
+      "from": {
+        "year": 1000,
+        "name": "Song Empire"
+      },
+      "owner": "Song Empire",
+      "clip": [
+        [
+          105,
+          29
+        ],
+        [
+          110,
+          30.2
+        ],
+        [
+          115.5,
+          31
+        ],
+        [
+          121.7,
+          32.2
+        ],
+        [
+          125,
+          34
+        ],
+        [
+          125,
+          38
+        ],
+        [
+          117,
+          40
+        ],
+        [
+          113,
+          37.5
+        ],
+        [
+          110,
+          38.2
+        ],
+        [
+          106,
+          36
+        ]
+      ],
+      "style": "approximate"
+    },
+    {
+      "op": "add_feature",
+      "name": "Southern Tang",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              113.7,
+              27.8
+            ],
+            [
+              116.3,
+              27.4
+            ],
+            [
+              119.35,
+              29.4
+            ],
+            [
+              120.05,
+              31
+            ],
+            [
+              119.93,
+              33.1
+            ],
+            [
+              117.5,
+              33
+            ],
+            [
+              114.55,
+              31.6
+            ],
+            [
+              113.65,
+              30
+            ],
+            [
+              113.7,
+              27.8
+            ]
+          ]
+        ]
+      },
+      "carve": [
+        "Northern Song"
+      ],
+      "style": "approximate"
+    },
+    {
+      "op": "add_feature",
+      "name": "Wuyue",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              119.05,
+              27.3
+            ],
+            [
+              120.5,
+              27.1
+            ],
+            [
+              122.35,
+              29.4
+            ],
+            [
+              122,
+              31.5
+            ],
+            [
+              119.25,
+              31
+            ],
+            [
+              118.85,
+              29.3
+            ],
+            [
+              119.05,
+              27.3
+            ]
+          ]
+        ]
+      },
+      "carve": [
+        "Northern Song",
+        "Southern Tang"
+      ],
+      "style": "approximate"
+    },
+    {
+      "op": "add_feature",
+      "name": "Northern Han",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              111.1,
+              36.2
+            ],
+            [
+              113.8,
+              36.9
+            ],
+            [
+              114.2,
+              38.7
+            ],
+            [
+              112.5,
+              39.2
+            ],
+            [
+              111.2,
+              38
+            ],
+            [
+              111.1,
+              36.2
+            ]
+          ]
+        ]
+      },
+      "carve": [
+        "Northern Song",
+        "Liao"
+      ],
+      "style": "approximate"
+    }
+  ]
+}

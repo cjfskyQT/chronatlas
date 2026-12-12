@@ -1,0 +1,55 @@
+{
+  "notes": {
+    "zh": "以民国名标中国大陆，保留战后东北过渡范围。西藏表现为实际地方治理区，轮廓来自上游，使用虚线以免与主权边界混读。",
+    "en": "The mainland is named Republic of China. The postwar Northeast remains transitional. Tibet’s upstream outline marks de facto local administration and is dashed."
+  },
+  "references": [
+    "https://history.state.gov/countries/china",
+    "https://researchbriefings.files.parliament.uk/documents/SN05018/SN05018.pdf"
+  ],
+  "operations": [
+    {
+      "op": "rename",
+      "match": [
+        "China"
+      ],
+      "name": "Republic of China",
+      "owner": "Republic of China"
+    },
+    {
+      "op": "rename",
+      "match": [
+        "Xinjiang"
+      ],
+      "name": "Xinjiang",
+      "owner": "Republic of China"
+    },
+    {
+      "op": "rename",
+      "match": [
+        "Tibet"
+      ],
+      "name": "Tibet (de facto local administration)",
+      "owner": "Tibet",
+      "style": "administration"
+    },
+    {
+      "op": "rename",
+      "match": [
+        "Manchuria"
+      ],
+      "name": "Manchuria (postwar transition)",
+      "owner": "Manchuria",
+      "style": "administration"
+    },
+    {
+      "op": "rename",
+      "match": [
+        "Taiwan"
+      ],
+      "name": "Taiwan (Republic of China administration)",
+      "owner": "Republic of China",
+      "style": "administration"
+    }
+  ]
+}

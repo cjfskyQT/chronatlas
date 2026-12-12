@@ -1,0 +1,30 @@
+{
+  "notes": {
+    "zh": "统一民国政权名称。原军阀多边形仅作为当时民国大陆概略区，未划分各派势力或战时占领。",
+    "en": "Normalizes the republican polity name. The old warlord geometry remains a broad overview and does not distinguish factions or wartime occupation."
+  },
+  "references": [
+    "https://history.state.gov/countries/china",
+    "https://afe.easia.columbia.edu/timelines/china_timeline.htm"
+  ],
+  "operations": [
+    {
+      "op": "rename",
+      "match": [
+        "Chinese Warlords"
+      ],
+      "name": "Republic of China",
+      "owner": "Republic of China",
+      "style": "approximate"
+    },
+    {
+      "op": "rename",
+      "match": [
+        "Tibet"
+      ],
+      "name": "Tibet (de facto local administration)",
+      "owner": "Tibet",
+      "style": "administration"
+    }
+  ]
+}

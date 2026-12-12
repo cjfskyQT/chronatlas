@@ -1,0 +1,103 @@
+{
+  "base": 600,
+  "notes": {
+    "zh": "唐初以长安和关中为核心。只画能够代表主要势力的区域，大片空白表示没有为该年确认控制边界。",
+    "en": "Early Tang is shown around Chang’an and the Guanzhong basin. Selected rival power centers are schematic; unfilled areas have no reviewed extent for this year."
+  },
+  "references": [
+    "https://afe.easia.columbia.edu/timelines/china_timeline.htm",
+    "https://www.metmuseum.org/toah/ht/06/eac.html"
+  ],
+  "operations": [
+    {
+      "op": "remove",
+      "match": [
+        "Sui Empire"
+      ]
+    },
+    {
+      "op": "add_feature",
+      "name": "Tang Empire",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              104.7,
+              32.9
+            ],
+            [
+              106,
+              36.6
+            ],
+            [
+              110.3,
+              36.6
+            ],
+            [
+              112.8,
+              38.9
+            ],
+            [
+              114.2,
+              37.8
+            ],
+            [
+              112.2,
+              35.2
+            ],
+            [
+              109.9,
+              33.2
+            ],
+            [
+              105.9,
+              31.5
+            ],
+            [
+              104.7,
+              32.9
+            ]
+          ]
+        ]
+      },
+      "style": "approximate"
+    },
+    {
+      "op": "add_feature",
+      "name": "Luoyang Sui court",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              111.5,
+              33.7
+            ],
+            [
+              113.1,
+              33.4
+            ],
+            [
+              114.7,
+              34.6
+            ],
+            [
+              113.6,
+              35.5
+            ],
+            [
+              112.1,
+              35.4
+            ],
+            [
+              111.5,
+              33.7
+            ]
+          ]
+        ]
+      },
+      "style": "approximate"
+    }
+  ]
+}

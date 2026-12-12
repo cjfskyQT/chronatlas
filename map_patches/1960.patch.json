@@ -1,0 +1,20 @@
+{
+  "notes": {
+    "zh": "参考 1951 年协议及随后管辖变化，将原图西藏独立实色面与中国面合并。西藏自治区的正式设立晚于 1960 年。",
+    "en": "Following the 1951 agreement and subsequent administration, the differently colored upstream Tibet area is dissolved into the China geometry. The autonomous region was established later."
+  },
+  "references": [
+    "https://researchbriefings.files.parliament.uk/documents/SN05018/SN05018.pdf",
+    "https://digitallibrary.un.org/record/137258"
+  ],
+  "operations": [
+    {
+      "op": "replace_geometry",
+      "match": [
+        "China",
+        "Tibet"
+      ],
+      "name": "People's Republic of China"
+    }
+  ]
+}

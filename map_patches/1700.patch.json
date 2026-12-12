@@ -1,0 +1,75 @@
+{
+  "notes": {
+    "zh": "原后明割据面已归入清，西南内部接缝合并。原图错置的荷兰福尔摩沙不再显示，台湾只将有据可循的西部近似区归入清。",
+    "en": "The expired post-Ming polygon is dissolved into Qing. Dutch Formosa is removed. Approximate Qing administration is shown in western Taiwan."
+  },
+  "references": [
+    "https://afe.easia.columbia.edu/timelines/china_timeline.htm",
+    "https://assets.cambridge.org/97805212/43322/excerpt/9780521243322_excerpt.pdf"
+  ],
+  "operations": [
+    {
+      "op": "replace_geometry",
+      "match": [
+        "Post-Ming Warlords",
+        "Manchu Empire"
+      ],
+      "name": "Qing Empire"
+    },
+    {
+      "op": "remove",
+      "match": [
+        "Dutch Formosa"
+      ]
+    },
+    {
+      "op": "add_feature",
+      "name": "Western Taiwan (Qing)",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.06,
+              22.1
+            ],
+            [
+              120.87,
+              22.55
+            ],
+            [
+              121.55,
+              24.82
+            ],
+            [
+              121.51,
+              25.25
+            ],
+            [
+              120.34,
+              24.2
+            ],
+            [
+              120.1,
+              23.16
+            ],
+            [
+              120.06,
+              22.1
+            ]
+          ]
+        ]
+      },
+      "style": "approximate"
+    },
+    {
+      "op": "rename",
+      "match": [
+        "Western Taiwan (Qing)"
+      ],
+      "name": "Western Taiwan (Qing)",
+      "owner": "Qing Empire",
+      "style": "approximate"
+    }
+  ]
+}

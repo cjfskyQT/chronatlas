@@ -1,0 +1,29 @@
+{
+  "notes": {
+    "zh": "西南原后明军阀范围改称南明及地方势力，因当时控制分散而保留过渡样式。",
+    "en": "The southwestern successor area is styled as a transition zone for Southern Ming and regional forces."
+  },
+  "references": [
+    "https://assets.cambridge.org/97805212/43322/excerpt/9780521243322_excerpt.pdf",
+    "https://afe.easia.columbia.edu/timelines/china_timeline.htm"
+  ],
+  "operations": [
+    {
+      "op": "rename",
+      "match": [
+        "Post-Ming Warlords"
+      ],
+      "name": "Southern Ming and regional forces",
+      "owner": "Southern Ming",
+      "style": "approximate"
+    },
+    {
+      "op": "rename",
+      "match": [
+        "Manchu Empire"
+      ],
+      "name": "Qing Empire",
+      "owner": "Qing Empire"
+    }
+  ]
+}

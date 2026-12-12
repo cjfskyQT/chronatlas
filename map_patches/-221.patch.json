@@ -1,0 +1,62 @@
+{
+  "base": -200,
+  "notes": {
+    "zh": "用前 200 年早期汉疆域约束秦统一后的范围。岭南征服发生在统一六国之后，已从秦的近似面扣除。",
+    "en": "Early Han geometry constrains Qin's extent after unification. Far southern conquests came later and are carved out."
+  },
+  "references": [
+    "https://afe.easia.columbia.edu/timelines/china_timeline.htm",
+    "https://tile.loc.gov/storage-services/master/frd/frdcstdy/ch/chinacountrystud00word/chinacountrystud00word.pdf#page=60"
+  ],
+  "operations": [
+    {
+      "op": "remove",
+      "match": [
+        "Han Empire"
+      ]
+    },
+    {
+      "op": "add_feature",
+      "name": "Qin Empire",
+      "from": {
+        "year": -200,
+        "name": "Han Empire"
+      },
+      "clip": [
+        [
+          95,
+          27
+        ],
+        [
+          104,
+          27
+        ],
+        [
+          110,
+          25.2
+        ],
+        [
+          115,
+          25.3
+        ],
+        [
+          126,
+          26.4
+        ],
+        [
+          130,
+          40.7
+        ],
+        [
+          121,
+          43
+        ],
+        [
+          96,
+          46
+        ]
+      ],
+      "style": "approximate"
+    }
+  ]
+}

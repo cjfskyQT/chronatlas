@@ -1,0 +1,28 @@
+{
+  "base": 1994,
+  "notes": {
+    "zh": "采用 1994 年图表示苏联解体后各共和国轮廓，并合并当时仍在一起的捷克斯洛伐克和埃塞俄比亚、厄立特里亚。其他变动较快地区仍有年代误差。",
+    "en": "Uses 1994 geometry for the former Soviet republics. Czechoslovakia and the then-undivided Ethiopia–Eritrea area are restored. Other fast-changing borders may differ."
+  },
+  "references": [
+    "https://history.state.gov/departmenthistory/short-history/berlinwall"
+  ],
+  "operations": [
+    {
+      "op": "replace_geometry",
+      "match": [
+        "Czech Republic",
+        "Slovakia"
+      ],
+      "name": "Czechoslovakia"
+    },
+    {
+      "op": "replace_geometry",
+      "match": [
+        "Ethiopia",
+        "Eritrea"
+      ],
+      "name": "Ethiopia"
+    }
+  ]
+}

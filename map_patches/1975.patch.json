@@ -1,0 +1,29 @@
+{
+  "base": 1960,
+  "notes": {
+    "zh": "呈现越南战争结束后南北均由胜方控制的年底态势。越南国家正式统一在 1976 年。世界其他区域沿用 1960 年资料背景。",
+    "en": "Uses a year-end view after the fall of Saigon. Formal reunification was in 1976. Other world regions retain the 1960 geographic base."
+  },
+  "references": [
+    "https://history.state.gov/countries/vietnam",
+    "https://history.state.gov/historicaldocuments/frus1969-76ve12/d80"
+  ],
+  "operations": [
+    {
+      "op": "remove",
+      "match": [
+        "Vietnam"
+      ]
+    },
+    {
+      "op": "add_feature",
+      "name": "Vietnam (1975 transition)",
+      "from": {
+        "year": 1994,
+        "name": "Vietnam"
+      },
+      "owner": "Vietnam",
+      "style": "approximate"
+    }
+  ]
+}

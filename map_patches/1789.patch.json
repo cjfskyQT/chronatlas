@@ -1,0 +1,20 @@
+{
+  "base": 1783,
+  "notes": {
+    "zh": "法国大革命爆发时君主制尚未废除，仍用王国时代边界。其他地区沿用 1783 年底图。",
+    "en": "The monarchy still existed when the Revolution began. France retains its kingdom-era boundary. Elsewhere this uses the 1783 base."
+  },
+  "references": [
+    "https://www.assemblee-nationale.fr/dyn/histoire-et-patrimoine/revolution-francaise"
+  ],
+  "operations": [
+    {
+      "op": "rename",
+      "match": [
+        "France"
+      ],
+      "name": "Kingdom of France",
+      "owner": "France"
+    }
+  ]
+}

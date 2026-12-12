@@ -1,0 +1,102 @@
+{
+  "notes": {
+    "zh": "东北原辽面并入金，按淮河至秦岭一带概化金宋边界。西辽使用已有中亚面。统一前蒙古使用族群区域名。",
+    "en": "The obsolete northeastern Liao area joins Jin. A generalized Huai–Qinling division separates Jin and Southern Song. Kara Khitai retains its existing Central Asian outline. The pre-unification Mongol area is shown as a tribal region."
+  },
+  "references": [
+    "https://www.metmuseum.org/toah/ht/07/eac.html",
+    "https://www.metmuseum.org/toah/hd/khan1/hd_khan1.htm",
+    "https://afe.easia.columbia.edu/timelines/china_timeline.htm"
+  ],
+  "operations": [
+    {
+      "op": "partition",
+      "match": [
+        "Song Empire"
+      ],
+      "name": "Jin (Song frontier)",
+      "clip": [
+        [
+          96,
+          33.5
+        ],
+        [
+          104,
+          33
+        ],
+        [
+          108,
+          33.4
+        ],
+        [
+          112,
+          32.6
+        ],
+        [
+          116,
+          33
+        ],
+        [
+          122,
+          33.7
+        ],
+        [
+          130,
+          33.7
+        ],
+        [
+          130,
+          55
+        ],
+        [
+          96,
+          55
+        ]
+      ],
+      "owner": "Jin dynasty",
+      "style": "approximate"
+    },
+    {
+      "op": "replace_geometry",
+      "match": [
+        "Liao",
+        "Jin (Song frontier)"
+      ],
+      "name": "Jin dynasty"
+    },
+    {
+      "op": "rename",
+      "match": [
+        "Song Empire"
+      ],
+      "name": "Southern Song",
+      "owner": "Song Empire",
+      "style": "approximate"
+    },
+    {
+      "op": "rename",
+      "match": [
+        "Kara Khitai Khaganate"
+      ],
+      "name": "Western Liao",
+      "owner": "Western Liao"
+    },
+    {
+      "op": "rename",
+      "match": [
+        "Mongol Empire"
+      ],
+      "name": "Mongol and neighboring steppe peoples",
+      "owner": "Mongol and neighboring steppe peoples",
+      "style": "approximate"
+    },
+    {
+      "op": "rename",
+      "match": [
+        "Nan Chao"
+      ],
+      "name": "Dali Kingdom",
+      "owner": "Dali Kingdom"
+    }
+  ]
+}

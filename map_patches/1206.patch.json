@@ -1,0 +1,71 @@
+{
+  "base": 1200,
+  "notes": {
+    "zh": "成吉思汗被推举后的蒙古核心区。用漠北示意面替代覆盖过广的原族群区；其他地区沿用 1200 年背景。",
+    "en": "The Mongol core after Chinggis Khan's proclamation is schematic. Other regions carry forward from the 1200 map."
+  },
+  "references": [
+    "https://www.metmuseum.org/toah/hd/khan1/hd_khan1.htm",
+    "https://www.metmuseum.org/toah/ht/07/eac.html"
+  ],
+  "operations": [
+    {
+      "op": "remove",
+      "match": [
+        "Mongol and neighboring steppe peoples"
+      ]
+    },
+    {
+      "op": "add_feature",
+      "name": "Mongol Empire",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              90,
+              45.5
+            ],
+            [
+              95,
+              48.5
+            ],
+            [
+              100,
+              51.5
+            ],
+            [
+              112,
+              52.7
+            ],
+            [
+              119,
+              50.9
+            ],
+            [
+              122,
+              47.3
+            ],
+            [
+              116,
+              44.8
+            ],
+            [
+              105,
+              43.3
+            ],
+            [
+              97,
+              43.6
+            ],
+            [
+              90,
+              45.5
+            ]
+          ]
+        ]
+      },
+      "style": "approximate"
+    }
+  ]
+}

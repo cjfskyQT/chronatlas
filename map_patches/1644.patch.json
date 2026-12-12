@@ -1,0 +1,152 @@
+{
+  "base": 1600,
+  "notes": {
+    "zh": "年底态势示意。清入关占据北京，南明与大顺仍在。采用明末区域面与清初邻年几何进行粗分，不代表逐月军事控制。",
+    "en": "A schematic late-1644 view. The Qing held Beijing after entering the pass while Southern Ming and Shun persisted. Polygons are broad areas, not monthly front lines."
+  },
+  "references": [
+    "https://afe.easia.columbia.edu/timelines/china_timeline.htm",
+    "https://assets.cambridge.org/97805212/43322/excerpt/9780521243322_excerpt.pdf"
+  ],
+  "operations": [
+    {
+      "op": "rename",
+      "match": [
+        "Ming Chinese Empire"
+      ],
+      "name": "Ming transition zone",
+      "owner": "Ming Empire",
+      "style": "approximate"
+    },
+    {
+      "op": "partition",
+      "match": [
+        "Ming transition zone"
+      ],
+      "name": "Southern Ming",
+      "clip": [
+        [
+          99,
+          25
+        ],
+        [
+          105,
+          25
+        ],
+        [
+          110,
+          27
+        ],
+        [
+          112,
+          30
+        ],
+        [
+          115.8,
+          32.2
+        ],
+        [
+          119.3,
+          33.35
+        ],
+        [
+          124,
+          33.15
+        ],
+        [
+          126,
+          24
+        ],
+        [
+          126,
+          13
+        ],
+        [
+          99,
+          13
+        ]
+      ],
+      "owner": "Southern Ming",
+      "style": "approximate"
+    },
+    {
+      "op": "partition",
+      "match": [
+        "Ming transition zone"
+      ],
+      "name": "Shun dynasty",
+      "clip": [
+        [
+          94,
+          26
+        ],
+        [
+          106,
+          26
+        ],
+        [
+          107.7,
+          31.4
+        ],
+        [
+          112,
+          32.3
+        ],
+        [
+          111.4,
+          37.5
+        ],
+        [
+          104.9,
+          39
+        ],
+        [
+          94,
+          41
+        ]
+      ],
+      "owner": "Shun dynasty",
+      "style": "approximate"
+    },
+    {
+      "op": "add_feature",
+      "name": "Qing Empire",
+      "from": {
+        "year": 1650,
+        "name": "Qing Empire"
+      },
+      "clip": [
+        [
+          111.7,
+          32.5
+        ],
+        [
+          120.5,
+          32.2
+        ],
+        [
+          129,
+          36
+        ],
+        [
+          139,
+          52
+        ],
+        [
+          121,
+          55
+        ],
+        [
+          113,
+          44
+        ]
+      ],
+      "carve": [
+        "Ming transition zone",
+        "Southern Ming",
+        "Shun dynasty"
+      ],
+      "style": "approximate"
+    }
+  ]
+}

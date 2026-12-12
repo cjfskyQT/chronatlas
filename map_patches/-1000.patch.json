@@ -1,0 +1,67 @@
+{
+  "notes": {
+    "zh": "西周为渭河流域至洛阳的王畿与主要活动带示意。移除无法按整年确认的统一王国面和年代不明的吴国面。",
+    "en": "Western Zhou shows the core and activity corridor from the Wei basin toward Luoyang. The uncertain United Monarchy and Wu extents are omitted."
+  },
+  "references": [
+    "https://www.metmuseum.org/toah/ht/03/eac.html"
+  ],
+  "operations": [
+    {
+      "op": "remove",
+      "match": [
+        "Zhoa",
+        "Kingdom of David and Solomon",
+        "Wu"
+      ]
+    },
+    {
+      "op": "add_feature",
+      "name": "Western Zhou core",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              105.5,
+              34.2
+            ],
+            [
+              107.4,
+              35.8
+            ],
+            [
+              110.2,
+              35.8
+            ],
+            [
+              113.3,
+              35.7
+            ],
+            [
+              114.8,
+              34.7
+            ],
+            [
+              113.3,
+              33.6
+            ],
+            [
+              110.4,
+              33
+            ],
+            [
+              107.8,
+              33.3
+            ],
+            [
+              105.5,
+              34.2
+            ]
+          ]
+        ]
+      },
+      "style": "approximate"
+    }
+  ]
+}

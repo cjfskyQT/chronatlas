@@ -1,0 +1,13 @@
+{
+  "base": 1914,
+  "notes": {
+    "zh": "采用 1914 年地图呈现清帝退位后的民国。西藏、外蒙古等争议区域沿用近邻图的实际控制近似，具体时间与范围有别。",
+    "en": "The 1914 world map is used for the post-abdication republic. Local control in Tibet and Mongolia is approximate and dates vary."
+  },
+  "references": [
+    "https://afe.easia.columbia.edu/timelines/china_timeline.htm",
+    "https://history.state.gov/countries/china",
+    "https://researchbriefings.files.parliament.uk/documents/SN05018/SN05018.pdf"
+  ],
+  "operations": []
+}

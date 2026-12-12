@@ -1,0 +1,72 @@
+{
+  "notes": {
+    "zh": "将隋代误置面替换为由 800 年唐代核心面约束的唐朝中原范围。西域羁縻、吐蕃争夺区与北部边线仍有不确定性。",
+    "en": "Replaces the misdated Sui region with a Tang core constrained by the 800 map. Frontier control in the west and north remains uncertain."
+  },
+  "references": [
+    "https://tile.loc.gov/storage-services/master/frd/frdcstdy/ch/chinacountrystud00word/chinacountrystud00word.pdf#page=60",
+    "https://www.metmuseum.org/toah/ht/06/eac.html"
+  ],
+  "operations": [
+    {
+      "op": "remove",
+      "match": [
+        "Sui Empire"
+      ]
+    },
+    {
+      "op": "add_feature",
+      "name": "Tang Empire",
+      "from": {
+        "year": 800,
+        "name": "Tang Empire"
+      },
+      "clip": [
+        [
+          98,
+          20
+        ],
+        [
+          105,
+          18
+        ],
+        [
+          111,
+          17
+        ],
+        [
+          120,
+          19
+        ],
+        [
+          128,
+          32
+        ],
+        [
+          130,
+          42
+        ],
+        [
+          123,
+          42
+        ],
+        [
+          116,
+          42
+        ],
+        [
+          109,
+          41.9
+        ],
+        [
+          99,
+          40
+        ]
+      ],
+      "carve": [
+        "Tufan Empire"
+      ],
+      "style": "approximate"
+    }
+  ]
+}

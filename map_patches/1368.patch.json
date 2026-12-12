@@ -1,0 +1,79 @@
+{
+  "base": 1400,
+  "notes": {
+    "zh": "展示明朝建立及当年进入大都后的核心范围。云南与东北不按后期完整明图提前着色，漠北沿用近邻参考面。",
+    "en": "Ming's generalized core covers the founding and capture of Dadu in 1368. Later acquisitions in Yunnan and the northeast are excluded. The steppe is approximate."
+  },
+  "references": [
+    "https://www.metmuseum.org/toah/ht/07/eac.html",
+    "https://assets.cambridge.org/97805212/43322/excerpt/9780521243322_excerpt.pdf"
+  ],
+  "operations": [
+    {
+      "op": "partition",
+      "match": [
+        "Ming Empire"
+      ],
+      "name": "Yunnan and southwestern transition",
+      "clip": [
+        [
+          90,
+          17
+        ],
+        [
+          103,
+          17
+        ],
+        [
+          104.8,
+          26
+        ],
+        [
+          101,
+          29.2
+        ],
+        [
+          97,
+          32
+        ],
+        [
+          90,
+          32
+        ]
+      ],
+      "owner": "Yunnan and southwestern transition",
+      "style": "approximate"
+    },
+    {
+      "op": "partition",
+      "match": [
+        "Ming Empire"
+      ],
+      "name": "Liaodong frontier",
+      "clip": [
+        [
+          118.4,
+          38
+        ],
+        [
+          128.2,
+          37
+        ],
+        [
+          130.2,
+          46
+        ],
+        [
+          119.8,
+          46
+        ],
+        [
+          117.9,
+          41.1
+        ]
+      ],
+      "owner": "Liaodong frontier",
+      "style": "approximate"
+    }
+  ]
+}

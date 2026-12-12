@@ -1,0 +1,23 @@
+{
+  "base": 1945,
+  "notes": {
+    "zh": "年底示意。北京及大陆主要地区标为中华人民共和国，台湾当局与西藏地方治理分别标注。未按 1960 年疆界回填西藏。",
+    "en": "Late-year overview. Beijing and the main mainland areas are labeled PRC. Taiwan's administration and Tibet's local administration remain separate annotations."
+  },
+  "references": [
+    "https://history.state.gov/countries/china",
+    "https://afe.easia.columbia.edu/timelines/china_timeline.htm",
+    "https://researchbriefings.files.parliament.uk/documents/SN05018/SN05018.pdf"
+  ],
+  "operations": [
+    {
+      "op": "replace_geometry",
+      "match": [
+        "Republic of China",
+        "Xinjiang",
+        "Manchuria (postwar transition)"
+      ],
+      "name": "People's Republic of China"
+    }
+  ]
+}

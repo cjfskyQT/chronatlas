@@ -1,0 +1,61 @@
+{
+  "base": 1200,
+  "notes": {
+    "zh": "南宋建立，金军继续南下。图中北宋旧境为金宋易手区，金已稳定控制的北方与南宋核心采用概略线。",
+    "en": "The Southern Song was established as Jin forces continued south. The former Northern Song heartland is marked as a contested area between generalized cores."
+  },
+  "references": [
+    "https://www.metmuseum.org/toah/ht/07/eac.html",
+    "https://afe.easia.columbia.edu/timelines/china_timeline.htm"
+  ],
+  "operations": [
+    {
+      "op": "rename",
+      "match": [
+        "Mongol and neighboring steppe peoples"
+      ],
+      "name": "Mongol and neighboring steppe peoples",
+      "owner": "Mongol and neighboring steppe peoples",
+      "style": "approximate"
+    },
+    {
+      "op": "partition",
+      "match": [
+        "Jin dynasty"
+      ],
+      "name": "Jin–Song contested region",
+      "clip": [
+        [
+          95,
+          30
+        ],
+        [
+          131,
+          30
+        ],
+        [
+          131,
+          36.2
+        ],
+        [
+          115,
+          36.5
+        ],
+        [
+          111,
+          35.7
+        ],
+        [
+          103,
+          35.8
+        ],
+        [
+          95,
+          35
+        ]
+      ],
+      "owner": "Jin–Song contested region",
+      "style": "approximate"
+    }
+  ]
+}

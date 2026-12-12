@@ -1,0 +1,145 @@
+{
+  "notes": {
+    "zh": "用 1492 年明朝几何重建 1400 年中原底图并收敛东北边缘。漠北保留蒙古诸部示意，京都一带更正为室町幕府。",
+    "en": "Ming's 1400 core is reconstructed from 1492 geometry with a generalized northeastern limit. Mongol polities remain in the steppe. Kamakura is corrected to Muromachi."
+  },
+  "references": [
+    "https://www.metmuseum.org/toah/ht/07/eac.html",
+    "https://www.metmuseum.org/toah/ht/07/eaj.html",
+    "https://assets.cambridge.org/97805212/43322/excerpt/9780521243322_excerpt.pdf"
+  ],
+  "operations": [
+    {
+      "op": "partition",
+      "match": [
+        "Great Khanate"
+      ],
+      "name": "Northern Yuan and Mongol polities",
+      "clip": [
+        [
+          84,
+          38
+        ],
+        [
+          95,
+          39
+        ],
+        [
+          104,
+          41
+        ],
+        [
+          113,
+          41.7
+        ],
+        [
+          120,
+          44
+        ],
+        [
+          132,
+          46
+        ],
+        [
+          134,
+          57
+        ],
+        [
+          84,
+          57
+        ]
+      ],
+      "style": "approximate"
+    },
+    {
+      "op": "remove",
+      "match": [
+        "Great Khanate"
+      ]
+    },
+    {
+      "op": "add_feature",
+      "name": "Ming Empire",
+      "from": {
+        "year": 1492,
+        "name": "Ming Empire"
+      },
+      "clip": [
+        [
+          96,
+          24
+        ],
+        [
+          102,
+          24
+        ],
+        [
+          104,
+          29
+        ],
+        [
+          101,
+          33.5
+        ],
+        [
+          103,
+          37
+        ],
+        [
+          109,
+          39.8
+        ],
+        [
+          115,
+          41
+        ],
+        [
+          121,
+          42.7
+        ],
+        [
+          126,
+          41
+        ],
+        [
+          127,
+          34
+        ],
+        [
+          126,
+          20
+        ],
+        [
+          108,
+          17
+        ],
+        [
+          98,
+          21
+        ]
+      ],
+      "carve": [
+        "Northern Yuan and Mongol polities",
+        "Hainan"
+      ],
+      "style": "approximate"
+    },
+    {
+      "op": "rename",
+      "match": [
+        "Shogun Japan (Kamakura)"
+      ],
+      "name": "Muromachi shogunate",
+      "owner": "Muromachi shogunate"
+    },
+    {
+      "op": "rename",
+      "match": [
+        "Tibet"
+      ],
+      "name": "Phagmodrupa Tibet",
+      "owner": "Phagmodrupa Tibet",
+      "style": "approximate"
+    }
+  ]
+}

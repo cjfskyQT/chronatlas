@@ -1,0 +1,37 @@
+{
+  "notes": {
+    "zh": "清帝退位后的大陆政权更名为民国。新疆在图上同色，西藏用独立于主权填色的地方治理示意。",
+    "en": "Renames the mainland after Qing abdication. Xinjiang shares the republic's color; Tibet is textured to indicate local administration rather than a sovereignty classification."
+  },
+  "references": [
+    "https://history.state.gov/countries/china",
+    "https://researchbriefings.files.parliament.uk/documents/SN05018/SN05018.pdf"
+  ],
+  "operations": [
+    {
+      "op": "rename",
+      "match": [
+        "Manchu Empire"
+      ],
+      "name": "Republic of China",
+      "owner": "Republic of China"
+    },
+    {
+      "op": "rename",
+      "match": [
+        "Xinjiang"
+      ],
+      "name": "Xinjiang",
+      "owner": "Republic of China"
+    },
+    {
+      "op": "rename",
+      "match": [
+        "Tibet"
+      ],
+      "name": "Tibet (de facto local administration)",
+      "owner": "Tibet",
+      "style": "administration"
+    }
+  ]
+}

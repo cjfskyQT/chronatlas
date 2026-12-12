@@ -1,0 +1,21 @@
+{
+  "notes": {
+    "zh": "将 420 年已灭亡的晋改为当时南方的南齐。南界沿用原图，范围仍属近似。",
+    "en": "Southern Qi replaces the obsolete Jin label. External boundaries follow the upstream geometry and are approximate."
+  },
+  "references": [
+    "https://www.metmuseum.org/toah/ht/05/eac.html",
+    "https://www.metmuseum.org/toah/ht/06/eac.html"
+  ],
+  "operations": [
+    {
+      "op": "rename",
+      "match": [
+        "Jin Empire"
+      ],
+      "name": "Southern Qi",
+      "owner": "Southern Qi",
+      "style": "approximate"
+    }
+  ]
+}

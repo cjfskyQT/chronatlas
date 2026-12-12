@@ -1,6 +1,7 @@
 import * as THREE from "./three.js";
 import { miniatures } from "./miniatures.js";
-import { texture,regionAt,mapPixels } from "./territory.js";
+import { texture,previousTexture,transitionMix,regionAt,mapPixels,configureTexture,drawVectorTerritories,drawPolityLabels,setVisibility } from "./territory.js";
+import { createTileLayer } from "./tiles.js";
 
 const rad = Math.PI / 180;
 const clamp = THREE.MathUtils.clamp;
@@ -22,10 +23,17 @@ scene.add(world);
 const textureLoader = new THREE.TextureLoader();
 const terrain = textureLoader.load("earth.jpg",()=>{dirty=true});
 const relief = textureLoader.load("relief.png",()=>{dirty=true});
+if(webgl){
+  const maxAniso=webgl.capabilities.getMaxAnisotropy();
+  terrain.anisotropy=Math.min(8,maxAniso);
+  relief.anisotropy=Math.min(8,maxAniso);
+  configureTexture(maxAniso);
+}
+const tileLayer = webgl?createTileLayer(world,()=>webgl.capabilities.getMaxAnisotropy(),()=>{dirty=true}):null;
 const geometry = new THREE.SphereGeometry(1,256,144);
 geometry.rotateY(-Math.PI/2);
 const material = new THREE.ShaderMaterial({
-  uniforms:{earthMap:{value:terrain},heightMap:{value:relief},grid:{value:0},areas:{value:texture},borders:{value:0}},
+  uniforms:{earthMap:{value:terrain},heightMap:{value:relief},grid:{value:0},areas:{value:texture},priorAreas:{value:previousTexture},mapMix:{value:1},borders:{value:0}},
   vertexShader:`
     varying vec2 st;
     varying vec3 v;
@@ -41,6 +49,8 @@ const material = new THREE.ShaderMaterial({
     uniform sampler2D heightMap;
     uniform float grid;
     uniform sampler2D areas;
+    uniform sampler2D priorAreas;
+    uniform float mapMix;
     uniform float borders;
     void main(){
       vec3 base=texture2D(earthMap,st).rgb;
@@ -60,7 +70,18 @@ const material = new THREE.ShaderMaterial({
       color*=.28+.86*light;
       color+=vec3(.005,.024,.046);
       vec4 area=texture2D(areas,st);
-      color=mix(color,area.rgb*(.6+.56*light),area.a*borders);
+      float illumination=.6+.56*light;
+      if(mapMix<1.){
+        vec4 previous=texture2D(priorAreas,st);
+        vec3 oldColor=mix(color,previous.rgb*illumination,previous.a*borders);
+        vec3 nextColor=mix(color,area.rgb*illumination,area.a*borders);
+        color=mix(oldColor,nextColor,mapMix);
+        float changed=length(area.rgb*area.a-previous.rgb*previous.a);
+        float edge=smoothstep(.52,.87,area.a)*smoothstep(.12,.65,changed);
+        color+=vec3(.27,.14,.04)*edge*borders*sin(3.14159*mapMix);
+      }else{
+        color=mix(color,area.rgb*illumination,area.a*borders);
+      }
       vec2 coords=st*vec2(24.,12.);
       vec2 g=abs(fract(coords-.5)-.5)/max(fwidth(coords),vec2(.0001));
       color+=grid*.13*vec3(.7,.85,1.)*(1.-min(min(g.x,g.y),1.));
@@ -76,8 +97,9 @@ world.add(new THREE.Mesh(geometry,material));
 let w,h,cx,cy,radius,pixel,mobile,dirty=true;
 let lon=72,lat=29,zoom=1,target=[lon,lat,zoom],route,paths=[],labels=[];
 let lang=0,selected=-1,tour=null,modelBox=null;
-const layers={geography:true,borders:true,labels:true,route:true,grid:false};
-let onPlace=()=>{},onManual=()=>{},onRegion=()=>{},mapData;
+const layers={geography:true,borders:true,cultures:false,hdTiles:true,relief:false,labels:true,route:true,grid:false};
+let onPlace=()=>{},onManual=()=>{},onRegion=()=>{},mapData,priorMapData;
+let renderedMix=1;
 const pos = ([lng,latitude]) => new THREE.Vector3(
   Math.sin(lng*rad)*Math.cos(latitude*rad), Math.sin(latitude*rad), Math.cos(lng*rad)*Math.cos(latitude*rad)
 );
@@ -142,27 +164,82 @@ async function loadDetail(){
     geography=data;dirty=true;
   }catch{geography={loading:true}}
 }
-function drawDetail(){
+function computeViewBox(invQuat){
+  let minLon=180,maxLon=-180,minLat=90,maxLat=-90,spansAntimeridian=false;
+  const v=new THREE.Vector3();
+  for(let iy=0;iy<=6;iy++){
+    const sy=(iy/6)*h;
+    for(let ix=0;ix<=6;ix++){
+      const sx=(ix/6)*w;
+      const u=(sx-cx)/(radius*zoom),vv=(cy-sy)/(radius*zoom);
+      const r2=u*u+vv*vv;
+      if(r2>=0.999){spansAntimeridian=true;continue}
+      v.set(u,vv,Math.sqrt(1-r2)).applyQuaternion(invQuat);
+      const sLon=Math.atan2(v.x,v.z)/rad,sLat=Math.asin(clamp(v.y,-1,1))/rad;
+      if(sLon<minLon)minLon=sLon;if(sLon>maxLon)maxLon=sLon;
+      if(sLat<minLat)minLat=sLat;if(sLat>maxLat)maxLat=sLat;
+    }
+  }
+  if(Math.abs(lat)>68||maxLon-minLon>180)spansAntimeridian=true;
+  const pad=12/Math.max(1,zoom);
+  return {
+    minLon:Math.max(-180,minLon-pad),maxLon:Math.min(180,maxLon+pad),
+    minLat:Math.max(-90,minLat-pad),maxLat:Math.min(90,maxLat+pad),
+    spansAntimeridian,cx,cy,r:radius*zoom
+  };
+}
+function updateScaleBar(){
+  const el=document.getElementById("scaleBar");
+  if(!el)return;
+  const metersPerPx=6371000/Math.max(1,radius*zoom);
+  const targetMeters=metersPerPx*105;
+  const pow10=Math.pow(10,Math.floor(Math.log10(targetMeters)));
+  let nice=pow10;
+  for(const m of [1,2,5,10])if(m*pow10>=targetMeters*0.65){nice=m*pow10;break}
+  const px=Math.round(nice/metersPerPx);
+  el.querySelector("span").textContent=nice>=1000?(nice/1000)+" km":nice+" m";
+  el.querySelector("i").style.width=px+"px";
+}
+function drawDetail(vecBlend,mix){
   if(detail.width!==overlay.width||detail.height!==overlay.height){
     detail.width=overlay.width;detail.height=overlay.height;dc.setTransform(pixel,0,0,pixel,0,0);
   }
   dc.clearRect(0,0,w,h);
-  if(zoom<3||!layers.geography)return;
-  if(!geography){loadDetail();return}
-  if(geography.loading)return;
-  const margin=radius*zoom*.19;
-  for(const lines of [geography.coasts,geography.rivers]){
-    dc.beginPath();
-    for(const [,,coords,mid] of lines){
-      const center=project(mid);
-      if(center.z<0||center.x< -margin||center.x>w+margin||center.y< -margin||center.y>h+margin)continue;
-      for(let i=0;i<coords.length;i+=2){
-        const p=project(pos([coords[i]/1000,coords[i+1]/1000]));
-        if(i===0)dc.moveTo(p.x,p.y);else dc.lineTo(p.x,p.y);
+  const showRegions=layers.borders||layers.cultures;
+  const needGeo=zoom>=3&&layers.geography;
+  if(!showRegions&&!needGeo)return;
+  const viewBox=showRegions?computeViewBox(world.quaternion.clone().invert()):null;
+  if(showRegions&&vecBlend>0.01){
+    drawVectorTerritories(dc,w,h,project,pos,zoom,vecBlend,viewBox,()=>{dirty=true},mix);
+  }
+  if(needGeo){
+    if(!geography){loadDetail();return}
+    if(!geography.loading){
+      const margin=radius*zoom*.19;
+      for(const lines of [geography.coasts,geography.rivers]){
+        dc.beginPath();
+        for(const [,,coords,mid] of lines){
+          const center=project(mid);
+          if(center.z<0||center.x< -margin||center.x>w+margin||center.y< -margin||center.y>h+margin)continue;
+          for(let i=0;i<coords.length;i+=2){
+            const p=project(pos([coords[i]/1000,coords[i+1]/1000]));
+            if(i===0)dc.moveTo(p.x,p.y);else dc.lineTo(p.x,p.y);
+          }
+        }
+        dc.strokeStyle=lines===geography.coasts?"#d6f0fdc9":"#76cdf0b0";dc.lineWidth=zoom>14?1.5:1;dc.stroke();
       }
     }
-    dc.strokeStyle=lines===geography.coasts?"#d6f0fdc9":"#76cdf0b0";dc.lineWidth=zoom>14?1.5:1;dc.stroke();
   }
+  let polityBoxes=[];
+  if(showRegions&&layers.labels&&vecBlend>0.15){
+    const eventBoxes=[];
+    for(const l of labels){
+      const q=project(l.node);
+      if(q.z>0)eventBoxes.push({x:q.x,y:q.y,halfW:42,halfH:24});
+    }
+    polityBoxes=drawPolityLabels(dc,w,h,project,pos,zoom,lang,vecBlend*mix,viewBox,eventBoxes);
+  }
+  if(!needGeo||!geography||geography.loading)return;
   const occupied=[];
   dc.font="13px Segoe UI, Microsoft Yahei, sans-serif";
   for(const item of geography.cities){
@@ -170,6 +247,7 @@ function drawDetail(){
     if(p.z<=0||p.x<0||p.x>w||p.y<70||p.y>h-90)continue;
     if(occupied.some(q=>Math.abs(q.x-p.x)<110&&Math.abs(q.y-p.y)<42))continue;
     if(labels.some(l=>{const q=project(l.node);return q.z>0&&Math.hypot(q.x-p.x,q.y-p.y)<48}))continue;
+    if(polityBoxes.some(b=>Math.abs(p.x+28-b.x)<b.halfW+28&&Math.abs(p.y-b.y)<b.halfH+10))continue;
     occupied.push(p);
     const name=lang?item[2]:item[4]||item[2];
     dc.fillStyle="#ecf6ff";dc.lineWidth=3;dc.strokeStyle="#0e2236b0";dc.lineJoin="round";
@@ -199,7 +277,7 @@ function drawMarkers(){
     }
   }
 }
-function softwareGlobe(r){
+function softwareGlobe(r,blend,mix){
   if(!terrain.image) return;
   if(!pixels){
     const source=document.createElement("canvas");
@@ -222,21 +300,37 @@ function softwareGlobe(r){
     const j=4*(y*size+x),light=.32+.85*Math.max(0,-.48*u+.55*v+.72*z);
     const grid=layers.grid&&(Math.abs(lng/15-Math.round(lng/15))<.006||Math.abs(theta/15-Math.round(theta/15))<.006)?28:0;
     for(let k=0;k<3;k++)img.data[j+k]=pixels[i+k]*light+[3,11,20][k]+[70,145,230][k]*Math.pow(1-z,5)+grid;
-    if(mapData&&layers.borders){
-      const p=(Math.floor((i/4)%2048*1.5)+Math.floor(Math.floor(i/8192)*1.5)*3072)*4;
-      const alpha=mapData[p+3]/255;
-      for(let k=0;k<3;k++)img.data[j+k]=img.data[j+k]*(1-alpha)+mapData[p+k]*alpha;
+    if(mapData&&blend>0){
+      const p=(Math.floor((i/4)%2048*2)+Math.floor(Math.floor(i/8192)*2)*4096)*4;
+      const alpha=mapData[p+3]/255*blend*mix;
+      const oldAlpha=priorMapData?priorMapData[p+3]/255*blend*(1-mix):0;
+      for(let k=0;k<3;k++){
+        img.data[j+k]=img.data[j+k]*(1-alpha-oldAlpha)+mapData[p+k]*alpha+(priorMapData?.[p+k]||0)*oldAlpha;
+      }
     }
     img.data[j+3]=255;
   }
   c.putImageData(img,0,0);
 }
-function renderWorld(){
+function renderWorld(mix){
+  material.uniforms.mapMix.value=mix;
   const r=radius*zoom;
   world.rotation.set(lat*rad,-lon*rad,0);
   camera.left=-cx/r;camera.right=(w-cx)/r;camera.top=cy/r;camera.bottom=(cy-h)/r;camera.updateProjectionMatrix();
   modelBox=null;
+  const showRegions=layers.borders||layers.cultures;
+  const vecBlend=showRegions?clamp((zoom-2.0)/0.6,0,1):0;
+  material.uniforms.borders.value=showRegions?(1-vecBlend):0;
   if(webgl){
+    if(tileLayer){
+      tileLayer.update({
+        zoom,lon,lat,radius,cx,cy,w,h,
+        invQuat:world.quaternion.clone().invert(),
+        enabled:layers.hdTiles,
+        relief:layers.relief,
+        grid:Number(layers.grid)
+      });
+    }
     if(tour!==null&&route&&!route.point){
       const samples=paths[0].samples;
       const at=tour*(samples.length-1),i=Math.min(Math.floor(at),samples.length-2);
@@ -247,9 +341,10 @@ function renderWorld(){
       if(p.z>.05)modelBox={x:cx+p.x*r,y:cy-p.y*r-size*1.45,width:size*3.4};
     }else model(null,null);
     webgl.render(scene,camera);
-  }else softwareGlobe(r);
+  }else softwareGlobe(r,material.uniforms.borders.value,mix);
   canvas.style.filter="drop-shadow(0 0 5px #499aff99) drop-shadow(0 0 26px #1869bf5c)";
-  drawDetail();
+  drawDetail(vecBlend,mix);
+  updateScaleBar();
   dirty=false;
 }
 function project(p){
@@ -367,7 +462,12 @@ function frame(time){
     lon+=dx*rate;lat+=dy*rate;zoom+=dz*rate;dirty=true;
     if(Math.abs(dx)+Math.abs(dy)+Math.abs(dz)<.002)target=null;
   }
-  if(dirty)renderWorld();
+  const mix=(layers.borders||layers.cultures)?transitionMix(time):1;
+  if(dirty||mix!==renderedMix){
+    renderWorld(mix);
+    renderedMix=mix;
+    if(mix===1)priorMapData=null;
+  }
   if(route)drawRoutes(time);else ctx.clearRect(0,0,w,h);
   drawMarkers();
   document.body.classList.toggle('closeup',zoom>1.36&&!!route);
@@ -412,7 +512,7 @@ stage.addEventListener("pointerup",e=>{
     });
     if(hit&&(layers.labels||layers.route))return onPlace(hit.idx);
     const x=(e.clientX-cx)/(radius*zoom),y=(cy-e.clientY)/(radius*zoom);
-    if(layers.borders&&x*x+y*y<=1){
+    if((layers.borders||layers.cultures)&&x*x+y*y<=1){
       const p=new THREE.Vector3(x,y,Math.sqrt(1-x*x-y*y)).applyQuaternion(world.quaternion.clone().invert());
       onRegion(regionAt(Math.atan2(p.x,p.z)/rad,Math.asin(clamp(p.y,-1,1))/rad,lang));
     }
@@ -445,8 +545,13 @@ export const globe={
   resize,
   empty(){route=null;labels=[];paths=[];places.replaceChildren();tour=null;target=null;dirty=true},
   mapped(){
-    if(!webgl)mapData=mapPixels().data;
-    material.uniforms.borders.value=Number(layers.borders);dirty=true;
+    if(!webgl){
+      mapData=mapPixels().data;
+      priorMapData=transitionMix(performance.now())<1?mapPixels(true).data:null;
+    }
+    const showRegions=layers.borders||layers.cultures;
+    const vecBlend=showRegions?clamp((zoom-2.0)/0.6,0,1):0;
+    material.uniforms.borders.value=showRegions?(1-vecBlend):0;dirty=true;
   },
   markers(events,selectedId,choose){
     markers=events.map((r,index)=>({index,title:r.title,node:pos(r.points[0]),id:r.id})).filter(m=>m.id!==selectedId);
@@ -464,7 +569,18 @@ export const globe={
   reset(){selected=-1;tour=null;target=route?.center||[72,29,1]},
   zoom(factor){onManual();target=[lon,lat,clamp((target?.[2]??zoom)*factor,.62,maxZoom)]},
   layers,
-  toggle(key){layers[key]=!layers[key];material.uniforms.grid.value=Number(layers.grid);material.uniforms.borders.value=Number(layers.borders);dirty=true},
+  toggle(key){
+    layers[key]=!layers[key];
+    if(key==="borders"||key==="cultures"){
+      setVisibility({polities:layers.borders,cultures:layers.cultures});
+      if(!webgl)mapData=mapPixels().data;
+    }
+    const showRegions=layers.borders||layers.cultures;
+    const vecBlend=showRegions?clamp((zoom-2.0)/0.6,0,1):0;
+    material.uniforms.grid.value=Number(layers.grid);
+    material.uniforms.borders.value=showRegions?(1-vecBlend):0;
+    dirty=true;
+  },
   seek,
   end(){tour=null;dirty=true}
 };
