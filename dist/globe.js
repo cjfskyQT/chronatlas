@@ -1,6 +1,6 @@
 import * as THREE from "./three.js";
 import { miniatures } from "./miniatures.js";
-import { texture,previousTexture,transitionMix,regionAt,mapPixels,configureTexture,drawVectorTerritories,drawPolityLabels,setVisibility } from "./territory.js";
+import { texture,previousTexture,transitionMix,mapPixels,configureTexture,drawVectorTerritories,drawPolityLabels,setVisibility } from "./territory.js";
 import { createTileLayer } from "./tiles.js";
 
 const rad = Math.PI / 180;
@@ -765,12 +765,12 @@ stage.addEventListener("pointerup",e=>{
     if(layers.borders||layers.cultures){
       if(viewMode==="2d"){
         const geo=screenToLonLat2D(e.clientX,e.clientY);
-        if(geo)onRegion(regionAt(geo.lon,geo.lat,1));
+        if(geo)onRegion(geo.lon,geo.lat);
       }else{
         const x=(e.clientX-cx)/(radius*zoom),y=(cy-e.clientY)/(radius*zoom);
         if(x*x+y*y<=1){
           const p=new THREE.Vector3(x,y,Math.sqrt(1-x*x-y*y)).applyQuaternion(world.quaternion.clone().invert());
-          onRegion(regionAt(Math.atan2(p.x,p.z)/rad,Math.asin(clamp(p.y,-1,1))/rad,1));
+          onRegion(Math.atan2(p.x,p.z)/rad,Math.asin(clamp(p.y,-1,1))/rad);
         }
       }
     }

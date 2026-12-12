@@ -1,11 +1,12 @@
 import {parseDate,encodeDate,displayDate,stepDate} from "./calendar.js";
 import {createInspector} from "./inspector.js";
 import {events,categories,editor,packError} from "./library.js";
-import {drawTerritories,nearest} from "./territory.js";
+import {drawTerritories,nearest,regionAt} from "./territory.js";
 import {years} from "./maps/years.js";
 let fullList=events(),routes=fullList;
 const active=new Set(JSON.parse(localStorage.getItem("atlas.types")||"null")||categories().map(c=>c.id));
 let historyMode=false,historyTimer,mapYear,loading=0;
+let pendingMap, pickSequence=0;
 const small=matchMedia("(max-width:800px),(max-height:560px)");
 document.body.classList.toggle("folded",small.matches);
 import { globe } from "./globe.js";
@@ -114,6 +115,7 @@ const inspector=createInspector({
   jump:value=>enterHistory(parseDate(value),false,true),mapSources:openMapSources
 });
 function inspect(type,id){
+  pickSequence++;
   manual();
   stopHistory();
   $("options").hidden=true;
@@ -286,7 +288,15 @@ function tick(now){
   requestAnimationFrame(tick);
 }
 function manual(){if(playing){playing=false;playback()}clearPlace()}
-globe.setup(showPlace,manual,name=>{
+globe.setup(showPlace,manual,async (lon,lat)=>{
+  const request=++pickSequence;
+  const generation=loading;
+  stopHistory();
+  if(mapYear!==nearest(year)){
+    try{await pendingMap}catch{return}
+    if(request!==pickSequence || generation!==loading || mapYear!==nearest(year))return;
+  }
+  const name=regionAt(lon,lat,1);
   if(name)inspect("region",name);
   else toast(t("该区域暂无标注","No mapped region here"));
 },city=>inspect("city",city.slice(0,2).join(",")));
@@ -451,7 +461,8 @@ async function updateMap(){
   $("history").classList.toggle("active",historyMode);
   $("snapshot").textContent=t("加载疆域…","Loading…");
   try{
-    const result=await drawTerritories(year);
+    pendingMap=drawTerritories(year);
+    const result=await pendingMap;
     if(request!==loading||!result)return;
     mapYear=result;globe.mapped();
     $("snapshot").textContent=(globe.layers.borders||globe.layers.cultures)?t("疆域 · ","Map · ")+date(result):t("显示疆域","Show regions");
