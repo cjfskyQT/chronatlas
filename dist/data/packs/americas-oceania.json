@@ -5,42 +5,29 @@
       "id": "event-Haitian_Declaration_of_Independence",
       "type": "state",
       "year": 1804,
+      "date": "1804-01-01",
+      "datePrecision": "day",
+      "calendar": "gregorian",
       "zh": "海地独立",
       "en": "Haitian Independence",
-      "summary": "海地在戈纳伊夫宣布独立，结束法国殖民统治。",
-      "description": "Haiti declared independence at Gonaïves, ending French colonial rule.",
+      "summary": "1804 年 1 月 1 日，德萨林在戈纳伊夫宣布海地脱离法国。海地由此成为独立国家。法国于 1825 年承认海地独立，美国于 1862 年承认。",
+      "description": "On 1 January 1804 Dessalines declared at Gonaïves that Haiti was independent of France. Haiti thereby became an independent state. France recognized it in 1825 and the United States in 1862.",
       "lon": -72.69,
       "lat": 19.45,
       "place": "戈纳伊夫",
       "location": "Gonaïves",
       "region": "mesoamerica-caribbean",
-      "calendar": "gregorian",
-      "reviewStatus": "sourced",
-      "date": "1804-01-01",
-      "datePrecision": "day",
       "geoPrecision": "city",
       "causes": [
         "event-Haitian_Revolution"
       ],
-      "sources": [
-        {
-          "title": "Duke University · The Haitian Declaration of Independence",
-          "url": "https://today.duke.edu/showcase/haitideclaration/declarationstext.html",
-          "retrieved": "2026-12-12"
-        },
-        {
-          "title": "Office of the Historian · The Haitian Revolution",
-          "url": "https://history.state.gov/milestones/1784-1800/haitian-rev",
-          "retrieved": "2026-12-12"
-        }
-      ],
       "detail": {
-        "backgroundZh": "1791 年开始的革命经历了十多年的战争。到 1803 年底，法国远征军撤离。",
-        "backgroundEn": "More than a decade of conflict followed the 1791 uprising. French expeditionary troops withdrew in late 1803.",
-        "processZh": "德萨林召集将领在戈纳伊夫宣誓，宣布永久脱离法国统治。",
-        "processEn": "At Gonaïves, Dessalines assembled his generals to swear an oath renouncing French rule.",
-        "impactZh": "海地成为独立国家。法国于 1825 年承认海地独立，美国于 1862 年承认。",
-        "impactEn": "Haiti became an independent state. France recognized it in 1825 and the United States in 1862."
+        "backgroundZh": "1791 年开始的革命经历了十多年战争。1802 年法国远征军试图恢复奴隶制，1803 年底法军撤离。",
+        "backgroundEn": "More than a decade of conflict followed the uprising of 1791. In 1802 a French expedition tried to restore slavery, and French troops withdrew in late 1803.",
+        "processZh": "德萨林在戈纳伊夫召集将领宣誓，宣布永久脱离法国统治，并定国名为海地。",
+        "processEn": "At Gonaïves Dessalines assembled his generals to swear an oath renouncing French rule for good and gave the state the name Haiti.",
+        "impactZh": "海地成为独立国家，结束法国殖民统治。法国于 1825 年承认海地独立，美国于 1862 年承认。",
+        "impactEn": "Haiti became an independent state and French colonial rule ended. France recognized it in 1825 and the United States in 1862."
       },
       "phases": [
         {
@@ -60,31 +47,77 @@
         }
       ],
       "disputes": {
-        "zh": "这里采用宣言的落款日期。各国承认海地独立的时间有别。",
-        "en": "The date follows the declaration itself. Diplomatic recognition came later."
-      }
+        "zh": "这里采用宣言的落款日期 1804 年 1 月 1 日。各国承认海地独立的时间有别。",
+        "en": "The entry follows the declaration's own date of 1 January 1804. Diplomatic recognition came later and at different times."
+      },
+      "sources": [
+        {
+          "title": "Duke University · The Haitian Declaration of Independence",
+          "url": "https://today.duke.edu/showcase/haitideclaration/declarationstext.html",
+          "retrieved": "2026-12-12"
+        },
+        {
+          "title": "Office of the Historian · The Haitian Revolution",
+          "url": "https://history.state.gov/milestones/1784-1800/haitian-rev",
+          "retrieved": "2026-12-12"
+        },
+        {
+          "title": "Encyclopaedia Britannica · Haitian Revolution",
+          "url": "https://www.britannica.com/event/Haitian-Revolution",
+          "retrieved": "2026-12-12"
+        }
+      ],
+      "reviewStatus": "sourced"
     },
     {
       "id": "event-Haitian_Revolution",
       "type": "revolution",
       "year": 1791,
+      "date": "1791-08",
+      "datePrecision": "month",
+      "calendar": "gregorian",
       "zh": "海地革命爆发",
       "en": "Haitian Revolution",
-      "summary": "北部种植园的被奴役者发动起义。长期斗争最终促成海地在 1804 年独立。",
-      "description": "Enslaved people rose on northern plantations. The long struggle culminated in Haitian independence in 1804.",
+      "summary": "1791 年 8 月，法属圣多明各北部的被奴役者发动起义。起义发展为争取废奴与独立的长期斗争。1804 年，革命者在戈纳伊夫宣布海地独立。",
+      "description": "In August 1791 enslaved people rose on the northern plantations of French Saint-Domingue. The uprising grew into a long struggle for emancipation and independence. In 1804 the revolutionaries declared Haitian independence at Gonaïves.",
       "lon": -72.2,
       "lat": 19.7,
       "place": "圣多明各北部",
       "location": "Northern Saint-Domingue",
       "region": "mesoamerica-caribbean",
-      "calendar": "gregorian",
-      "reviewStatus": "sourced",
-      "date": "1791-08",
-      "datePrecision": "month",
       "geoPrecision": "region",
       "effects": [
         "event-Haitian_Declaration_of_Independence"
       ],
+      "detail": {
+        "backgroundZh": "法属圣多明各是法国最富庶的殖民地，种植园依靠被奴役者生产糖和咖啡。",
+        "backgroundEn": "French Saint-Domingue was the richest colony of France, and its plantations depended on enslaved workers to produce sugar and coffee.",
+        "processZh": "1791 年 8 月，北部平原的种植园接连起事。起义者在与法国、西班牙和英国军队的作战中逐步推进废奴，1804 年在戈纳伊夫宣布独立。",
+        "processEn": "In August 1791 plantations across the northern plain rose. The revolutionaries fought French, Spanish and British forces, pressed for emancipation, and declared independence at Gonaïves in 1804.",
+        "impactZh": "革命使海地成为独立国家，也促使法国在其他殖民地面对废奴问题。",
+        "impactEn": "The revolution made Haiti an independent state and forced France to confront emancipation in its other colonies."
+      },
+      "phases": [
+        {
+          "date": "1791-08",
+          "zh": "北部种植园爆发起义",
+          "en": "Uprisings on northern plantations"
+        },
+        {
+          "date": "1794",
+          "zh": "法国国民公会宣布废除奴隶制",
+          "en": "The French National Convention abolishes slavery"
+        },
+        {
+          "date": "1804-01-01",
+          "zh": "在戈纳伊夫宣布独立",
+          "en": "Declaration at Gonaïves"
+        }
+      ],
+      "disputes": {
+        "zh": "起义日期通常记为 1791 年 8 月 21 至 22 日，8 月 14 日的卡曼树林仪式常被视为前兆。此处保留月精度。标记点为北部平原约略位置。",
+        "en": "The uprising is usually dated to 21 or 22 August 1791, and the ceremony at Bois Caïman on 14 August is often treated as a prelude. The entry keeps month precision and marks the northern plain approximately."
+      },
       "sources": [
         {
           "title": "Office of the Historian · The Haitian Revolution",
@@ -95,28 +128,14 @@
           "title": "Duke University · The Haitian Declaration of Independence",
           "url": "https://today.duke.edu/showcase/haitideclaration/declarationstext.html",
           "retrieved": "2026-12-12"
-        }
-      ],
-      "detail": {
-        "backgroundZh": "法属圣多明各的种植园依靠被奴役者生产糖和咖啡。",
-        "backgroundEn": "French colonial plantations in Saint-Domingue relied on enslaved workers to grow sugar and coffee.",
-        "processZh": "北部平原的起义逐步发展为一场争取废奴和独立的长期斗争。",
-        "processEn": "The revolt on the northern plain grew into a long struggle for emancipation and independence.",
-        "impactZh": "法国恢复控制的行动失败，革命者在戈纳伊夫宣布独立。",
-        "impactEn": "French attempts to reassert control failed. The revolutionaries proclaimed independence at Gonaïves."
-      },
-      "phases": [
-        {
-          "date": "1791-08",
-          "zh": "北部种植园爆发起义",
-          "en": "Uprisings on northern plantations"
         },
         {
-          "date": "1804-01-01",
-          "zh": "在戈纳伊夫宣布独立",
-          "en": "Declaration at Gonaïves"
+          "title": "Encyclopaedia Britannica · Haitian Revolution",
+          "url": "https://www.britannica.com/event/Haitian-Revolution",
+          "retrieved": "2026-12-12"
         }
-      ]
+      ],
+      "reviewStatus": "sourced"
     }
   ]
 }

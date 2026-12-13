@@ -1,0 +1,496 @@
+{
+  "version": 2,
+  "events": [
+    {
+      "id": "event-Cai_Lun",
+      "type": "science",
+      "year": 105,
+      "date": "105",
+      "datePrecision": "year",
+      "calendar": "julian",
+      "zh": "蔡伦呈报造纸改进",
+      "en": "Cai Lun and Paper",
+      "summary": "105 年，蔡伦向汉和帝奏报以树皮、麻头、破布和渔网造纸。朝廷采纳后，纸张逐渐取代简牍与缣帛。西汉麻纸的考古发现说明，造纸起源早于蔡伦。",
+      "description": "In 105 CE Cai Lun reported a papermaking process using bark, hemp ends, rags and nets. The court adopted it, and paper gradually replaced slips and silk. Earlier hemp paper shows that papermaking began before Cai Lun.",
+      "lon": 112.45,
+      "lat": 34.62,
+      "place": "洛阳",
+      "location": "Luoyang",
+      "region": "east-asia",
+      "geoPrecision": "city",
+      "detail": {
+        "backgroundZh": "东汉时期，书写材料主要是竹木简牍和缣帛。简牍笨重，缣帛昂贵，都不适合大规模抄写。",
+        "backgroundEn": "In the Eastern Han, writing materials were mainly bamboo and wooden slips and silk. Slips were heavy and silk was costly, so neither suited large-scale copying.",
+        "processZh": "蔡伦总结前人经验，以树皮、麻头、破布和旧渔网为原料，经挫、捣、抄、烘等工序制成纸张。元兴元年（105 年）奏上，汉和帝下令推广。",
+        "processEn": "Cai Lun built on earlier practice, using bark, hemp ends, rags and old fishing nets, and made paper by pounding, pulping, screening and drying. He presented the process in 105 CE, and Emperor He ordered it adopted.",
+        "impactZh": "纸张逐渐取代简牍与缣帛，成为此后一千多年中国与东亚的主要书写材料，并沿丝绸之路向西传播。蔡伦的贡献在于改进工艺并推动推广。",
+        "impactEn": "Paper gradually replaced slips and silk as the main writing material in China and East Asia for more than a millennium, and spread west along the Silk Road. Cai Lun's contribution was to improve the craft and spread it."
+      },
+      "phases": [
+        {
+          "date": "105",
+          "zh": "蔡伦向汉和帝奏上造纸法",
+          "en": "Cai Lun reports the papermaking process to Emperor He"
+        },
+        {
+          "date": "105",
+          "zh": "朝廷下令推广",
+          "en": "The court orders adoption"
+        }
+      ],
+      "disputes": {
+        "zh": "蔡伦常被称为造纸术的发明者，但甘肃天水放马滩等地出土的西汉麻纸说明造纸起源更早。西安灞桥出土的纸状物是否属于真正纸张，学界仍有争议。此处采用《后汉书》所记的奏报年份 105 年。",
+        "en": "Cai Lun is often called the inventor of paper, but Western Han hemp paper found at Fangmatan in Gansu shows that papermaking is older. Whether the Baqiao find in Xi'an is true paper remains debated. The entry follows the Later Han date of 105 CE."
+      },
+      "sources": [
+        {
+          "title": "中国国家博物馆 · 旱滩坡带字纸",
+          "url": "https://www.chnmuseum.cn/zp/zpml/kgfjp/202110/t20211028_251992.shtml",
+          "retrieved": "2026-12-12"
+        },
+        {
+          "title": "《后汉书·宦者列传》蔡伦传（中国哲学书电子化计划）",
+          "url": "https://ctext.org/hou-han-shu/huan-zhe-lie-zhuan/zhs",
+          "retrieved": "2026-12-12"
+        },
+        {
+          "title": "Encyclopaedia Britannica · Cai Lun",
+          "url": "https://www.britannica.com/biography/Cai-Lun",
+          "retrieved": "2026-12-12"
+        }
+      ],
+      "reviewStatus": "sourced"
+    },
+    {
+      "id": "event-Diamond_Sutra",
+      "type": "science",
+      "year": 868,
+      "date": "868-05-11",
+      "datePrecision": "day",
+      "calendar": "julian",
+      "zh": "《金刚经》刻印",
+      "en": "The Diamond Sutra",
+      "summary": "868 年，一卷雕版印刷的《金刚经》完成，卷尾题记写明刊印时间。这卷经书后来封入敦煌莫高窟第 17 窟，1900 年前后才被发现。它是现存最早有明确纪年的雕版印刷书籍。",
+      "description": "A woodblock-printed Diamond Sutra was completed in 868, its colophon recording the date. The scroll was sealed in Cave 17 at Mogao and came to light around 1900. It is the earliest surviving printed book with an explicit date.",
+      "lon": 94.81,
+      "lat": 40.04,
+      "place": "敦煌",
+      "location": "Dunhuang",
+      "region": "east-asia",
+      "geoPrecision": "city",
+      "detail": {
+        "backgroundZh": "唐代写经与刻经活动兴盛，雕版印刷已在佛经与历书印制中应用。敦煌地处丝路要冲，藏经洞保存了大量文书。",
+        "backgroundEn": "By the Tang dynasty, woodblock printing was already used for Buddhist texts and calendars. Dunhuang, a hub on the Silk Road, preserved a large cache of manuscripts in its Library Cave.",
+        "processZh": "卷尾题记载明咸通九年四月十五日由王玠为二亲敬造普施。卷子后来被封入莫高窟第 17 窟，1900 年前后被发现，现藏大英图书馆，编号 Or.8210/P.2。",
+        "processEn": "The colophon records that Wang Jie had the scroll made on the fifteenth day of the fourth month of 868 to distribute in honour of his parents. It was sealed in Cave 17 at Mogao, came to light around 1900, and is now in the British Library as Or.8210/P.2.",
+        "impactZh": "它是现存最早有明确纪年的雕版印刷书籍，为印刷术在东亚的普及提供了实物证据。",
+        "impactEn": "It is the earliest surviving printed book with an explicit date, and provides material evidence for the spread of printing in East Asia."
+      },
+      "phases": [
+        {
+          "date": "868-05-11",
+          "zh": "卷子刻印完成并题记",
+          "en": "The scroll is printed and its colophon dated"
+        },
+        {
+          "date": "1900",
+          "zh": "敦煌藏经洞文书被发现",
+          "en": "The Library Cave manuscripts come to light"
+        },
+        {
+          "date": "1907",
+          "zh": "斯坦因将卷子带往英国",
+          "en": "Stein brings the scroll to Britain"
+        }
+      ],
+      "disputes": {
+        "zh": "题记日期为农历咸通九年四月十五日，通常换算为儒略历 868 年 5 月 11 日。标记点为发现地敦煌，刻印地点不详。",
+        "en": "The colophon gives the fifteenth day of the fourth month of 868 in the Chinese calendar, usually converted to 11 May 868 in the Julian calendar. The marker shows the findspot at Dunhuang, and the place of printing is unknown."
+      },
+      "sources": [
+        {
+          "title": "British Library · The Diamond Sutra",
+          "url": "https://www.bl.uk/collection-items/the-diamond-sutra",
+          "retrieved": "2026-12-12"
+        },
+        {
+          "title": "Encyclopaedia Britannica · Diamond Sutra",
+          "url": "https://www.britannica.com/topic/Diamond-Sutra",
+          "retrieved": "2026-12-12"
+        }
+      ],
+      "reviewStatus": "sourced"
+    },
+    {
+      "id": "event-Jikji",
+      "type": "science",
+      "year": 1377,
+      "date": "1377",
+      "datePrecision": "year",
+      "calendar": "julian",
+      "zh": "《直指》金属活字本",
+      "en": "Jikji in Metal Type",
+      "summary": "1377 年，清州兴德寺用金属活字印成《直指》。印本下卷现藏法国国家图书馆，上卷已佚。它是现存最早的金属活字印刷书籍。",
+      "description": "In 1377 the Heungdeok Temple in Cheongju printed Jikji in movable metal type. Its second volume is now at the Bibliothèque nationale de France. It is the earliest surviving book printed in metal type.",
+      "lon": 127.49,
+      "lat": 36.64,
+      "place": "清州",
+      "location": "Cheongju",
+      "region": "east-asia",
+      "geoPrecision": "city",
+      "detail": {
+        "backgroundZh": "高丽时期，雕版印刷已广泛用于佛经刊行。金属活字的出现，使同一套字模可以反复排版。",
+        "backgroundEn": "By the Goryeo period, woodblock printing was already widely used for Buddhist texts. Movable metal type allowed the same set of characters to be reused for different pages.",
+        "processZh": "清州兴德寺于 1377 年用金属活字印成《直指》，即《白云和尚抄录佛祖直指心体要节》。下卷后来流入法国，现藏法国国家图书馆，上卷已佚。",
+        "processEn": "In 1377 the Heungdeok Temple in Cheongju printed Jikji, the Anthology of Great Buddhist Priests' Zen Teachings, in movable metal type. The second volume later reached France and is now at the Bibliothèque nationale de France, while the first volume is lost.",
+        "impactZh": "《直指》比古腾堡圣经早 78 年，是现存最早的金属活字印刷书籍，为东亚印刷技术史提供了实物依据。2001 年，《直指》被列入联合国教科文组织《世界记忆名录》。",
+        "impactEn": "Jikji predates the Gutenberg Bible by 78 years and is the earliest surviving book printed with movable metal type, giving material evidence for the history of printing in East Asia. In 2001 it was inscribed in the UNESCO Memory of the World register."
+      },
+      "phases": [
+        {
+          "date": "1377",
+          "zh": "清州兴德寺用金属活字印成《直指》",
+          "en": "Heungdeok Temple prints Jikji in movable metal type"
+        }
+      ],
+      "disputes": {
+        "zh": "印本仅存下卷，上卷已佚。刊印月份为农历记载，此处只标年份。标记点为清州兴德寺遗址所在。",
+        "en": "Only the second volume survives and the first is lost. The month of printing is recorded in the lunar calendar, so the entry gives the year only. The marker is the site of Heungdeok Temple in Cheongju."
+      },
+      "sources": [
+        {
+          "title": "Bibliothèque nationale de France · Jikji, a treasure of the world of printing",
+          "url": "https://www.bnf.fr/en/jikji-treasure-world-printing",
+          "retrieved": "2026-12-12"
+        },
+        {
+          "title": "Encyclopaedia Britannica · Jikji",
+          "url": "https://www.britannica.com/topic/Jikji",
+          "retrieved": "2026-12-12"
+        }
+      ],
+      "reviewStatus": "sourced"
+    },
+    {
+      "id": "event-Gutenberg_Bible",
+      "type": "science",
+      "year": 1455,
+      "date": "1455",
+      "datePrecision": "year",
+      "calendar": "julian",
+      "zh": "古腾堡圣经",
+      "en": "Gutenberg Bible",
+      "summary": "约 1455 年，古腾堡在美因茨用金属活字排印完成拉丁文《圣经》。印本约 180 部，现存约 49 部。它是欧洲第一部用金属活字大规模印制的书籍。",
+      "description": "Around 1455 Gutenberg's workshop in Mainz completed a Latin Bible in movable metal type. About 180 copies were printed and some 49 survive. It was the first European book printed on a large scale in metal type.",
+      "lon": 8.27,
+      "lat": 50,
+      "place": "美因茨",
+      "location": "Mainz",
+      "region": "europe",
+      "geoPrecision": "city",
+      "detail": {
+        "backgroundZh": "15 世纪中叶，欧洲书籍仍以手抄为主，抄写成本高、周期长。金属活字与油性墨水的结合使批量印刷成为可能。",
+        "backgroundEn": "In the mid-fifteenth century European books were still copied by hand, which was slow and costly. The combination of metal type and oil-based ink made printing in quantity possible.",
+        "processZh": "古腾堡在美因茨组织作坊，铸造金属活字并调配油性墨水，用四十二行版式排印《圣经》。1455 年 3 月，意大利人文主义者皮科洛米尼在信中提到有人在法兰克福附近见到成册的印本。",
+        "processEn": "Gutenberg's workshop in Mainz cast metal type and prepared oil-based ink, printing the Bible in a forty-two-line layout. In March 1455 the Italian humanist Piccolomini wrote that he had seen bound copies near Frankfurt.",
+        "impactZh": "古腾堡圣经是欧洲第一部用金属活字大规模印制的书籍，推动了印刷术在欧洲的传播与书籍价格的下降。",
+        "impactEn": "The Gutenberg Bible was the first European book printed on a large scale with movable metal type, and it helped spread printing across Europe and lower the cost of books."
+      },
+      "phases": [
+        {
+          "date": "1455",
+          "zh": "美因茨作坊完成四十二行圣经的印制",
+          "en": "The Mainz workshop completes the forty-two-line Bible"
+        },
+        {
+          "date": "1455-03",
+          "zh": "皮科洛米尼书信提到见到成册印本",
+          "en": "Piccolomini's letter reports seeing bound copies"
+        }
+      ],
+      "disputes": {
+        "zh": "完成时间没有确切记载，通常据 1455 年 3 月皮科洛米尼书信推断为 1454 至 1455 年。印数与存世数量各说不一，此处取常见估计。",
+        "en": "No exact completion date survives, and the 1454 to 1455 range is inferred from Piccolomini's letter of March 1455. Estimates of the print run and of surviving copies differ, and the entry uses common figures."
+      },
+      "sources": [
+        {
+          "title": "British Library · Gutenberg Bible",
+          "url": "https://www.bl.uk/collection-items/gutenberg-bible",
+          "retrieved": "2026-12-12"
+        },
+        {
+          "title": "Gutenberg-Museum Mainz",
+          "url": "https://www.gutenberg.de/",
+          "retrieved": "2026-12-12"
+        },
+        {
+          "title": "Encyclopaedia Britannica · Gutenberg Bible",
+          "url": "https://www.britannica.com/topic/Gutenberg-Bible",
+          "retrieved": "2026-12-12"
+        }
+      ],
+      "reviewStatus": "sourced"
+    },
+    {
+      "id": "event-Eruption_of_Mount_Vesuvius_in_79_AD",
+      "type": "disaster",
+      "year": 79,
+      "date": "79",
+      "datePrecision": "year",
+      "calendar": "julian",
+      "zh": "维苏威火山喷发",
+      "en": "Vesuvius Erupts",
+      "summary": "公元 79 年，维苏威火山喷发，庞贝与赫库兰尼姆被掩埋。喷发日期有争议：传统记 8 月 24 日，铭文证据指向 10 月。火山灰保存下的遗迹，成为研究罗马城市生活的资料。",
+      "description": "In 79 CE Mount Vesuvius erupted and buried Pompeii and Herculaneum. The date is disputed: tradition gives 24 August, while an inscription points to October. The buried cities preserved evidence of Roman urban life.",
+      "lon": 14.43,
+      "lat": 40.82,
+      "place": "维苏威火山",
+      "location": "Vesuvius",
+      "region": "europe",
+      "geoPrecision": "site",
+      "detail": {
+        "backgroundZh": "维苏威火山位于那不勒斯湾北岸，公元 79 年以前长期被视为休眠的青山，山麓分布着庞贝、赫库兰尼姆等罗马城镇。",
+        "backgroundEn": "Mount Vesuvius stands on the northern shore of the Bay of Naples. Before 79 CE it was regarded as a dormant green mountain, with Roman towns such as Pompeii and Herculaneum on its slopes.",
+        "processZh": "喷发先喷出大量火山灰和浮石，随后碎屑流覆盖赫库兰尼姆与庞贝。18 世纪中叶起，庞贝和赫库兰尼姆陆续被发掘。",
+        "processEn": "The eruption first threw out ash and pumice, then pyroclastic flows covered Herculaneum and Pompeii. From the mid-eighteenth century the two towns were progressively excavated.",
+        "impactZh": "火山灰保存了建筑、壁画、器物与日常文书，使庞贝成为研究罗马城市生活的最重要实物遗址之一。",
+        "impactEn": "The ash preserved buildings, frescoes, objects and everyday documents, making Pompeii one of the most important material sites for studying Roman urban life."
+      },
+      "phases": [
+        {
+          "date": "79",
+          "zh": "维苏威火山喷发，庞贝与赫库兰尼姆被掩埋",
+          "en": "Vesuvius erupts and buries Pompeii and Herculaneum"
+        },
+        {
+          "date": "1748",
+          "zh": "庞贝开始系统性发掘",
+          "en": "Systematic excavation of Pompeii begins"
+        }
+      ],
+      "disputes": {
+        "zh": "传统记载为 8 月 24 日。2018 年庞贝出土的炭笔铭文记有 10 月 17 日，铭文本身未写年份。发掘团队根据施工环境和炭迹的保存情况推测铭文写于公元 79 年，并提出火山可能于 10 月 24 日喷发。此处保留年份精度。",
+        "en": "The traditional date is 24 August. A charcoal inscription excavated at Pompeii in 2018 records 17 October and gives no year. The excavators inferred from its context and preservation that it was written in 79 CE and proposed 24 October as a possible eruption date. The entry keeps year precision."
+      },
+      "sources": [
+        {
+          "title": "Parco Archeologico di Pompei · Regio V Excavations, The Charcoal Inscription (PDF p. 11)",
+          "url": "https://pompeiisites.org/wp-content/uploads/REGIO-V-EXCAVATIONS-ENG.pdf#page=11",
+          "retrieved": "2026-12-12"
+        },
+        {
+          "title": "Parco Archeologico di Pompei · New victims from the excavation of the House of the Chaste Lovers",
+          "url": "https://pompeiisites.org/en/comunicati/new-victims-from-pompeii-emerge-from-the-excavation-of-the-house-of-the-chaste-lovers/",
+          "retrieved": "2026-12-12"
+        },
+        {
+          "title": "Universität Osnabrück · Topic of the month October 2024: The eruption of Vesuvius in 79 AD",
+          "url": "https://www.uni-osnabrueck.de/fb1/geschichte/en/abteilungen/alte-geschichte/neuigkeiten/topics-of-the-month/topic-of-the-month-october-2024-the-eruption-of-vesuvius-in-79-ad",
+          "retrieved": "2026-12-12"
+        },
+        {
+          "title": "Encyclopaedia Britannica · Vesuvius",
+          "url": "https://www.britannica.com/place/Vesuvius",
+          "retrieved": "2026-12-12"
+        }
+      ],
+      "reviewStatus": "sourced"
+    },
+    {
+      "id": "event-1755_Lisbon_earthquake",
+      "type": "disaster",
+      "year": 1755,
+      "date": "1755-11-01",
+      "datePrecision": "day",
+      "calendar": "gregorian",
+      "zh": "里斯本大地震",
+      "en": "Lisbon Earthquake",
+      "summary": "1755 年 11 月 1 日，里斯本大地震引发海啸与火灾。这次灾害促使葡萄牙王国开展震后重建。重建重新规划了市中心的街道布局。",
+      "description": "On 1 November 1755 a strong earthquake struck Lisbon, followed by tsunami and fires. The Portuguese crown organised the reconstruction. The rebuilding reshaped the street plan of the city centre.",
+      "lon": -9.14,
+      "lat": 38.72,
+      "place": "里斯本",
+      "location": "Lisbon",
+      "region": "europe",
+      "geoPrecision": "city",
+      "detail": {
+        "backgroundZh": "1755 年 11 月 1 日是万圣节，里斯本各教堂正在举行活动。里斯本是葡萄牙王国首都，港阔人稠。",
+        "backgroundEn": "1 November 1755 was All Saints' Day, and the churches of Lisbon were full for the services. Lisbon was the capital of the Portuguese kingdom and a crowded port.",
+        "processZh": "地震在上午发生，震中一般认为在大西洋圣文森特角西南海底一带，具体位置与震级仍有不同估计。随后海啸涌入河口，火灾持续数日，烧毁了大量房屋与档案。",
+        "processEn": "The earthquake struck in the morning, and its epicentre is generally placed offshore southwest of Cape St Vincent, though the exact position and the magnitude are still estimated differently. A tsunami then entered the estuary, and fires burned for days, destroying houses and archives.",
+        "impactZh": "葡萄牙王国组织重建，采用网格状街道与抗震建筑规范。灾害也推动欧洲对地震成因与防灾的讨论。",
+        "impactEn": "The Portuguese crown organised the rebuilding, using a grid street plan and seismic building rules. The disaster also stimulated European discussion of what causes earthquakes and how to prepare for them."
+      },
+      "phases": [
+        {
+          "date": "1755-11-01",
+          "zh": "地震、海啸与火灾重创里斯本",
+          "en": "Earthquake, tsunami and fires devastate Lisbon"
+        },
+        {
+          "date": "1756",
+          "zh": "葡萄牙王国启动重建",
+          "en": "The Portuguese crown begins reconstruction"
+        }
+      ],
+      "disputes": {
+        "zh": "震级与震中位置至今仍有不同估计，正文所记为常见说法而非确定结论。标记点为受灾中心里斯本，而非海底震中。",
+        "en": "Estimates of the magnitude and the epicentre still differ, and the body text gives the common view rather than a settled conclusion. The marker shows Lisbon, the centre of the damage, rather than the offshore epicentre."
+      },
+      "sources": [
+        {
+          "title": "IPMA · Da Sismicidade à Ciência dos Sismos, §1.1.2 História do Terramoto (PDF p. 34)",
+          "url": "https://www.ipma.pt/export/sites/ipma/bin/docs/publicacoes/geofisica/da_sismiciadade_a_ciencia_dos_sismos_web.pdf#page=34",
+          "retrieved": "2026-12-12"
+        },
+        {
+          "title": "EIRD · The Lisbon earthquake of November 1, 1755: The first modern disaster?",
+          "url": "https://www.eird.org/eng/revista/no-14-2007/art6.html",
+          "retrieved": "2026-12-12"
+        },
+        {
+          "title": "Encyclopaedia Britannica · Lisbon earthquake of 1755",
+          "url": "https://www.britannica.com/event/Lisbon-earthquake-of-1755",
+          "retrieved": "2026-12-12"
+        }
+      ],
+      "reviewStatus": "sourced"
+    },
+    {
+      "id": "event-1883_eruption_of_Krakatoa",
+      "type": "disaster",
+      "year": 1883,
+      "date": "1883-08-26",
+      "endDate": "1883-08-27",
+      "datePrecision": "day",
+      "calendar": "gregorian",
+      "zh": "喀拉喀托火山喷发",
+      "en": "Krakatoa Eruption",
+      "summary": "1883 年 8 月 26 至 27 日，喀拉喀托火山猛烈喷发。喷发引发海啸，重创爪哇与苏门答腊沿岸。喷发产生的气溶胶使全球气温在随后几年下降。",
+      "description": "On 26 and 27 August 1883 Krakatoa erupted violently in the Sunda Strait. The eruption triggered tsunamis that devastated the coasts of Java and Sumatra. Volcanic aerosols lowered global temperatures for several years.",
+      "lon": 105.42,
+      "lat": -6.1,
+      "place": "喀拉喀托",
+      "location": "Krakatoa",
+      "region": "southeast-asia",
+      "geoPrecision": "site",
+      "detail": {
+        "backgroundZh": "喀拉喀托是巽他海峡中的一座火山岛，位于爪哇与苏门答腊之间，航道繁忙。",
+        "backgroundEn": "Krakatoa was a volcanic island in the Sunda Strait between Java and Sumatra, on a busy shipping lane.",
+        "processZh": "1883 年 8 月 26 日下午喷发加剧，27 日上午发生多次爆炸性喷发，岛体塌陷形成破火山口。海啸波及周边海岸，沿海城镇被毁。",
+        "processEn": "Eruptions intensified on the afternoon of 26 August 1883, and on the morning of 27 August a series of explosions collapsed the island into a caldera. Tsunamis reached the surrounding coasts and destroyed coastal towns.",
+        "impactZh": "喷发向大气注入大量气溶胶，全球气温在随后几年下降，日落颜色在世界各地出现异常。海啸浪高据 NOAA 资料达约 41 米，喷发声音在数千公里外仍可听到。1927 年，该地出现新的火山锥，即喀拉喀托之子。",
+        "impactEn": "The eruption injected large amounts of aerosol into the atmosphere, lowering global temperatures for several years and producing unusual sunsets worldwide. NOAA records waves reaching about 41 metres, and the sound was heard thousands of kilometres away. In 1927 a new cone, Anak Krakatau, emerged at the site."
+      },
+      "phases": [
+        {
+          "date": "1883-08-26",
+          "zh": "喷发加剧",
+          "en": "Eruptions intensify"
+        },
+        {
+          "date": "1883-08-27",
+          "zh": "爆炸性喷发与岛体塌陷，海啸冲击沿岸",
+          "en": "Explosive eruption collapses the island and tsunamis strike the coasts"
+        },
+        {
+          "date": "1927",
+          "zh": "新火山锥喀拉喀托之子出现",
+          "en": "The new cone Anak Krakatau emerges"
+        }
+      ],
+      "disputes": {
+        "zh": "死亡人数因统计口径而异。NOAA 国家环境信息中心估计，灾害共造成约 3.6 万人死亡，其中 3.4 万余人死于海啸。标记点为喀拉喀托火山岛所在位置。",
+        "en": "Death tolls vary with what is counted. NOAA's National Centers for Environmental Information estimates about 36,000 deaths overall, with more than 34,000 attributed to tsunamis. The marker shows the position of the volcanic island."
+      },
+      "sources": [
+        {
+          "title": "NOAA NCEI · On This Day: Historic Krakatau Eruption of 1883",
+          "url": "https://www.ncei.noaa.gov/news/day-historic-krakatau-eruption-1883",
+          "retrieved": "2026-12-12"
+        },
+        {
+          "title": "NOAA JetStream · Tsunami Generation: Volcanoes",
+          "url": "https://www.noaa.gov/jetstream/tsunamis/tsunami-generation-volcanoes",
+          "retrieved": "2026-12-12"
+        },
+        {
+          "title": "Encyclopaedia Britannica · Krakatoa",
+          "url": "https://www.britannica.com/place/Krakatoa",
+          "retrieved": "2026-12-12"
+        },
+        {
+          "title": "Smithsonian Institution · Global Volcanism Program · Krakatau",
+          "url": "https://volcano.si.edu/volcano.cfm?vn=262000",
+          "retrieved": "2026-12-12"
+        }
+      ],
+      "reviewStatus": "sourced"
+    },
+    {
+      "id": "event-Storming_of_the_Bastille",
+      "type": "revolution",
+      "year": 1789,
+      "date": "1789-07-14",
+      "datePrecision": "day",
+      "calendar": "gregorian",
+      "zh": "法国大革命",
+      "en": "French Revolution",
+      "summary": "1789 年 7 月 14 日，巴黎民众攻占巴士底狱。同年 8 月，制宪议会通过《人权和公民权宣言》。革命随后改变了法国的政治制度，并影响欧洲其他地区。",
+      "description": "On 14 July 1789 Parisians stormed the Bastille. In August the Assembly adopted the Declaration of the Rights of Man and of the Citizen. The revolution reshaped French institutions and influenced Europe.",
+      "lon": 2.37,
+      "lat": 48.85,
+      "place": "巴黎",
+      "location": "Paris",
+      "region": "europe",
+      "geoPrecision": "city",
+      "detail": {
+        "backgroundZh": "1789 年春，法国财政危机引发三级会议召开。粮食歉收与物价上涨使巴黎民众不满情绪加剧。",
+        "backgroundEn": "In the spring of 1789 a fiscal crisis brought the Estates-General together. Poor harvests and rising prices deepened popular discontent in Paris.",
+        "processZh": "7 月 14 日，巴黎民众与部分国民自卫军攻占巴士底狱，释放被关押者。8 月 26 日，制宪议会通过《人权和公民权宣言》。",
+        "processEn": "On 14 July Parisians, joined by some of the National Guard, took the Bastille and freed its prisoners. On 26 August the Constituent Assembly adopted the Declaration of the Rights of Man and of the Citizen.",
+        "impactZh": "攻占巴士底狱成为法国大革命的开端标志。革命废除了封建特权，确立公民权利原则，并在此后数十年影响欧洲的政治运动。",
+        "impactEn": "The storming of the Bastille became the opening symbol of the French Revolution. The revolution abolished feudal privileges, established the principle of citizens' rights, and influenced political movements across Europe for decades."
+      },
+      "phases": [
+        {
+          "date": "1789-05-05",
+          "zh": "三级会议在凡尔赛召开",
+          "en": "The Estates-General opens at Versailles"
+        },
+        {
+          "date": "1789-07-14",
+          "zh": "巴黎民众攻占巴士底狱",
+          "en": "Parisians storm the Bastille"
+        },
+        {
+          "date": "1789-08-26",
+          "zh": "制宪议会通过《人权和公民权宣言》",
+          "en": "The Assembly adopts the Declaration of the Rights of Man and of the Citizen"
+        }
+      ],
+      "disputes": {
+        "zh": "攻占巴士底狱当天只释放了七名囚犯，其象征意义在后来被放大。条目以 7 月 14 日为标志事件，标题沿用法国大革命。",
+        "en": "Only seven prisoners were freed that day, and the symbolic weight of the event grew later. The entry takes 14 July as the defining event and keeps the title French Revolution."
+      },
+      "sources": [
+        {
+          "title": "Archives nationales (France)",
+          "url": "https://www.archives-nationales.culture.gouv.fr/",
+          "retrieved": "2026-12-12"
+        },
+        {
+          "title": "Élysée · La Déclaration des droits de l'homme et du citoyen",
+          "url": "https://www.elysee.fr/la-presidence/la-declaration-des-droits-de-l-homme-et-du-citoyen",
+          "retrieved": "2026-12-12"
+        },
+        {
+          "title": "Encyclopaedia Britannica · French Revolution",
+          "url": "https://www.britannica.com/event/French-Revolution",
+          "retrieved": "2026-12-12"
+        }
+      ],
+      "reviewStatus": "sourced"
+    }
+  ]
+}
