@@ -1,0 +1,483 @@
+{
+  "version": 2,
+  "events": [
+    {
+      "id": "m6-1913-natives-land-act",
+      "type": "society",
+      "year": 1913,
+      "date": "1913-06-16",
+      "endDate": "1913-06-19",
+      "datePrecision": "day",
+      "calendar": "gregorian",
+      "region": "sub-saharan-africa",
+      "geoPrecision": "region",
+      "zh": "南非《原住民土地法》御准并生效",
+      "en": "South Africa’s Natives Land Act Assented To and Commenced",
+      "lon": 18.42,
+      "lat": -33.92,
+      "place": "开普敦",
+      "location": "Cape Town",
+      "summary": "南非联邦颁行《原住民土地法》，于 1913 年 6 月 16 日获御准、6 月 19 日生效，以全国性法律按种族限制土地占有。",
+      "description": "The Union of South Africa enacted the Natives Land Act—assented to on 16 June and effective on 19 June 1913—establishing nationwide statutory restrictions on land ownership along racial lines.",
+      "detail": {
+        "backgroundZh": "1910 年南非联邦成立后，联邦政府着手在全境层面统一并固化此前各殖民地按种族区分的土地占有格局。",
+        "backgroundEn": "Following the formation of the Union of South Africa in 1910, the Union government moved to consolidate racial land-tenure divisions at the national level.",
+        "processZh": "1913 年 6 月，南非联邦《原住民土地法》于 6 月 16 日获御准、6 月 19 日正式生效。该法将按种族划定保留地与限制土地取得的安排写入全国性成文法，其具体条文适用须与后来的隔离立法加以区分。",
+        "processEn": "In June 1913 South Africa’s Natives Land Act received royal assent on 16 June and came into force on 19 June. It codified racially demarcated reserves and statutory restrictions on land acquisition nationwide, while remaining distinct from later segregation and apartheid enactments.",
+        "impactZh": "按南非政府官方纪念口径，1913 年该法划定的非洲人保留地约占全国土地 7%，1936 年后的后续土地立法将这一比例提高到约 13%。该法对南非此后的土地剥夺与种族隔离格局产生了深远影响。",
+        "impactEn": "According to South African government commemorative accounts, the 1913 Act demarcated roughly 7 percent of the country’s land as African reserves, a share raised to about 13 percent after subsequent legislation in 1936. The Act profoundly shaped later patterns of land dispossession and racial segregation."
+      },
+      "phases": [
+        {
+          "date": "1913-06-16",
+          "zh": "获御准",
+          "en": "Royal assent"
+        },
+        {
+          "date": "1913-06-19",
+          "zh": "正式生效",
+          "en": "Act comes into force"
+        },
+        {
+          "date": "1936",
+          "zh": "后续立法后划定土地比例扩至约 13%（官方纪念口径）",
+          "en": "Subsequent legislation expands designated share to about 13% (official commemorative account)"
+        }
+      ],
+      "disputes": {
+        "zh": "1913 年原法扫描件首页明确载明 6 月 16 日御准、6 月 19 日生效；南非政府官方纪念以 6 月 19 日生效日为主，本条起止日期兼列两日。地图标记开普敦系南非联邦议会所在地，该法适用范围为全国（geoPrecision 记为 region）。后来的隔离制度及具体废止法案不宜直接归入 1913 年原条文，相关细则待核原法全文与后续法规。",
+        "en": "Page 1 of the original 1913 Act explicitly records royal assent on 16 June and commencement on 19 June; official South African commemorations centre on 19 June, and this entry spans both dates. The Cape Town marker denotes the seat of the Union Parliament for a nationwide statute (geoPrecision: region). Later segregation measures and subsequent repeal statutes are kept distinct from the 1913 text and require separate statutory verification."
+      },
+      "sources": [
+        {
+          "title": "Union of South Africa · Natives Land Act, 1913 (original Act scan, p. 1)",
+          "url": "https://static1.squarespace.com/static/551faf82e4b07d5916c84736/t/5f837edcf3d79504e73bca17/1602453224110/Land%2Bact%2B1913.pdf#page=1",
+          "retrieved": "2026-12-14"
+        },
+        {
+          "title": "South African Government · 1913 Natives Land Act Centenary",
+          "url": "https://www.gov.za/news/events/commemorative-events/1913-natives-land-act-centenary",
+          "retrieved": "2026-12-12"
+        }
+      ],
+      "reviewStatus": "sourced"
+    },
+    {
+      "id": "m6-1899-malolos-constitution",
+      "type": "society",
+      "year": 1899,
+      "date": "1899-01-21",
+      "datePrecision": "day",
+      "calendar": "gregorian",
+      "region": "southeast-asia",
+      "geoPrecision": "city",
+      "zh": "《马洛洛斯宪法》颁布",
+      "en": "Malolos Constitution Promulgated",
+      "lon": 120.81,
+      "lat": 14.84,
+      "place": "马洛洛斯",
+      "location": "Malolos",
+      "summary": "马洛洛斯国会于 1899 年 1 月 20 日正式通过政治宪法，1 月 21 日颁布，随后于 1 月 23 日宣告菲律宾第一共和国成立。",
+      "description": "The Malolos Congress formally passed the Political Constitution of 1899 on 20 January, it was promulgated on 21 January, and the First Philippine Republic was established on 23 January.",
+      "detail": {
+        "backgroundZh": "菲律宾革命期间，革命力量在布拉干省马洛洛斯（巴拉萨因教堂所在城市）召开国会推进制宪，以奠定共和国法制基础。",
+        "backgroundEn": "During the Philippine Revolution, delegates convened in Malolos, Bulacan (the city of Barasoain Church) to draft a constitution laying the legal foundation for a republic.",
+        "processZh": "据菲律宾官方公报宪法目录与《第 533 号公告》，国会于 1899 年 1 月 20 日正式通过《马洛洛斯宪法》，1 月 21 日正式颁布，1 月 23 日菲律宾第一共和国宣告成立。",
+        "processEn": "According to the Philippine Official Gazette constitutions directory and Proclamation No. 533, Congress formally passed the Malolos Constitution on 20 January 1899, it was promulgated on 21 January, and the First Philippine Republic was inaugurated on 23 January.",
+        "impactZh": "《马洛洛斯宪法》是菲律宾第一共和国的建国宪法，在菲律宾近代宪政史与民族独立运动中具有里程碑意义。",
+        "impactEn": "The Malolos Constitution served as the founding constitution of the First Philippine Republic and stands as a landmark in modern Philippine constitutional and independence history."
+      },
+      "phases": [
+        {
+          "date": "1899-01-20",
+          "zh": "国会正式通过宪法",
+          "en": "Congress formally passes the constitution"
+        },
+        {
+          "date": "1899-01-21",
+          "zh": "《马洛洛斯宪法》颁布",
+          "en": "Malolos Constitution promulgated"
+        },
+        {
+          "date": "1899-01-23",
+          "zh": "菲律宾第一共和国成立",
+          "en": "First Philippine Republic established"
+        }
+      ],
+      "causes": [
+        "event-Philippine_Revolution"
+      ],
+      "disputes": {
+        "zh": "颁布日期存在官方文献口径差异：菲律宾官方公报宪法目录与《第 533 号公告》均载明 1899 年 1 月 20 日国会正式通过、1 月 21 日颁布及 1 月 23 日共和国成立；但菲律宾国家历史委员会（NHCP）地方史资料第 28 页将 1 月 21 日记为总统批准、1 月 22 日记为颁布。本条主日期采官方公报与公告的 1 月 21 日口径。地图点位按巴拉萨因教堂所在马洛洛斯的城市精度（city）标定。",
+        "en": "Official publications differ slightly on the promulgation date: the Philippine Official Gazette constitutions directory and Proclamation No. 533 record congressional passage on 20 January, promulgation on 21 January, and establishment of the Republic on 23 January 1899, whereas a National Historical Commission of the Philippines (NHCP) local history text (p. 28) lists 21 January as presidential approval and 22 January as promulgation. This entry uses 21 January per the Official Gazette and Proclamation No. 533. Coordinates reflect city-level precision for Malolos, where Barasoain Church is located."
+      },
+      "sources": [
+        {
+          "title": "Official Gazette of the Republic of the Philippines · Constitutions",
+          "url": "https://officialgazette.gov.ph/constitutions/",
+          "retrieved": "2026-12-14"
+        },
+        {
+          "title": "Supreme Court E-Library (Philippines) · Proclamation No. 533",
+          "url": "https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/7/51789",
+          "retrieved": "2026-12-14"
+        },
+        {
+          "title": "National Historical Commission of the Philippines (NHCP) · History of Malolos, Bulacan: Some Notes (p. 28)",
+          "url": "https://memory.nhcp.gov.ph/wp-content/uploads/2023/07/History-of-Malolos-Bulacan-Some-notes.pdf#page=28",
+          "retrieved": "2026-12-14"
+        }
+      ],
+      "reviewStatus": "sourced"
+    },
+    {
+      "id": "m6-1976-palapa-a1",
+      "type": "science",
+      "year": 1976,
+      "date": "1976-07-08",
+      "datePrecision": "day",
+      "calendar": "gregorian",
+      "region": "southeast-asia",
+      "geoPrecision": "site",
+      "zh": "帕拉帕 A1 通信卫星发射",
+      "en": "Palapa A1 Communications Satellite Launched",
+      "lon": -80.58,
+      "lat": 28.49,
+      "place": "卡纳维拉尔角（东部靶场）",
+      "location": "Cape Canaveral (Eastern Test Range)",
+      "summary": "印度尼西亚帕拉帕系列首颗通信卫星帕拉帕 A1（国际编号 1976-066A）于 1976 年 7 月 8 日由德尔塔火箭自美国东部靶场（卡纳维拉尔角）发射。",
+      "description": "Palapa A1 (1976-066A), the first communications satellite in Indonesia's Palapa series, was launched on 8 July 1976 aboard a Delta rocket from the Eastern Test Range at Cape Canaveral.",
+      "detail": {
+        "backgroundZh": "印度尼西亚幅员辽阔且由众多岛屿组成，发展卫星通信成为连接群岛的重要途径。印尼由此启动帕拉帕系列通信卫星计划，帕拉帕 A1 为该系列首颗卫星。",
+        "backgroundEn": "Spanning a vast archipelago, Indonesia turned to satellite communications to link its islands, initiating the Palapa communications satellite series with Palapa A1 as its first spacecraft.",
+        "processZh": "据 NASA 1976 年航天航空大事记与发射目录记载，1976 年 7 月 8 日 19:31（美国东部夏令时 EDT，即发射场当地日期，折合 23:31 UTC），一枚德尔塔（Delta）运载火箭自美国东部靶场（Eastern Test Range）成功发射帕拉帕 A1 通信卫星，国际轨道编号为 1976-066A。",
+        "processEn": "According to NASA’s 1976 chronology and launch catalog, at 19:31 EDT (launch-site local time; 23:31 UTC) on 8 July 1976, a Delta launch vehicle lifted off from the Eastern Test Range carrying Palapa A1 (international designator 1976-066A), Indonesia's first communications satellite in the series.",
+        "impactZh": "帕拉帕 A1 的发射开启了印度尼西亚帕拉帕系列通信卫星的运行历程，为群岛国家依托空间基础设施开展远距离通信奠定了基础。",
+        "impactEn": "The launch of Palapa A1 inaugurated Indonesia's Palapa communications satellite series, establishing space-based infrastructure for long-distance communications across the archipelago."
+      },
+      "phases": [
+        {
+          "date": "1976-07-08",
+          "zh": "19:31 EDT 于东部靶场由德尔塔火箭发射（编号 1976-066A）",
+          "en": "Launched at 19:31 EDT from the Eastern Test Range aboard a Delta rocket (1976-066A)"
+        }
+      ],
+      "disputes": {
+        "zh": "1976 年 7 月 8 日系 NASA 文献记载的发射场当地日期（19:31 EDT，折合 23:31 UTC）；印尼文与中文资料常记为 7 月 9 日，系按印尼西部时间（UTC+7）换算所致。本条地图坐标标示美国东部靶场（卡纳维拉尔角）发射区整体位置，不含未经独立核实的具体发射台编号，属跨区事件，区域按主体国家归为东南亚。常见二手资料中的世界排名、具体火箭子型号、早期签约方及正式投入运行日期暂列待核。",
+        "en": "8 July 1976 is the launch-site local date recorded by NASA (19:31 EDT, equivalent to 23:31 UTC); Indonesian and Chinese accounts often cite 9 July after converting to Western Indonesian Time (UTC+7). The map marker locates the Eastern Test Range at Cape Canaveral as a launch range without citing an unverified launch pad number, making this a cross-regional entry classified under Southeast Asia by subject country. World-ranking claims, exact Delta sub-variant, contractor details, and the operational commissioning date remain pending independent verification."
+      },
+      "sources": [
+        {
+          "title": "NASA · Astronautics and Aeronautics, 1976: A Chronology (p. 145)",
+          "url": "https://www.nasa.gov/wp-content/uploads/static/history/AAchronologies/1976.pdf#page=145",
+          "retrieved": "2026-12-14"
+        },
+        {
+          "title": "NASA · Launch Catalog (NTRS 19920074895, p. 89)",
+          "url": "https://ntrs.nasa.gov/api/citations/19920074895/downloads/19920074895.pdf#page=89",
+          "retrieved": "2026-12-14"
+        }
+      ],
+      "reviewStatus": "sourced"
+    },
+    {
+      "id": "m6-1932-constitutionalist-revolution",
+      "type": "revolution",
+      "year": 1932,
+      "date": "1932-07-09",
+      "endDate": "1932-10-02",
+      "datePrecision": "day",
+      "calendar": "gregorian",
+      "region": "south-america",
+      "geoPrecision": "city",
+      "zh": "巴西 1932 年立宪革命",
+      "en": "Constitutionalist Revolution of 1932",
+      "lon": -46.63,
+      "lat": -23.55,
+      "place": "圣保罗",
+      "location": "São Paulo",
+      "summary": "圣保罗州武装起义反对瓦加斯临时政府，要求召开制宪会议恢复宪政；冲突自 1932 年 7 月 9 日持续至 10 月 2 日投降，虽军事失利但促成 1934 年新宪法颁布。",
+      "description": "São Paulo rose in arms against Getúlio Vargas’s Provisional Government to demand a constituent assembly; fighting lasted from 9 July until surrender on 2 October 1932 and, despite military defeat, hastened the 1934 Constitution.",
+      "detail": {
+        "backgroundZh": "1930 年热图利奥·瓦加斯推翻总统华盛顿·路易斯并执掌巴西临时政府后，长期未兑现召开制宪会议的承诺，引发圣保罗政治力量与社会各界的强烈不满。",
+        "backgroundEn": "After Getúlio Vargas deposed President Washington Luís in 1930 and assumed leadership of Brazil’s Provisional Government, continued delays in convening a constituent assembly provoked widespread opposition in São Paulo.",
+        "processZh": "1932 年 7 月 9 日，圣保罗爆发要求颁布新宪法与推翻临时政府的立宪武装运动，与联邦政府军队展开持续近三个月的交战。10 月 2 日，立宪派部队在圣保罗州克鲁塞罗签署投降协定，军事对抗结束。",
+        "processEn": "On 9 July 1932 an armed constitutionalist uprising erupted in São Paulo against the Provisional Government, triggering nearly three months of fighting with federal forces before constitutionalist commanders surrendered at Cruzeiro, São Paulo, on 2 October.",
+        "impactZh": "立宪派虽在军事上战败，但起义迫使瓦加斯政府加速推进立宪进程：随后召集的制宪会议于 1934 年颁布新宪法，尽管该宪政秩序在 1937 年瓦加斯政变后中断。7 月 9 日至今仍为圣保罗州法定纪念日。",
+        "impactEn": "Although militarily defeated, the uprising accelerated constitutional reform: a constituent assembly subsequently promulgated a new constitution in 1934, before Vargas’s 1937 coup interrupted constitutional rule. 9 July remains a state holiday in São Paulo."
+      },
+      "phases": [
+        {
+          "date": "1932-07-09",
+          "zh": "圣保罗爆发立宪武装起义",
+          "en": "Constitutionalist uprising begins in São Paulo"
+        },
+        {
+          "date": "1932-10-02",
+          "zh": "立宪派部队投降，军事冲突结束",
+          "en": "Constitutionalist forces surrender, ending hostilities"
+        },
+        {
+          "date": "1934",
+          "zh": "制宪会议颁布 1934 年巴西宪法",
+          "en": "Constituent assembly promulgates the 1934 Brazilian Constitution"
+        }
+      ],
+      "disputes": {
+        "zh": "停火与投降存在 10 月 1 日（停战谈判/休战）与 10 月 2 日（正式签署投降协定）两种常见节点；本条依巴西联邦参议院新闻社记事采用 10 月 2 日为结束日。地图标定圣保罗市为政治与动员中心（投降签署地为圣保罗州克鲁塞罗，战斗波及周边战线）。关于海运封锁及具体外州支援兵力等细节待核一手军事档案。",
+        "en": "Accounts distinguish between ceasefire talks on 1 October and formal surrender on 2 October 1932; this entry follows Brazil’s Agência Senado in closing the conflict on 2 October. The pin marks São Paulo as the political and mobilization center, while surrender took place at Cruzeiro and fighting spanned multiple fronts. Naval blockade details and exact out-of-state force deployments remain pending archival verification."
+      },
+      "sources": [
+        {
+          "title": "Agência Senado (Senado Federal do Brasil) · Sancionada lei que dá a Cruzeiro (SP) título de Capital da Revolução de 1932 (2024-04-11)",
+          "url": "https://www12.senado.leg.br/noticias/materias/2024/04/11/sancionada-lei-que-da-a-cruzeiro-sp-titulo-de-capital-da-revolucao-de-1932",
+          "retrieved": "2026-12-13"
+        },
+        {
+          "title": "Revista Tempo e Argumento (UDESC) · Sob o mito da violência edulcorada: faces e raízes das hostilidades cometidas na revolta \"constitucionalista\" de 1932 (v. 13, n. 34, 2021)",
+          "url": "https://revistas.udesc.br/index.php/tempo/pt_BR/article/view/2175180313342021e0308",
+          "retrieved": "2026-12-13"
+        }
+      ],
+      "reviewStatus": "sourced"
+    },
+    {
+      "id": "m6-1967-australian-referendum",
+      "type": "society",
+      "year": 1967,
+      "date": "1967-05-27",
+      "datePrecision": "day",
+      "calendar": "gregorian",
+      "region": "oceania",
+      "geoPrecision": "region",
+      "zh": "澳大利亚 1967 年原住民修宪公投",
+      "en": "1967 Australian Referendum on Indigenous Affairs",
+      "lon": 149.13,
+      "lat": -35.28,
+      "place": "堪培拉",
+      "location": "Canberra",
+      "summary": "澳大利亚全国选民于 1967 年 5 月 27 日以超过 90% 的赞成率通过修宪公投，废除宪法第 127 条并删去第 51 条第 26 款排斥语，将原住民纳入人口统计并赋予联邦相关立法权。",
+      "description": "On 27 May 1967 more than 90 percent of Australian voters approved constitutional amendments repealing Section 127 and removing exclusionary wording from Section 51(xxvi), enabling federal legislation for Aboriginal people and their inclusion in the national census.",
+      "detail": {
+        "backgroundZh": "1901 年《澳大利亚联邦宪法》原本将原住民排除在联邦与各州人口统计之外（第 127 条），并在第 51 条第 26 款将“任何州内的原住民种族”排除在联邦专项立法权之外。原住民组织与社会倡议者为此开展了长期修宪运动。",
+        "backgroundEn": "The 1901 Australian Constitution originally excluded Aboriginal people from national and state population counts under Section 127 and carved them out of the federal Parliament’s special-laws power under Section 51(xxvi). Indigenous activists and allies campaigned for years to amend these provisions.",
+        "processZh": "1967 年 5 月 27 日，澳大利亚举行全国修宪公投，就原住民相关修宪案投票表决。据澳大利亚国会教育办公室记载，超过 90% 的选民投下赞成票，创下澳大利亚联邦公投史上最高赞成率；修宪案随即成为《1967 年宪法修正案（原住民）》（第 55 号法案），废除第 127 条并删去第 51 条第 26 款中“除任何州内的原住民种族外”的排斥措辞。",
+        "processEn": "On 27 May 1967 Australians voted in a national referendum on the Indigenous constitutional amendment. According to the Parliamentary Education Office, over 90 percent voted Yes—the highest approval rate in Australian referendum history—enacting the Constitution Alteration (Aboriginals) 1967 (Act No. 55 of 1967), repealing Section 127 and deleting the exclusion “other than the aboriginal race in any State” from Section 51(xxvi).",
+        "impactZh": "修宪使澳大利亚原住民被纳入联邦人口普查统计，并使联邦议会获得就原住民事务制定全国性法律的权力。该公投成为澳大利亚原住民平权运动的重要里程碑，但具体政策落实与实质平等仍在随后数十年中持续推进。",
+        "impactEn": "The amendment included Aboriginal people in national census counts and empowered the federal Parliament to make laws concerning Indigenous affairs nationwide. While a landmark in Indigenous rights, substantive equality and policy implementation remained ongoing struggles in subsequent decades."
+      },
+      "phases": [
+        {
+          "date": "1962",
+          "zh": "澳大利亚联邦已赋予所有原住民登记参加联邦选举的投票权",
+          "en": "All Indigenous Australians already gained the right to enrol and vote in federal elections"
+        },
+        {
+          "date": "1967-05-27",
+          "zh": "全国修宪公投以超过 90% 赞成率通过",
+          "en": "National referendum passes with more than 90 percent Yes vote"
+        }
+      ],
+      "relatedIds": [
+        "event-Federation_of_Australia"
+      ],
+      "disputes": {
+        "zh": "公众常误以为 1967 年公投才赋予原住民联邦投票权；澳大利亚国会教育办公室明确指出，所有原住民已于 1962 年获得登记参加联邦选举的权利，1967 年公投直接改变的是宪法第 127 条与第 51 条第 26 款。公投精确赞成率小数、总督正式御准日期以及 1948 年公民身份立法细则暂列待核。地图标定首都堪培拉以代表全国性修宪公投（geoPrecision 记为 region）。",
+        "en": "Popular accounts often misattribute federal voting rights to the 1967 referendum; the Parliamentary Education Office explicitly clarifies that all Indigenous Australians had already gained the right to enrol and vote in federal elections in 1962, whereas 1967 specifically altered Sections 127 and 51(xxvi). Exact decimal vote shares, the date of royal assent, and earlier 1948 citizenship statute clauses remain pending primary-record verification. Canberra marks this nationwide constitutional referendum (geoPrecision: region)."
+      },
+      "sources": [
+        {
+          "title": "Parliamentary Education Office (Parliament of Australia) · 1967 referendum",
+          "url": "https://peo.gov.au/understand-our-parliament/history-of-parliament/history-milestones/1967-referendum",
+          "retrieved": "2026-12-13"
+        },
+        {
+          "title": "Federal Register of Legislation (Australian Government) · Constitution Alteration (Aboriginals) 1967 (No. 55, 1967)",
+          "url": "https://www.legislation.gov.au/C1967A00055/asmade/text",
+          "retrieved": "2026-12-13"
+        }
+      ],
+      "reviewStatus": "sourced"
+    },
+    {
+      "id": "m6-1824-battle-of-ayacucho",
+      "type": "war",
+      "year": 1824,
+      "date": "1824-12-09",
+      "datePrecision": "day",
+      "calendar": "gregorian",
+      "region": "south-america",
+      "geoPrecision": "site",
+      "zh": "阿亚库乔战役与投降书签署",
+      "en": "Battle of Ayacucho and Capitulation",
+      "lon": -74.13,
+      "lat": -13.04,
+      "place": "拉基努阿草原（阿亚库乔）",
+      "location": "Pampa de La Quinua (Ayacucho)",
+      "summary": "1824 年 12 月 9 日，苏克雷率领的爱国军在秘鲁拉基努阿草原击败西班牙总督拉塞尔纳所部，随即签署《阿亚库乔投降书》，终结西班牙在秘鲁及南美大陆的殖民军事统治。",
+      "description": "On 9 December 1824 patriot forces under Antonio José de Sucre defeated Viceroy José de la Serna’s royalist army on the Pampa de La Quinua in Peru, leading to the Capitulation of Ayacucho and ending Spanish military rule in Peru and mainland South America.",
+      "detail": {
+        "backgroundZh": "自 1810 年拉丁美洲各地爆发独立运动以来，秘鲁总督区长期是西班牙王室在南美大陆的核心军事据点。至 1824 年底，南美各国支援组成的解放军与西班牙王室主力在安第斯高原进入决战阶段。",
+        "backgroundEn": "Since independence movements erupted across Spanish America in 1810, the Viceroyalty of Peru had remained the Crown’s principal military stronghold on the South American mainland. By late 1824 the combined patriot liberation army and royalist main forces converged in the Peruvian Andes for a decisive engagement.",
+        "processZh": "1824 年 12 月 9 日，安东尼奥·何塞·德·苏克雷指挥的秘鲁联合解放军在距阿亚库乔市约 37 公里的拉基努阿草原迎战秘鲁总督何塞·德·拉塞尔纳率领的西班牙王室军队。爱国军取得决定性胜利，总督拉塞尔纳负伤被俘；战后王室将领何塞·德·坎特拉克与苏克雷签署《阿亚库乔投降书》。",
+        "processEn": "On 9 December 1824 the United Liberating Army of Peru under Antonio José de Sucre engaged royalist forces commanded by Viceroy José de la Serna on the Pampa de La Quinua, about 37 kilometres from the city of Ayacucho. Patriot forces won a decisive victory, Viceroy la Serna was wounded and captured, and royalist general José de Canterac signed the Capitulation of Ayacucho with Sucre.",
+        "impactZh": "依据《阿亚库乔投降书》，西班牙王室军队撤出秘鲁，巩固了秘鲁独立并实质终结了西班牙在南美大陆长达数世纪的殖民军事统治，成为整个美洲独立战争的决定性终局战役。",
+        "impactEn": "Under the Capitulation of Ayacucho, royalist forces withdrew from Peru, consolidating Peruvian independence and effectively ending Spanish colonial military rule across mainland South America in the decisive culminating battle of the South American Wars of Independence."
+      },
+      "phases": [
+        {
+          "date": "1824-12-09",
+          "zh": "拉基努阿草原决战获胜并签署《阿亚库乔投降书》",
+          "en": "Patriot victory at Pampa de La Quinua and signing of the Capitulation of Ayacucho"
+        }
+      ],
+      "relatedIds": [
+        "event-May_Revolution"
+      ],
+      "disputes": {
+        "zh": "战役日期（1824 年 12 月 9 日）、拉基努阿草原战场位置及苏克雷与坎特拉克签署《阿亚库乔投降书》为秘鲁官方机构一致确认；关于双方具体兵力与伤亡数字，不同纪念文献与战史记载出入较大，本条暂不写入具体伤亡数值，留待核查一手军事战报与投降书原件。卡亚俄等个别王室残余据点投降延至 1826 年，属战后善后。",
+        "en": "Official Peruvian sources agree on the 9 December 1824 date, the Pampa de La Quinua battlefield, and the Capitulation signed by Sucre and Canterac. Troop strengths and casualty totals vary widely across commemorative and military histories and are omitted pending primary battle-report verification. Isolated royalist holdouts such as Callao surrendered later in 1826 as part of the post-battle aftermath."
+      },
+      "sources": [
+        {
+          "title": "Poder Judicial del Perú (Corte Suprema) · Autoridades conmemoran 197° aniversario de la Batalla de Ayacucho (2021-12-09)",
+          "url": "https://www.pj.gob.pe/wps/wcm/connect/cortesuprema/s_cortes_suprema_home/as_inicio/as_enlaces_destacados/as_imagen_prensa/as_notas_noticias/2021/cs_n-autoridades-conmemoran-197-aniversario-batalla-de-ayacucho-09122021",
+          "retrieved": "2026-12-13"
+        },
+        {
+          "title": "Plataforma digital única del Estado Peruano (gob.pe) · Batalla de Ayacucho: 200 años de la batalla que determinó el fin del Imperio Español en Perú (2024-12-09)",
+          "url": "https://www.gob.pe/institucion/municochabamba-huaraz/noticias/1074238-batalla-de-ayacucho-200-anos-de-la-batalla-que-determino-el-fin-del-imperio-espanol-en-peru",
+          "retrieved": "2026-12-13"
+        }
+      ],
+      "reviewStatus": "sourced"
+    },
+    {
+      "id": "m6-1914-panama-canal-opens",
+      "type": "trade",
+      "year": 1914,
+      "date": "1914-08-15",
+      "datePrecision": "day",
+      "calendar": "gregorian",
+      "region": "mesoamerica-caribbean",
+      "geoPrecision": "region",
+      "zh": "巴拿马运河正式通航",
+      "en": "Panama Canal Opens to Traffic",
+      "lon": -79.68,
+      "lat": 9.08,
+      "place": "巴拿马运河（巴拿马地峡）",
+      "location": "Panama Canal (Isthmus of Panama)",
+      "summary": "全长 48 英里的巴拿马运河于 1914 年 8 月 15 日正式向货运航运开放，打通大西洋与太平洋之间的捷径，重塑全球海运贸易与战略格局。",
+      "description": "The 48-mile Panama Canal officially opened to cargo traffic on 15 August 1914, linking the Atlantic and Pacific oceans across the Isthmus of Panama and reshaping global maritime trade and strategy.",
+      "detail": {
+        "backgroundZh": "19 世纪以来，欧美列强竞相寻求在中美洲地峡开凿连通大西洋与太平洋的运河。法国费迪南·德·雷塞布于 1880 年动工开凿巴拿马运河，但因工程与财务困难破产。1901 年英美签署《海-庞斯福特条约》后，美国获得单独建管运河的条约空间；1903 年 11 月 3 日巴拿马脱离哥伦比亚独立，随后与美国签署《海-比诺-瓦里亚条约》，划定运河区并授权美方续建。",
+        "backgroundEn": "Throughout the nineteenth century, Atlantic powers sought an interoceanic canal across Central America. A French venture led by Ferdinand de Lesseps began excavation in 1880 before collapsing in bankruptcy. After the 1901 Hay-Pauncefote Treaty cleared the way for sole U.S. construction, Panama declared independence from Colombia on 3 November 1903 and signed the Hay-Bunau-Varilla Treaty granting the United States a canal zone.",
+        "processZh": "美国接手工程后于 1904 年起推进船闸式运河修建，克服热带疾病防控与地峡开挖难题，历时十年建成全长 48 英里的跨洋水道。1914 年 8 月 15 日，巴拿马运河正式向货运船只开放通航。",
+        "processEn": "Assuming construction in 1904, the United States overcame severe engineering and public-health obstacles to complete the 48-mile lock canal. On 15 August 1914 the Panama Canal officially opened to cargo traffic.",
+        "impactZh": "运河通航使大西洋与太平洋间航船不再绕行南美洲南端，极大缩短全球航运距离并强化美洲与亚太贸易联系。依据 1977 年《巴拿马运河条约》与 1979 年美国公法第 96-70 号，运河管理权与主权最终于 1999 年 12 月 31 日移交巴拿马共和国。",
+        "impactEn": "By eliminating the voyage around southern South America, the canal transformed global maritime commerce and naval mobility. Under the 1977 Panama Canal Treaty and U.S. Public Law 96-70 (1979), operational authority and sovereignty over the canal transferred to Panama on 31 December 1999."
+      },
+      "phases": [
+        {
+          "date": "1903-11-03",
+          "zh": "巴拿马脱离哥伦比亚独立，随后签署《海-比诺-瓦里亚条约》",
+          "en": "Panama declares independence from Colombia, followed by the Hay-Bunau-Varilla Treaty"
+        },
+        {
+          "date": "1914-08-15",
+          "zh": "巴拿马运河正式向货运航运开放",
+          "en": "Panama Canal officially opens to cargo traffic"
+        },
+        {
+          "date": "1999-12-31",
+          "zh": "依据 1977 年条约将运河管理与主权移交巴拿马",
+          "en": "Control and sovereignty over the canal transfer to Panama under the 1977 treaty"
+        }
+      ],
+      "relatedIds": [
+        "event-Suez_Canal"
+      ],
+      "disputes": {
+        "zh": "巴拿马运河全长 48 英里、纵贯大西洋（加勒比海）与太平洋两岸，地图标点位于运河中段仅作线性工程代表点（geoPrecision 记为 region）。关于首航商船名称、工程死亡人数及美国对巴拿马 1903 年独立介入程度在学界与不同国家史述中仍有侧重差异，细节待核一手档案。",
+        "en": "Because the 48-mile waterway spans the Isthmus of Panama between the Atlantic (Caribbean) and Pacific coasts, the midpoint coordinate represents a regional corridor (geoPrecision: region). Historiography also debates the degree of U.S. intervention in Panama’s 1903 separation and differing estimates of construction fatalities, which remain outside this concise summary."
+      },
+      "sources": [
+        {
+          "title": "Office of the Historian, U.S. Department of State · Building the Panama Canal, 1903–1914",
+          "url": "https://history.state.gov/milestones/1899-1913/panama-canal",
+          "retrieved": "2026-12-13"
+        },
+        {
+          "title": "U.S. Government Publishing Office (GovInfo) · Anniversary of the Opening of the Panama Canal",
+          "url": "https://www.govinfo.gov/features/anniversary-panama-canal",
+          "retrieved": "2026-12-13"
+        }
+      ],
+      "reviewStatus": "sourced"
+    },
+    {
+      "id": "m6-1963-oau-founded",
+      "type": "diplomacy",
+      "year": 1963,
+      "date": "1963-05-25",
+      "endDate": "1963-09-13",
+      "datePrecision": "day",
+      "calendar": "gregorian",
+      "region": "sub-saharan-africa",
+      "geoPrecision": "city",
+      "zh": "《非洲统一组织宪章》签署与生效",
+      "en": "Charter of the Organization of African Unity Signed and Enters into Force",
+      "lon": 38.76,
+      "lat": 9.03,
+      "place": "亚的斯亚贝巴",
+      "location": "Addis Ababa",
+      "summary": "非洲独立国家首脑于 1963 年 5 月 25 日在亚的斯亚贝巴签署《非洲统一组织宪章》，确立主权平等、领土完整与反殖民合作原则，宪章于同年 9 月 13 日正式生效。",
+      "description": "Independent African heads of state signed the Charter of the Organization of African Unity in Addis Ababa on 25 May 1963, enshrining sovereign equality, territorial integrity, and anti-colonial solidarity; the Charter entered into force on 13 September 1963.",
+      "detail": {
+        "backgroundZh": "20 世纪 50 年代末至 60 年代初，撒哈拉以南非洲掀起大规模去殖民化浪潮，大批新独立国家诞生。为弥合各国政治路线分歧、协调反殖民斗争与经济外交合作，非洲独立国家于 1963 年齐聚埃塞俄比亚首都亚的斯亚贝巴召开首脑会议。",
+        "backgroundEn": "The late 1950s and early 1960s saw sweeping decolonization across Africa, creating dozens of newly independent states. To bridge political blocs and coordinate anti-colonial and diplomatic cooperation, African leaders convened in Addis Ababa, Ethiopia, in May 1963.",
+        "processZh": "1963 年 5 月 25 日，与会非洲独立国家代表在亚的斯亚贝巴缔结《非洲统一组织宪章》（以阿姆哈拉语、阿拉伯语、英语和法语为法定文本）。据联合国条约集第 479 卷原件签字页记载，当日共有 30 国正式签字（摩洛哥于 9 月 19 日附声明补签，多哥签字栏当时留空）。依宪章第 25 条，在三分之二签署国向埃塞俄比亚交存批准书后，宪章于 1963 年 9 月 13 日正式生效，并于 10 月 4 日向联合国登记。",
+        "processEn": "On 25 May 1963 African leaders concluded the Charter of the Organization of African Unity in Addis Ababa, with authentic texts in Amharic, Arabic, English, and French. According to the UN Treaty Series (Vol. 479) signature pages, 30 states signed on 25 May (Morocco signed on 19 September 1963 with a declaration, while Togo’s signature space was left blank at the ceremony). Under Article XXV, once two-thirds of signatories deposited instruments of ratification with Ethiopia, the Charter entered into force on 13 September 1963 and was registered with the United Nations on 4 October.",
+        "impactZh": "宪章第 1 至 3 条确立了非洲统一组织的宗旨与七项基本原则，包括促进非洲团结合作、捍卫主权与领土完整、根除非洲一切形式殖民主义、不干涉内政、和平解决争端及不结盟政策，并设立国家元首和政府首脑大会等四大机构，奠定了当代非洲区域多边外交体系的制度基础。",
+        "impactEn": "Articles I–III established the OAU’s core purposes and seven principles—including African unity, defence of sovereignty and territorial integrity, eradication of all forms of colonialism in Africa, non-interference, peaceful dispute settlement, and non-alignment—alongside four principal institutions, laying the institutional foundation for modern African multilateral diplomacy."
+      },
+      "phases": [
+        {
+          "date": "1963-05-25",
+          "zh": "在亚的斯亚贝巴缔结《非洲统一组织宪章》（当日 30 国签字）",
+          "en": "Charter of the Organization of African Unity concluded in Addis Ababa (30 states sign on the day)"
+        },
+        {
+          "date": "1963-09-13",
+          "zh": "达三分之二签署国批准门槛，宪章正式生效",
+          "en": "Ratification threshold reached; Charter enters into force"
+        },
+        {
+          "date": "1963-10-04",
+          "zh": "由埃塞俄比亚向联合国条约集正式登记（No. 6947）",
+          "en": "Registered by Ethiopia in the United Nations Treaty Series (No. 6947)"
+        }
+      ],
+      "relatedIds": [
+        "event-Independence_Day_(Democratic_Republic_of_the_Congo)"
+      ],
+      "disputes": {
+        "zh": "通俗资料常笼统称 1963 年 5 月 25 日有“32 个非洲独立国家当日签署宪章”；经直接核对联合国条约集第 479 卷（第 86–88 页）原始签字记录，签字栏虽列 32 国，但摩洛哥系于 1963 年 9 月 19 日附声明补签、多哥签字栏当日留空，故 5 月 25 日现场签署实为 30 国，32 国系创始成员国口径。本条起止日期兼列签署日（5 月 25 日）与生效日（9 月 13 日）。",
+        "en": "General accounts frequently state that 32 states signed the Charter on 25 May 1963; direct inspection of UNTS Vol. 479 (pp. 86–88) shows that while 32 states were listed as founding signatories, Morocco signed on 19 September 1963 with a declaration and Togo’s signature line remained blank on 25 May, meaning 30 states signed on the day itself. This entry spans both the conclusion date (25 May) and entry into force (13 September)."
+      },
+      "sources": [
+        {
+          "title": "United Nations Treaty Series · Vol. 479, No. 6947: Charter of the Organization of African Unity (Done at Addis Ababa, 25 May 1963, pp. 69–88)",
+          "url": "https://treaties.un.org/doc/Publication/UNTS/Volume%20479/volume-479-I-6947-English.pdf",
+          "retrieved": "2026-12-13"
+        },
+        {
+          "title": "United Nations Treaty Collection · Registry Details for No. 6947 (Charter of the Organization of African Unity)",
+          "url": "https://treaties.un.org/Pages/showDetails.aspx?objid=0800000280131e02",
+          "retrieved": "2026-12-13"
+        }
+      ],
+      "reviewStatus": "sourced"
+    }
+  ]
+}

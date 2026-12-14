@@ -1,0 +1,395 @@
+{
+  "version": 2,
+  "events": [
+    {
+      "id": "event-Battle_of_Marathon",
+      "type": "war",
+      "year": -490,
+      "date": "-490",
+      "datePrecision": "year",
+      "calendar": "julian",
+      "zh": "马拉松战役",
+      "en": "Battle of Marathon",
+      "summary": "公元前 490 年，波斯国王大流士一世派出的远征军在阿提卡马拉松登陆。雅典与普拉提亚联军在当地迎战并击败波斯军队。波斯此次针对希腊本土的远征受挫，随后撤离阿提卡。",
+      "description": "In 490 BCE a Persian expedition sent by King Darius I landed at Marathon in Attica. Forces from Athens and Plataea met the expedition there and defeated it. The Persian campaign against mainland Greece was checked, and the force withdrew from Attica.",
+      "lon": 23.97,
+      "lat": 38.15,
+      "place": "马拉松",
+      "location": "Marathon",
+      "region": "europe",
+      "geoPrecision": "site",
+      "detail": {
+        "backgroundZh": "公元前 5 世纪初，阿契美尼德波斯与希腊城邦的矛盾加剧。波斯国王大流士一世派遣远征军渡过爱琴海，指向支持小亚细亚希腊城邦反抗的雅典等地。",
+        "backgroundEn": "In the early fifth century BCE conflict sharpened between Achaemenid Persia and Greek city-states. King Darius I dispatched an expedition across the Aegean against Athens and other states that had backed Greek resistance in Asia Minor.",
+        "processZh": "据希罗多德《历史》卷六第 102 至 117 节记述，波斯远征军在阿提卡东岸的马拉松登陆。雅典公民军开赴当地布防，得到普拉提亚援军会合，随后在马拉松平原与波斯军队交战并取得胜利。",
+        "processEn": "According to Herodotus (Histories, Book 6, sections 102–117), the Persian expedition landed at Marathon on the eastern coast of Attica. Athenian forces marched out to meet them, were joined by a contingent from Plataea, and defeated the Persian army on the plain.",
+        "impactZh": "马拉松之战遏止了波斯此次对希腊本土的军事推进，迫使远征军撤回海上。战事成为希波战争早期的关键节点，雅典与波斯的对抗在此后十年继续升级。",
+        "impactEn": "The victory halted this Persian advance into mainland Greece and forced the expedition back to sea. It marked a turning point in the early Greco-Persian Wars, though conflict between Athens and Persia resumed a decade later."
+      },
+      "phases": [
+        {
+          "date": "-490",
+          "zh": "波斯远征军在马拉松登陆，雅典与普拉提亚联军赴战",
+          "en": "Persian expedition lands at Marathon; Athenian and Plataean forces march to meet it"
+        },
+        {
+          "date": "-490",
+          "zh": "联军在马拉松击败波斯军队，远征军撤离阿提卡",
+          "en": "Allied Greek forces defeat the Persians at Marathon and the expedition withdraws"
+        }
+      ],
+      "disputes": {
+        "zh": "关于战役的确切月日、双方兵力、战术细节与伤亡数字，古典记述与现代研究存在分歧。本条依据希罗多德文本与机构资料保留年份精度，不采信未经证实的精确伤亡与推测战术。",
+        "en": "Classical accounts and modern studies differ on the exact month and day, troop sizes, tactical details, and casualty figures. Following Herodotus and institutional documentation, this entry retains year precision and omits unverified casualty numbers and speculative tactics."
+      },
+      "sources": [
+        {
+          "title": "Center for Hellenic Studies (Harvard University) · Herodotus, Histories, Book 6, §§102–117",
+          "url": "https://chs.harvard.edu/primary-source/herodotus-selections-part-ii/",
+          "retrieved": "2026-12-14"
+        },
+        {
+          "title": "Hellenic Ministry of Culture · 2500 Years: The Battle of Marathon",
+          "url": "https://2500years.culture.gov.gr/en/chapters/i-machi-tou-marathona/kranos-lafiro",
+          "retrieved": "2026-12-14"
+        }
+      ],
+      "reviewStatus": "sourced"
+    },
+    {
+      "id": "event-Battle_of_Gaugamela",
+      "type": "war",
+      "year": -331,
+      "date": "-331",
+      "datePrecision": "year",
+      "calendar": "julian",
+      "zh": "高加米拉战役",
+      "en": "Gaugamela",
+      "summary": "公元前 331 年，马其顿国王亚历山大在高加米拉附近击败波斯国王大流士三世。战后亚历山大进驻巴比伦，阿契美尼德帝国失去对核心地区的控制。古战场的确切位置至今仍有争议，图示为大致区域。",
+      "description": "In 331 BCE Alexander of Macedon defeated King Darius III near Gaugamela. Alexander then entered Babylon, and the Achaemenid Empire lost control of its core territories. The exact location of the battlefield remains debated, and the marker shows the general area.",
+      "lon": 43.25,
+      "lat": 36.56,
+      "place": "高加米拉附近",
+      "location": "Near Gaugamela",
+      "region": "west-asia",
+      "geoPrecision": "region",
+      "detail": {
+        "backgroundZh": "亚历山大东征进入西亚后，接连夺取阿契美尼德帝国西部行省。大流士三世在美索不达米亚北部重新集结各行省军队，准备在开阔地带与马其顿军决战。",
+        "backgroundEn": "After crossing into western Asia, Alexander of Macedon seized the western provinces of the Achaemenid Empire. Darius III assembled forces from across the empire in northern Mesopotamia to meet the Macedonian army on open ground.",
+        "processZh": "公元前 331 年，双方在高加米拉附近展开会战。亚历山大率军击败波斯主力，大流士三世撤离战场向东退去，亚历山大随后南下进入巴比伦。",
+        "processEn": "In 331 BCE the two armies met near Gaugamela. Alexander defeated the Persian army, Darius III withdrew eastward from the field, and Alexander subsequently marched into Babylon.",
+        "impactZh": "高加米拉之败使阿契美尼德帝国失去对美索不达米亚及伊朗高原核心地区的控制。亚历山大接管巴比伦等帝国要地，波斯王朝的统治随之走向瓦解。",
+        "impactEn": "The defeat at Gaugamela cost the Achaemenid Empire control of Mesopotamia and its core territories. Alexander took over Babylon and other imperial centres, accelerating the collapse of Achaemenid rule."
+      },
+      "phases": [
+        {
+          "date": "-331",
+          "zh": "亚历山大与大流士三世在高加米拉附近会战",
+          "en": "Alexander and Darius III meet in battle near Gaugamela"
+        },
+        {
+          "date": "-331",
+          "zh": "大流士三世撤离，亚历山大随后进入巴比伦",
+          "en": "Darius III withdraws and Alexander enters Babylon"
+        }
+      ],
+      "disputes": {
+        "zh": "高加米拉古战场的具体地点尚未形成定论，坐标仅标示大致区域。古代文献对兵力规模与战役细节记载差异较大；本条保留年份精度，不采用未经充分证实的数字。",
+        "en": "The exact site of the Gaugamela battlefield remains unresolved, and the coordinates mark the general area. Ancient accounts vary widely on troop numbers and tactical details; this entry keeps year precision and omits unverified figures."
+      },
+      "sources": [
+        {
+          "title": "Encyclopaedia Iranica · DARIUS v. Darius III (Gaugamela)",
+          "url": "https://www.iranicaonline.org/articles/darius-v/",
+          "retrieved": "2026-12-14"
+        },
+        {
+          "title": "British Museum · Luxury and Power: Persia to Greece, Large Print Guide (PDF p. 75)",
+          "url": "https://www.britishmuseum.org/sites/default/files/2023-04/Luxury_and_power_large_print_guide.pdf#page=75",
+          "retrieved": "2026-12-14"
+        }
+      ],
+      "reviewStatus": "sourced"
+    },
+    {
+      "id": "event-Battle_of_Red_Cliffs",
+      "type": "war",
+      "year": 208,
+      "date": "208",
+      "datePrecision": "year",
+      "calendar": "julian",
+      "zh": "赤壁之战",
+      "en": "Red Cliffs",
+      "summary": "公元 208 年，孙权所遣周瑜与刘备组成联军，在长江赤壁一带击败南下的曹操军队，遏止曹军向江南推进。赤壁古战场的确切江段至今仍有争议，图示为大致区域。",
+      "description": "In 208 CE allied forces under Zhou Yu (sent by Sun Quan) and Liu Bei defeated Cao Cao’s advancing army in a river battle at Red Cliffs (Chibi), halting his southward expansion. The exact battlefield location remains debated, and the marker indicates the general region.",
+      "lon": 113.63,
+      "lat": 29.88,
+      "place": "赤壁一带",
+      "location": "Chibi region",
+      "region": "east-asia",
+      "geoPrecision": "region",
+      "detail": {
+        "backgroundZh": "东汉末年皇权衰落，曹操基本控制北方后于 208 年率军南下长江中游；原驻荆州的刘表于同年去世，面对曹军压力，割据江东的孙权派大将周瑜赴上游与刘备合兵抗曹。",
+        "backgroundEn": "Amid the breakdown of Eastern Han authority, Cao Cao consolidated northern China and advanced southward toward the middle Yangtze in 208 CE following the death of Jingzhou governor Liu Biao. Sun Quan dispatched general Zhou Yu to unite with Liu Bei in resisting Cao Cao.",
+        "processZh": "208 年，孙权所部（由周瑜指挥）与刘备联军在赤壁（古属蒲圻一带）长江水战中击败曹操军队，迫使曹军北撤，未能突破长江天险。",
+        "processEn": "In 208 CE the unified forces of Sun Quan (under Zhou Yu) and Liu Bei defeated Cao Cao’s army in the river engagement at Red Cliffs (near modern Puqi/Chibi), halting Cao Cao’s advance and forcing his withdrawal north.",
+        "impactZh": "赤壁之战确立了曹操势力南界的战略格局，保住孙权江东与刘备立足空间，虽然后续孙权亦未能北上突破，但此役为日后曹魏、蜀汉、东吴三国鼎立（220 年起）奠定了决定性的地缘基础。",
+        "impactEn": "Victory at Red Cliffs fixed the southern limit of Cao Cao’s expansion and secured the southern bases of Sun Quan and Liu Bei. Although Sun Quan could not break northward in turn, the battle laid the geopolitical groundwork for the subsequent Three Kingdoms division (Wei, Shu Han, Dong Wu; from 220 CE)."
+      },
+      "phases": [
+        {
+          "date": "208",
+          "zh": "曹操南下荆州，孙权遣周瑜与刘备结成联军抗曹",
+          "en": "Cao Cao advances into Jingzhou; Sun Quan dispatches Zhou Yu to ally with Liu Bei"
+        },
+        {
+          "date": "208",
+          "zh": "孙刘联军在赤壁江战击败曹军，遏止其南进态势",
+          "en": "Allied forces defeat Cao Cao at Red Cliffs, halting his southward expansion"
+        }
+      ],
+      "disputes": {
+        "zh": "关于赤壁古战场的确切江段，学界与地方文献长期存在蒲圻（今赤壁市）与嘉鱼、黄冈等不同考证（本条保留区域精度）。正史《三国志》与明代小说《三国演义》叙事差异较大，民间流传的“八十万大军”等兵力夸张与小说演绎情节不宜混作信史，精确交战月日亦未写入主字段。",
+        "en": "Scholars and local traditions debate the exact Yangtze stretch of ancient Red Cliffs (including Puqi/modern Chibi vs. Jiayu or Huanggang; hence geoPrecision: region). Historical chronicles such as the Records of the Three Kingdoms (Sanguozhi) differ markedly from the later Ming novel Romance of the Three Kingdoms, so exaggerated troop counts and novelized episodes are excluded and year precision is retained."
+      },
+      "sources": [
+        {
+          "title": "ChinaKnowledge.de (Ulrich Theobald, University of Tübingen) · Previous Events of the Three Empires (Battle of Red Cliff, 208)",
+          "url": "http://www.chinaknowledge.de/History/Division/sanguo-event.html",
+          "retrieved": "2026-12-13"
+        },
+        {
+          "title": "Asia for Educators (Columbia University) · Timeline of Chinese History and Dynasties (Eastern Han and Three Kingdoms)",
+          "url": "https://afe.easia.columbia.edu/timelines/china_timeline.htm",
+          "retrieved": "2026-12-13"
+        }
+      ],
+      "reviewStatus": "sourced"
+    },
+    {
+      "id": "event-Battle_of_Talas",
+      "type": "war",
+      "year": 751,
+      "date": "751",
+      "datePrecision": "year",
+      "calendar": "julian",
+      "zh": "怛罗斯之战",
+      "en": "Battle of Talas",
+      "summary": "公元 751 年，阿拔斯王朝军队在齐亚德·伊本·萨利赫率领下，于撒马尔罕以东的怛罗斯击败唐将高仙芝所部。此战稳固了阿拉伯势力在河中地区的统治，具体战场位置尚存争议。",
+      "description": "In 751 CE Abbasid forces under Ziyād ibn Ṣāleḥ defeated Tang general Gao Xianzhi at Talas (Ṭarāz) east of Samarkand, securing Arab rule in Transoxiana from further Tang military challenge. The exact battlefield site remains debated.",
+      "lon": 72.23,
+      "lat": 42.53,
+      "place": "怛罗斯河流域",
+      "location": "Talas Valley",
+      "region": "central-asia",
+      "geoPrecision": "region",
+      "detail": {
+        "backgroundZh": "8 世纪中叶，唐朝宣示对中亚诸邦的宗主影响并回应粟特诸王求援，而新近稳固波斯与呼罗珊统治的阿拔斯王朝正确立对河中地区（Transoxiana）的主导权，两大帝国势力在天山以西交锋。",
+        "backgroundEn": "In the mid-eighth century, Tang emperors asserted suzerainty in Central Asia and responded to appeals from Sogdian rulers while the Abbasid Caliphate consolidated control over Khurasan and Transoxiana, bringing Tang and Abbasid spheres into direct conflict.",
+        "processZh": "公元 751 年（伊斯兰历 133 年），齐亚德·伊本·萨利赫统率的阿拔斯军队在撒马尔罕以东的怛罗斯（Ṭarāz）迎战唐朝安西节度使高仙芝所率军队并取得胜利。",
+        "processEn": "In 751 CE (133 AH), Abbasid forces commanded by Ziyād ibn Ṣāleḥ engaged Tang general Gao Xianzhi at Talas (Ṭarāz) east of Samarkand and defeated the Tang expeditionary army.",
+        "impactZh": "战后唐军未能再度对河中地区构成军事挑战，阿拔斯王朝在河中的统治得以稳固；数年后唐朝爆发内部动乱，进一步收缩了对西域的直接军事投射。后世伊斯兰文献亦将此战与造纸术传入撒马尔罕联系起来。",
+        "impactEn": "After the defeat at Talas, Arab rule in Transoxiana was free from further Tang military challenge, and internal upheaval in China soon curtailed Tang frontier projection. Later Islamic literary accounts also linked captives from Talas to the spread of papermaking to Samarkand."
+      },
+      "phases": [
+        {
+          "date": "751",
+          "zh": "唐将高仙芝与阿拔斯将领齐亚德·伊本·萨利赫在怛罗斯交战",
+          "en": "Tang general Gao Xianzhi and Abbasid commander Ziyād ibn Ṣāleḥ clash at Talas"
+        },
+        {
+          "date": "751",
+          "zh": "阿拔斯军队获胜，巩固河中地区统治格局",
+          "en": "Abbasid victory secures control over Transoxiana"
+        }
+      ],
+      "disputes": {
+        "zh": "具体古战场位于怛罗斯河谷何处尚无定论（坐标为流域示意）。地图时间轴距 751 年最近为 800 年底图（安史之乱后 49 年，观感存在时代差）。关于“造纸术西传”：《伊朗百科全书》指出，最早将 751 年怛罗斯被俘中国工匠与撒马尔罕造纸联系起来的记载见于萨阿利比（卒于 1038 年）著作，现存研究认为中亚此前已有纸张流通，怛罗斯战役是重要传播契机之一而非唯一源头。",
+        "en": "The precise battlefield site in the Talas valley remains unresolved (geoPrecision: region). On the timeline, the closest map snapshot is 800 CE (49 years later, post–An Lushan Rebellion). On papermaking: Encyclopaedia Iranica notes that the earliest literary report linking Chinese prisoners captured at Talas in 751 to Samarkand papermaking comes from Thaʿālebī (d. 1038), and scholars regard the battle as one transmission channel rather than the sole origin of paper in Central Asia."
+      },
+      "sources": [
+        {
+          "title": "Encyclopaedia Iranica · CENTRAL ASIA iv. In the Islamic Period up to the Mongols",
+          "url": "https://www.iranicaonline.org/articles/central-asia-iv",
+          "retrieved": "2026-12-13"
+        },
+        {
+          "title": "Encyclopaedia Iranica · CHINESE-IRANIAN RELATIONS ii. Islamic Period to the Mongols",
+          "url": "https://www.iranicaonline.org/articles/chinese-iranian-ii/",
+          "retrieved": "2026-12-13"
+        }
+      ],
+      "reviewStatus": "sourced"
+    },
+    {
+      "id": "event-Battle_of_Hastings",
+      "type": "war",
+      "year": 1066,
+      "date": "1066-10-14",
+      "datePrecision": "day",
+      "calendar": "julian",
+      "zh": "黑斯廷斯战役",
+      "en": "Hastings",
+      "summary": "1066 年 10 月 14 日，诺曼底公爵威廉在英格兰黑斯廷斯附近击败英王哈罗德军队，哈罗德阵亡。威廉随后建立诺曼统治，并在战场上兴建巴特尔修道院以示纪念与忏悔。",
+      "description": "On 14 October 1066 Duke William of Normandy defeated the army of King Harold of England near Hastings; Harold was killed in the fighting, and William later founded Battle Abbey on the battlefield site.",
+      "lon": 0.49,
+      "lat": 50.91,
+      "place": "黑斯廷斯附近",
+      "location": "Near Hastings",
+      "region": "europe",
+      "geoPrecision": "site",
+      "detail": {
+        "backgroundZh": "1066 年英格兰王位继承危机引发诺曼底公爵威廉跨海出兵争夺英格兰王冠，盎格鲁-撒克逊国王哈罗德挥师南下迎敌。",
+        "backgroundEn": "The 1066 English succession crisis led Duke William of Normandy to invade southern England to press his claim to the throne, confronting King Harold’s English army.",
+        "processZh": "1066 年 10 月 14 日，威廉所率诺曼军队在黑斯廷斯西北（今巴特尔镇一带）的山脊战场击败英王哈罗德军队，哈罗德在战斗中阵亡，战场后来成为诺曼征服的决定性转折点。",
+        "processEn": "On 14 October 1066 William of Normandy defeated King Harold’s English army on a ridge north-west of Hastings (at modern Battle). Harold was killed during the battle, sealing the decisive military victory of the Norman Conquest.",
+        "impactZh": "黑斯廷斯战役奠定了诺曼王朝对英格兰统治的基础。征服者威廉下令在战场山脊兴建巴特尔修道院（Battle Abbey）为战死将士忏悔，并坚持将主祭坛建于哈罗德倒地处（教堂于 1094 年祝圣）；《贝叶挂毯》亦以长幅绣画记录了 1066 年征服史实。",
+        "impactEn": "The victory paved the way for Norman rule over England. William the Conqueror founded Battle Abbey on the battlefield ridge as penance for the bloodshed, insisting the church’s high altar mark where Harold was killed (consecrated in 1094), while the Bayeux Tapestry famously embroidered the 1066 conquest narrative."
+      },
+      "phases": [
+        {
+          "date": "1066-10-14",
+          "zh": "威廉在黑斯廷斯附近击败英王哈罗德军队，哈罗德阵亡",
+          "en": "William of Normandy defeats King Harold near Hastings; Harold is killed"
+        },
+        {
+          "date": "1094",
+          "zh": "威廉于战场旧址所建巴特尔修道院教堂正式祝圣",
+          "en": "Church of Battle Abbey, founded by William on the battlefield site, is consecrated"
+        }
+      ],
+      "disputes": {
+        "zh": "1066 年 10 月 14 日系儒略历日期。据英格兰遗产署（English Heritage）说明，巴特尔修道院园区使主战场核心地貌得以保存，但战场外围确切界线已不可考；学界对双方具体参战人数、盾墙突破过程及《贝叶挂毯》中哈罗德致死瞬间图像的解读亦长期存在讨论。",
+        "en": "14 October 1066 follows the Julian calendar. English Heritage notes that while Battle Abbey preserved the core ridge landscape, the precise outer extent of the battlefield is not known; historians also debate exact army numbers, tactical phases, and details of Harold’s death on the Bayeux Tapestry."
+      },
+      "sources": [
+        {
+          "title": "English Heritage · History of Battle Abbey and Battlefield",
+          "url": "https://www.english-heritage.org.uk/visit/places/1066-battle-of-hastings-abbey-and-battlefield/history-and-stories/history/",
+          "retrieved": "2026-12-13"
+        },
+        {
+          "title": "Bayeux Museum · Discover the Bayeux Tapestry",
+          "url": "https://www.bayeuxmuseum.com/en/the-bayeux-tapestry/discover-the-bayeux-tapestry/",
+          "retrieved": "2026-12-13"
+        }
+      ],
+      "reviewStatus": "sourced"
+    },
+    {
+      "id": "event-Fall_of_Constantinople",
+      "type": "war",
+      "year": 1453,
+      "date": "1453-05-29",
+      "datePrecision": "day",
+      "calendar": "julian",
+      "zh": "君士坦丁堡陷落",
+      "en": "Fall of Constantinople",
+      "summary": "1453 年 5 月 29 日，奥斯曼苏丹穆罕默德二世率水陆大军攻占君士坦丁堡，延续逾千年的拜占庭（东罗马）帝国终结，该城改称伊斯坦布尔并成为奥斯曼帝国新都。",
+      "description": "On 29 May 1453 Ottoman Sultan Mehmed II captured Constantinople by land and sea, ending the Byzantine (Eastern Roman) Empire after more than 1,100 years and transforming the city into Istanbul, the Ottoman imperial capital.",
+      "lon": 28.98,
+      "lat": 41.01,
+      "place": "君士坦丁堡",
+      "location": "Constantinople",
+      "region": "europe",
+      "geoPrecision": "city",
+      "detail": {
+        "backgroundZh": "自公元 330 年君士坦丁大帝定都以来，东罗马（拜占庭）帝国在金角湾与马尔马拉海之间的半岛上存续逾一千一百年（330–1453 年），至 15 世纪中叶国势日蹙、四面受围。",
+        "backgroundEn": "Tracing its origins to 330 CE when Constantine established his eastern capital on the strategic peninsula by the Golden Horn, the Byzantine (Eastern Roman) Empire endured for over 1,100 years (330–1453), though greatly diminished by the mid-fifteenth century.",
+        "processZh": "1453 年春，奥斯曼苏丹穆罕默德二世发动最后围攻，以水陆兵力封锁并突破城防，于 1453 年 5 月 29 日攻占君士坦丁堡。",
+        "processEn": "In spring 1453 Ottoman Sultan Mehmed II mounted the final siege of Constantinople by land and sea, taking the city on 29 May 1453.",
+        "impactZh": "君士坦丁堡陷落标志着拜占庭（东罗马）帝国正式灭亡。奥斯曼帝国随即将该城改称为伊斯坦布尔并定为帝国首都，扼守欧亚两洲、黑海与地中海贸易交通枢纽，开启新的帝国时代。",
+        "impactEn": "The fall of Constantinople ended the Byzantine Empire. Renamed Istanbul, the city became the capital of the Ottoman Empire, continuing as a pivotal crossroads linking Europe, Anatolia, the Black Sea, and the Mediterranean."
+      },
+      "phases": [
+        {
+          "date": "1453-05-29",
+          "zh": "穆罕默德二世攻占君士坦丁堡，拜占庭帝国终结",
+          "en": "Mehmed II captures Constantinople, ending the Byzantine Empire"
+        }
+      ],
+      "disputes": {
+        "zh": "1453 年 5 月 29 日为儒略历攻陷日。同时代围城亲历记与编年史（如《丝绸之路·西雅图》所引斯弗兰齐斯与克里托布洛斯文献）对奥斯曼军舰数量（如 400 艘、20 万大军）与守城兵力（如 4,773 名希腊守军）的统计往往带有夸张或孤证性质，学界通常审慎对待。时间轴对应底图为 1492 年（差 39 年）。",
+        "en": "29 May 1453 follows the Julian calendar. Contemporary siege chronicles (such as figures cited by Silk Road Seattle from Byzantine and Ottoman narratives) offer widely varying estimates of besieging fleets, troops, and defenders, which modern historians treat cautiously. On the timeline, the nearest map snapshot is 1492 (a 39-year gap)."
+      },
+      "sources": [
+        {
+          "title": "Silk Road Seattle (University of Washington) · Cities: Istanbul / Constantinople",
+          "url": "https://depts.washington.edu/silkroad/cities/turkey/istanbul/istanbul.html",
+          "retrieved": "2026-12-13"
+        },
+        {
+          "title": "Library of Congress · Byzantine Empire: A Resource Guide",
+          "url": "https://guides.loc.gov/byzantine-empire",
+          "retrieved": "2026-12-13"
+        },
+        {
+          "title": "UNESCO World Heritage Centre · Historic Areas of Istanbul",
+          "url": "https://whc.unesco.org/en/list/356/",
+          "retrieved": "2026-12-13"
+        }
+      ],
+      "reviewStatus": "sourced"
+    },
+    {
+      "id": "event-Fall_of_Tenochtitlan",
+      "type": "war",
+      "year": 1521,
+      "date": "1521",
+      "datePrecision": "year",
+      "calendar": "julian",
+      "zh": "阿兹特克都城陷落",
+      "en": "Tenochtitlan Falls",
+      "summary": "1521 年，埃尔南·科尔特斯率领的西班牙军队与原住民盟友在连年战事及美洲新见疫病打击下攻占特诺奇蒂特兰并俘获末代阿兹特克君主，阿兹特克（墨西加）帝国就此灭亡。",
+      "description": "In 1521 Spanish forces under Hernán Cortés and indigenous allies captured Tenochtitlan after two years of constant warfare and newly introduced epidemic disease, capturing the last Aztec ruler and ending the Mexica (Aztec) Empire.",
+      "lon": -99.13,
+      "lat": 19.43,
+      "place": "特诺奇蒂特兰",
+      "location": "Tenochtitlan",
+      "region": "mesoamerica-caribbean",
+      "geoPrecision": "city",
+      "detail": {
+        "backgroundZh": "西班牙人到来前夕，墨西加人（阿兹特克）以湖上都城特诺奇蒂特兰为中心统治中美洲大片疆域。埃尔南·科尔特斯抵达墨西哥后，迅速利用墨城内部及周边政权的政治矛盾结成反墨西加同盟（包括特拉斯卡拉等原住民力量）。",
+        "backgroundEn": "Prior to Spanish arrival, the Mexica (Aztec) Empire dominated much of Mesoamerica from its island capital of Tenochtitlan. Upon arriving in Mexico, Hernán Cortés forged alliances with local rivals—notably Tlaxcala—against Mexica rule.",
+        "processZh": "自科尔特斯率军登陆并进入墨西哥谷地后的两年间，持续的军事围攻与美洲此前未曾经历的传染疫病重创特诺奇蒂特兰。1521 年，西班牙征服者及其原住民盟军攻占特诺奇蒂特兰并俘获末代阿兹特克君主，结束了长期围困。",
+        "processEn": "In the two years after Cortés and his conquistadors arrived, constant warfare and diseases new to the Americas devastated Tenochtitlan. In 1521 Spanish forces and their indigenous allies conquered Tenochtitlan and captured the last Aztec king.",
+        "impactZh": "特诺奇蒂特兰陷落终结了阿兹特克帝国，西班牙随即在其都城废墟上营建殖民治所墨西哥城（今墨西哥首都）。特拉斯卡拉文献（如迭戈·穆尼奥斯·卡马戈所著《特拉斯卡拉史》）与《佛罗伦萨抄本》第 12 卷从多方视角留下了珍贵记载。",
+        "impactEn": "The conquest destroyed Tenochtitlan and brought the Aztec Empire to an end, ushering in Spanish colonial rule centered on Mexico City. Both indigenous/Tlaxcalan sources—such as Diego Muñoz Camargo’s History of Tlaxcala and Book 12 of the Florentine Codex—and Spanish paintings documented the campaign."
+      },
+      "phases": [
+        {
+          "date": "1519",
+          "zh": "科尔特斯率西班牙远征队抵达并联合原住民力量对抗墨西加",
+          "en": "Cortés arrives and builds indigenous alliances against the Mexica"
+        },
+        {
+          "date": "1521",
+          "zh": "连年战火与疫病后攻占特诺奇蒂特兰，阿兹特克帝国终结",
+          "en": "After warfare and epidemic disease, Tenochtitlan falls and the Aztec Empire ends"
+        }
+      ],
+      "disputes": {
+        "zh": "学界与传统史料多将特诺奇蒂特兰投降及末代君主夸乌特莫克被俘记于儒略历 1521 年 8 月 13 日；因本次直接核验的美国国会图书馆展览正文与画作说明明确锁定 1521 年而未展开到日，本条主字段暂保留年份精度（datePrecision: year），待下一步从盖蒂《数字佛罗伦萨抄本》第 12 卷逐叶核出确切历日后再升级为日精度。原住民文献与西班牙征服史在叙事立场及伤亡估算上差异显著。",
+        "en": "Standard historiography dates the final surrender of Tenochtitlan and capture of Cuauhtémoc to 13 August 1521 (Julian). Because the Library of Congress exhibition texts directly verified in this batch establish 1521 without printing the exact day, this entry retains year precision pending folio-level date verification from Getty’s Digital Florentine Codex Book 12. Indigenous chronicles and Spanish accounts differ sharply over agency and casualty numbers."
+      },
+      "sources": [
+        {
+          "title": "Library of Congress · Exploring the Early Americas: Cortés and the Aztecs",
+          "url": "https://www.loc.gov/exhibits/exploring-the-early-americas/cortes-and-the-aztecs.html",
+          "retrieved": "2026-12-13"
+        },
+        {
+          "title": "Library of Congress · Exploring the Early Americas: Conquest of Mexico Paintings (Jay I. Kislak Collection)",
+          "url": "https://www.loc.gov/exhibits/exploring-the-early-americas/conquest-of-mexico-paintings.html",
+          "retrieved": "2026-12-13"
+        },
+        {
+          "title": "Getty Research Institute · Digital Florentine Codex, Book 12",
+          "url": "https://florentinecodex.getty.edu/book/12",
+          "retrieved": "2026-12-13"
+        }
+      ],
+      "reviewStatus": "sourced"
+    }
+  ]
+}

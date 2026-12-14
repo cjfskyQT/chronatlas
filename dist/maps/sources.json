@@ -773,6 +773,26 @@
     "kind": "upstream"
   },
   {
+    "year": 1804,
+    "geometrySources": [
+      {
+        "year": 1800,
+        "sha": "80032dea2987aa7312b12c2f9739f8945881b80a",
+        "url": "https://raw.githubusercontent.com/aourednik/historical-basemaps/master/geojson/world_1800.geojson"
+      }
+    ],
+    "notes": {
+      "zh": "基于 1800 年底图，将圣多明各（法属西伊斯帕尼奥拉）更名为独立后的海地（1804 年 1 月 1 日戈纳伊夫《海地独立宣言》）。伊斯帕尼奥拉岛东半部（1795 年巴塞尔和约名义割让法国、1804 年仍处过渡拉锯）与全球其余地区沿用 1800 年底图口径。",
+      "en": "Based on the 1800 world map, renames French Saint-Domingue (western Hispaniola) to independent Haiti following the 1 January 1804 Declaration of Independence at Gonaïves. Eastern Hispaniola (nominally ceded by Spain in 1795 and contested in 1804) and the rest of the world retain the 1800 base."
+    },
+    "references": [
+      "https://today.duke.edu/showcase/haitideclaration/declarationstext.html",
+      "https://history.state.gov/milestones/1784-1800/haitian-rev"
+    ],
+    "baseYear": 1800,
+    "kind": "reconstruction"
+  },
+  {
     "year": 1815,
     "geometrySources": [
       {

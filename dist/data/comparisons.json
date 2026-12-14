@@ -1,0 +1,30 @@
+{
+  "comparisons": [
+    {
+      "id": "haiti-independence-1800-1804",
+      "eventIds": [
+        "event-Haitian_Declaration_of_Independence",
+        "event-Haitian_Revolution"
+      ],
+      "beforeYear": 1800,
+      "afterYear": 1804,
+      "view": [-72.5, 19.0, 7.5],
+      "title": {
+        "zh": "海地独立前后疆域变化",
+        "en": "Haitian Independence Territory Change"
+      },
+      "beforeLabel": {
+        "zh": "1800 · 法属圣多明各（法国）",
+        "en": "1800 · Saint-Domingue (France)"
+      },
+      "afterLabel": {
+        "zh": "1804 · 海地（独立）",
+        "en": "1804 · Haiti (Independent)"
+      },
+      "summary": {
+        "zh": "1800 年底图上伊斯帕尼奥拉岛西部标为法属圣多明各；1804 年 1 月 1 日《海地独立宣言》发表后更名为海地。东半部与世界其余地区沿用 1800 年底图背景。",
+        "en": "On the 1800 base map western Hispaniola appears as French Saint-Domingue; after the 1 January 1804 Declaration of Independence it becomes independent Haiti. Eastern Hispaniola and other regions retain the 1800 base."
+      }
+    }
+  ]
+}

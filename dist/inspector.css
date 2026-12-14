@@ -48,6 +48,13 @@
 #profileBody a{color:#a6d3f1;text-underline-offset:4px}
 #profileBody button:hover{background:#eac57c12}
 #profileBody .samples{display:grid;grid-template-columns:repeat(2,1fr)}
+.compareBox{margin-top:16px;padding:12px 14px;border:1px solid #eac57c44;border-radius:8px;background:#0d1f3588}
+.compareBox h3{margin-top:2px!important}
+.compareBox p{font-size:14px;line-height:1.65;color:#cfdbe8;margin:8px 0 10px!important}
+.compareActions{display:grid;grid-template-columns:1fr;gap:6px;margin-bottom:6px}
+.compareActions button{padding:8px 10px!important;border:1px solid #b8cfee33!important;border-radius:6px;background:#122842;color:#e7eef8}
+.compareActions button[aria-pressed=true]{border-color:var(--gold)!important;color:var(--gold);background:#eac57c18}
+.compareBox .compareSources{border-bottom:none!important;padding:6px 2px 2px!important;color:#a6d3f1;font-size:14px!important}
 .compact #profileBody,.compact #profileTabs{display:none}
 .compact #profileName{margin-bottom:0;font-size:20px}
 .compact #collapseProfile::after{content:"";position:absolute;width:12px;height:2px;background:currentColor;transform:rotate(90deg)}

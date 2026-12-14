@@ -5,16 +5,19 @@ import {parseDate, displayDate} from "./calendar.js";
 const panel = document.getElementById("inspector");
 const body = document.getElementById("profileBody");
 const tabs = document.getElementById("profileTabs");
-let atlas, profiles, request, selection, renderId = 0;
+let atlas, profiles, comparisons, request, selection, renderId = 0;
 async function loadProfiles(){
   if (!request) {
-    request = Promise.all(["cities","profiles"].map(async file=>{
-      const response = await fetch("data/"+file+".json");
-      if (!response.ok) throw Error(file);
-      return response.json();
-    }));
+    request = Promise.all([
+      ...["cities","profiles"].map(async file=>{
+        const response = await fetch("data/"+file+".json");
+        if (!response.ok) throw Error(file);
+        return response.json();
+      }),
+      fetch("data/comparisons.json").then(r=>r.ok?r.json():{comparisons:[]}).catch(()=>({comparisons:[]}))
+    ]);
   }
-  [atlas,profiles] = await request;
+  [atlas,profiles,comparisons] = await request;
 }
 function add(tag, label, parent=body) {
   const element = document.createElement(tag);
@@ -77,6 +80,38 @@ export function createInspector({t,lang,all,year,visit,move,jump,mapSources}){
         add("h3",t("地点","Places"));
         for(const p of event.points)if(p[2]){
           action(p[2+lang()],()=>show("city",coordinates(p),0,true));
+        }
+        const cmpList = (comparisons?.comparisons || []).filter(c => c.eventIds?.includes(event.id));
+        for(const cmp of cmpList){
+          const box = document.createElement("section");
+          box.className = "compareBox";
+          const head = document.createElement("h3");
+          head.textContent = t("查看疆域变化","Territory Change") + " · " + t(cmp.title.zh, cmp.title.en);
+          const desc = document.createElement("p");
+          desc.textContent = t(cmp.summary.zh, cmp.summary.en);
+          const actions = document.createElement("div");
+          actions.className = "compareActions";
+          const curSnap = nearest(year());
+          const makeBtn = (targetYear, prefixZh, prefixEn, labelObj) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.dataset.compareYear = String(targetYear);
+            btn.setAttribute("aria-pressed", String(curSnap === targetYear));
+            btn.textContent = t(prefixZh + labelObj.zh, prefixEn + labelObj.en);
+            btn.onclick = () => {
+              jump(targetYear);
+              move(...cmp.view);
+            };
+            return btn;
+          };
+          actions.append(
+            makeBtn(cmp.beforeYear, "变化前 · ", "Before · ", cmp.beforeLabel),
+            makeBtn(cmp.afterYear, "变化后 · ", "After · ", cmp.afterLabel)
+          );
+          const srcBtn = action(t("查看当前地图来源","View current map sources"), mapSources, box);
+          box.prepend(head, desc, actions);
+          srcBtn.className = "compareSources";
+          body.append(box);
         }
       }],
       [t("阶段","Dates"),()=>{
