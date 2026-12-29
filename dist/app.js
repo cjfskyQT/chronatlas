@@ -1,15 +1,25 @@
-import {parseDate,encodeDate,displayDate,stepDate} from "./calendar.js";
+import {ancientWorldSitesAt} from "./maps/ancient-world.js";
+import {phases as islandPhases,taiwanAt,taiwanNote,taiwanSources} from "./maps/taiwan.js";
+import {HANDOVER_SOURCE,TIBET_SOURCE} from "./maps/handover.js";
+import {plate} from "./plates.js";
+import {decorate} from "./catalog.js";
+import {MIN_YEAR,MAX_YEAR,parseDate,encodeDate,displayDate,stepDate} from "./calendar.js";
 import {createInspector} from "./inspector.js";
 import {events,categories,editor,packError,stories} from "./library.js";
 import {drawTerritories,nearest,regionAt} from "./territory.js";
 import {years} from "./maps/years.js";
+import {earlyChinaStages,earlyChinaStart,earlyChinaEnd,earlyChinaSitesAt,earlyChinaOutline,earlyChinaSources} from "./maps/early-china.js";
 let fullList=events(),routes=fullList;
 const active=new Set(JSON.parse(localStorage.getItem("atlas.types")||"null")||categories().map(c=>c.id));
-let historyMode=false,historyTimer,mapYear,loading=0;
+import {chinaAt,chinaEnd,chinaStages,chinaSources,chinaNote,chinaPeriod} from "./maps/china-stages.js";
+let historyMode=false,historyTimer,mapYear,loading=0,culturesManual=false;
 let pendingMap, pickSequence=0;
+let observedHash=location.hash;
 const small=matchMedia("(max-width:800px),(max-height:560px)");
+const shortSidebar=matchMedia("(max-height:800px)");
+let filtersExpanded;
 document.body.classList.toggle("folded",small.matches);
-import { globe } from "./globe.js";
+import { globe, legacyFlatZoom } from "./globe.js";
 
 const $=id=>document.getElementById(id);
 const icons={
@@ -42,14 +52,16 @@ const text={
   stage:["三维地球，拖动或用方向键旋转","3D globe. Drag or use arrow keys to rotate."],scrub:["动画进度","Tour progress"],
   brand:["返回丝绸之路","Return to the Silk Road"],detail:["事件详情","Details"],
   geography:["近景现代地理参考","Modern geography at close range"],borders:["政权疆域","Polities & states"],cultures:["文化与族群分布","Cultures & peoples"],hdTiles:["高清卫星底图","HD satellite tiles"],relief:["地形晕渲底图","Shaded relief map"],history:["疆域演变","Territories"],edit:["管理数据","Manage data"],fold:["收起菜单","Collapse menu"],
-  older:["上一幅历史地图","Earlier map"],newer:["下一幅历史地图","Later map"],labels:["地名","Place names"],route:["历史路线","Routes"],grid:["经纬网","Graticule"]
+  older:["上一幅历史地图","Earlier map"],newer:["下一幅历史地图","Later map"],labels:["地名","Place names"],route:["历史路线","Routes"],grid:["经纬网","Graticule"],
+  earlyChina:["夏商西周遗址与都邑","Xia, Shang & Western Zhou sites"],
+  ancientWorld:["全球考古遗址","World archaeological sites"]
 };
 let language=localStorage.getItem("atlas.language")==="en"?1:0;
 let favorites=new Set(JSON.parse(localStorage.getItem("atlas.saved")||"[]"));
 let index=routes.findIndex(r=>r.id==="journey-750"),current=routes[index],year=current.year,speed=1;
 favorites=new Set([...favorites].map(id=>typeof id==="number"?"journey-"+id:id));
 let playing=false,touring=false,fraction=0,auto=false,focused=-1;
-let toastTimer,lastTime=0;
+let toastTimer,lastTime=0,detailMode=false,previewTime=null;
 const t=(zh,en)=>language?en:zh;
 const word=key=>text[key][language];
 let currentDate=parseDate(year);
@@ -77,7 +89,7 @@ function dateTools(){
     button.textContent=t(zh,en);
     if(unit===value)$("stepSize").textContent=button.textContent;
     button.setAttribute("aria-pressed",unit===value);
-    button.onclick=()=>{unit=value;toggleSteps(false);dateTools()};
+    button.onclick=()=>{unit=value;toggleSteps(false);dateTools();timeline()};
     menu.append(button);
   }
   describe("stepSize",t("选择日期步长","Date interval"));
@@ -107,14 +119,15 @@ function visit(id, showDetails=true){
     filter();
     renderPanel();
   }
-  select(routes.findIndex(e=>e.id===id));
-  if(showDetails)inspector.show("event",id);
+  const i=routes.findIndex(e=>e.id===id);
+  if(showDetails)openEvent(i);else select(i);
 }
 const inspector=createInspector({
-  t,lang:()=>language,all:()=>fullList,year:()=>year,visit,move:globe.look,
+  t,lang:()=>language,all:()=>fullList,year:()=>year,selectedDate:()=>currentDate,visit,move:globe.look,
   jump:value=>enterHistory(parseDate(value),false,true),mapSources:openMapSources
 });
 function inspect(type,id){
+  setCinema(false);
   pickSequence++;
   manual();
   stopHistory();
@@ -122,6 +135,7 @@ function inspect(type,id){
   inspector.show(type,id);
 }
 function writeHash(){
+  if(location.hash!==observedHash)return;
   const [lon,lat,z]=globe.view();
   const state=new URLSearchParams({
     date:encodeDate(currentDate),lon:lon.toFixed(5),lat:lat.toFixed(5),z:z.toFixed(3),
@@ -134,29 +148,43 @@ function writeHash(){
     if(chosen.tab)state.set("tab",chosen.tab);
   }
 
-  if(globe.viewMode()==="2d")state.set("view","2d");
+  if(document.body.classList.contains("parchment"))state.set("style","parchment");
+  if(globe.viewMode()==="2d"){
+    state.set("view","2d");
+    state.set("scale","mercator");
+  }
   const hash="#"+state;
-  if(hash!==location.hash)history.replaceState(null,"",hash);
+  if(hash!==location.hash){
+    history.replaceState(null,"",hash);
+    observedHash=location.hash;
+  }
 }
 function readHash(){
-  const state=new URLSearchParams(location.hash.slice(1));
+  observedHash=location.hash;
+  const state=new URLSearchParams(observedHash.slice(1));
   if(!state.has("date")&&!state.has("event"))return;
   inspector.close();
   if(state.has("lang"))language=Number(state.get("lang")==="en");
+  if(state.get("style")==="parchment")parchment(true);
   globe.setViewMode(state.get("view"));
   const id=state.get("event");
   const dateValue=parseDate(state.get("date"));
   if(id && fullList.some(e=>e.id===id)){
     visit(id,false);
+    detailMode=state.get("detail")===id;
   }else if(dateValue)enterHistory(dateValue);
   localize();
   const view=["lon","lat","z"].map(k=>state.has(k)?Number(state.get(k)):NaN);
-  if(view.every(Number.isFinite) && Math.abs(view[0])<=180 && Math.abs(view[1])<=90)globe.look(...view);
+  if(view.every(Number.isFinite) && Math.abs(view[0])<=180 && Math.abs(view[1])<=90){
+    const [x,y,z]=view;
+    globe.look(x,y,globe.viewMode()==="2d"&&state.get("scale")!=="mercator"?legacyFlatZoom(y,z):z);
+  }
   if(state.has("detail")){
     const tab=Number(state.get("tab"));
     inspector.show("event",state.get("detail"),[0,1,2,3].includes(tab)?tab:0);
   }else if(state.has("city"))inspector.show("city",state.get("city"));
   else if(state.has("region"))inspector.show("region",state.get("region"));
+  else if(state.has("earlySite"))inspector.show("earlySite",state.get("earlySite"));
 }
 window.addEventListener("hashchange",readHash);
 const date=value=>language?Math.abs(value)+(value<0?" BCE":" CE"):(value<0?"公元前 ":"公元 ")+Math.abs(value)+" 年";
@@ -173,8 +201,26 @@ function saved(){
   $("save").setAttribute("aria-pressed",yes);
   describe("save",yes?t("取消收藏","Remove from saved"):t("收藏事件","Save event"));
 }
+const spans=[MAX_YEAR-MIN_YEAR,2000,1000,500,200,100,50,20,10];
+let level=0,rangeStart=MIN_YEAR;
+function setScale(value){
+  level=Math.max(0,Math.min(spans.length-1,value));
+  ticks();
+}
+$("closer").onclick=()=>setScale(level+1);
+$("wider").onclick=()=>setScale(level-1);
+$("spanYears").onclick=()=>setScale(0);
+let wheelAt=-Infinity;
+$("timeline").addEventListener("wheel",e=>{
+  if(e.ctrlKey||!e.deltaY)return;
+  e.preventDefault();
+  if(e.timeStamp-wheelAt<160)return;
+  wheelAt=e.timeStamp;
+  setScale(level-Math.sign(e.deltaY));
+},{passive:false});
 function timeline(){
-  const at=(year+3000)/50;
+  if(year<rangeStart||year>rangeStart+spans[level])return ticks();
+  const at=(year-rangeStart)*100/spans[level];
   $("timeline").style.setProperty("--at",at+"%");
   $("year").value=year;$("year").setAttribute("aria-valuetext",date(year));
   const badge=$("cursor").querySelector("span");
@@ -185,39 +231,96 @@ function timeline(){
   badge.style.transform="translateX("+(-50+Math.max(0,10-at)*3-Math.max(0,at-90)*3)+"%)";
 }
 function ticks(){
-  const narrow=innerWidth<=800;
-  $("ticks").innerHTML=Array.from({length:126},(_,i)=>'<i style="left:'+i*.8+'%" class="'+(i%25===0?"big":i%5===0?"med":"")+'"></i>').join("");
-  $("rail").innerHTML=routes.map(r=>'<i style="left:'+(r.year+3000)/50+'%"></i>').join("");
-  $("years").innerHTML=(narrow?[-3000,1,2000]:[-3000,-2000,-1000,1,1000,2000]).map(y=>
-    '<span style="left:'+(y+3000)/50+'%">'+(y<0?t("前"+(-y),(-y)+" BCE"):y===1?t("公元 1","1 CE"):y)+'</span>').join("");
+  const span=spans[level];
+  rangeStart=Math.max(MIN_YEAR,Math.min(MAX_YEAR-span,year-span/2));
+  $("year").min=rangeStart;
+  $("year").max=rangeStart+span;
+  $("spanYears").textContent=span+t(" 年"," yr");
+  for(const [id,label] of [["closer",t("缩短时间范围","Zoom in on timeline")],["wider",t("延长时间范围","Zoom out on timeline")],["spanYears",t("恢复完整时间轴","Reset timeline")]]){
+    $(id).title=label;$(id).setAttribute("aria-label",label);
+  }
+  $("closer").disabled=level===spans.length-1;
+  $("wider").disabled=!level;
+  const width=$("timeline").clientWidth;
+  const steps=width<330?2:5;
+  const divisions=Math.min(span,steps*(width<330?10:20));
+  $("ticks").innerHTML=Array.from({length:divisions+1},(_,i)=>'<i style="left:'+100*i/divisions+'%" class="'+(i%(divisions/steps)===0?"big":i%5===0?"med":"")+'"></i>').join("");
+  const bins=new Map(), slots=Math.max(1,Math.floor(width/6));
+  for(const r of routes){
+    if(r.year<rangeStart||r.year>rangeStart+span)continue;
+    const k=Math.round((r.year-rangeStart)*slots/span);
+    bins.set(k,(bins.get(k)||0)+1);
+  }
+  $("rail").innerHTML=[...bins].map(([k,n])=>'<i style="left:'+100*k/slots+'%;height:'+Math.min(24,5+5*Math.log2(n))+'px"></i>').join("");
+  // Keep the millennial landmarks when the end year changes.
+  const marks=level===0
+    ? (steps===2?[MIN_YEAR,-500,MAX_YEAR]:[MIN_YEAR,-2000,-1000,1,1000,MAX_YEAR])
+    : Array.from({length:steps+1},(_,i)=>Math.round(rangeStart+span*i/steps)||1);
+  $("years").innerHTML=marks.map(y=>{
+    return '<span style="left:'+100*(y-rangeStart)/span+'%">'+(y<0?t("前"+(-y),(-y)+" BCE"):y===1?t("公元 1","1 CE"):y)+'</span>';
+  }).join("");
   timeline();
 }
+let cinematic=false;
+function setCinema(on){
+  if(on===cinematic)return;
+  cinematic=on;
+  document.body.classList.toggle("cinema",on);
+  $("options").hidden=true;
+  toggleSteps(false);
+  globe.resize();
+  playback();
+  if(touring)progressLabel();
+}
+$("cinema").onclick=()=>setCinema(!cinematic);
 function playback(){
+  $("cinema").hidden=!touring;
+  $("cinema").textContent=cinematic?t("退出沉浸","Exit cinema"):t("沉浸播放","Cinema mode");
+  $("cinema").setAttribute("aria-pressed",cinematic);
   $("play").innerHTML=icon(playing?"pause":"play");
   describe("play",playing?t("暂停","Pause"):t("连续播放事件","Play events in sequence"));
   $("tour").innerHTML=icon(playing?"pause":"play")+(playing?t("暂停动画","Pause"):touring?t("继续播放","Resume"):t("播放动画","Play tour"));
   $("progress").hidden=!touring;
   document.body.classList.toggle("storyPlaying",Boolean(story));
   document.body.classList.toggle("touring",touring);
-  $("caravan").hidden=historyMode||!routes.length||touring||!["journey--138","journey-750"].includes(current.id);
+  $("caravan").hidden=detailMode||historyMode||!routes.length||touring||!["journey--138","journey-750"].includes(current.id);
 }
 function hero(){
-  document.querySelector("article").hidden=historyMode||!routes.length;
-  $("mapKey").hidden=historyMode||!routes.length||!globe.layers.route;
+  document.body.classList.toggle("eventDetail",detailMode&&!historyMode);
+  document.querySelector("article").hidden=detailMode||historyMode||!routes.length;
+  const earlyLegend=historyMode&&globe.layers.earlyChina&&year>=earlyChinaStart&&year<earlyChinaEnd;
+  $("mapKey").hidden=earlyLegend?false:historyMode||!routes.length||!globe.layers.route;
+  $("mapKey").classList.toggle("earlyChinaKey",earlyLegend);
   $("era").textContent=current.tag[language]+"  ·  "+displayDate(parseDate(current.record?.date||current.year),language);
   const title=document.querySelector("h1");
   title.textContent=current.title[language];title.classList.toggle("long",title.textContent.length>(language?15:5));
   $("description").textContent=current.description[language];
   $("detail").innerHTML=word("detail");
-  $("mapKey").querySelector("span").textContent=current.point?t("事件位置示意","Approximate location"):t("历史路线示意","Approximate historical route");
+  $("mapKey").querySelector("span").textContent=earlyLegend
+    ?t("● 遗址　■ 都邑　◆ 封国地点","● Site　■ Urban centre　◆ Regional state")
+    :current.point?t("事件位置示意","Approximate location"):t("历史路线示意","Approximate historical route");
   saved();playback();timeline();
+}
+function parchment(enabled){
+  document.body.classList.toggle("parchment",enabled);
+  localStorage.setItem("atlas.parchment",enabled?"1":"0");
 }
 function options(){
   $("options").replaceChildren();
+  const styles=document.createElement("div");
+  styles.className="mapStyles";
+  for(const [v,title] of [[false,t("自然地表","Natural")],[true,t("古地图","Parchment")]]){
+    const b=document.createElement("button");
+    b.textContent=title;
+    b.setAttribute("aria-pressed",document.body.classList.contains("parchment")===v);
+    b.onclick=()=>{parchment(v);options();$("options").querySelector('[aria-pressed=true]').focus()};
+    styles.append(b);
+  }
+  $("options").append(styles);
   for(const key of Object.keys(globe.layers)){
     const label=document.createElement("label"),input=document.createElement("input");
     input.type="checkbox";input.checked=globe.layers[key];
-    input.onchange=()=>{globe.toggle(key);hero();updateMap()};
+    input.onchange=()=>{if(key==="cultures")culturesManual=true;globe.toggle(key);hero();updateMap()};
     label.append(input,word(key));$("options").append(label);
   }
 }
@@ -265,35 +368,51 @@ function playChapter(tour,chapter){
     filter();
     renderPanel();
   }
-  select(routes.findIndex(e=>e.id===id));
+  select(routes.findIndex(e=>e.id===id),false,false,true);
   story={tour,chapter};
   if(small.matches)fold(true);
   start(false);
 }
 function storyList(){
-  for(const tour of stories.tours){
+  for(const [number,tour] of stories.tours.entries()){
     const sequence=tour.events.map(id=>fullList.find(e=>e.id===id));
     if(sequence.some(e=>!e))continue;
     row(t(sequence.length+" 站",sequence.length+" stops"),t(tour.zh,tour.en),
       sequence.map(e=>e.title[language]).join(" · "),()=>playChapter(tour,0));
+    const item=$("content").lastElementChild;
+    item.classList.add("tourCard");
+    item.prepend(plate(sequence[0],number));
   }
 }
-function endTour(reset=true){
+function endTour(reset=true,continuing=false){
+  if(!continuing)setCinema(false);
   story=null;
   describe("previous",word("previous"));
   describe("next",word("next"));
+  previewTime=null;
   playing=touring=auto=false;fraction=0;globe.end();clearPlace();playback();
   if(reset)globe.reset();
 }
-function select(i,keepYear=false,near=false){
+function openEvent(i,near=false){
+  if(!routes.length)return;
+  select(i,false,near,false,true);
+  inspector.show("event",current.id);
+  if(!globe.layers.route){globe.toggle("route");options()}
+  previewTime=0;
+  lastTime=performance.now();
+  globe.seek(0,false);
+  if(small.matches)fold(true);
+}
+function select(i,keepYear=false,near=false,continuing=false,detail=false){
   if(!routes.length)return;
   inspector.close();stopHistory();historyMode=false;
-  endTour(false);index=(i+routes.length)%routes.length;current=routes[index];
+  endTour(false,continuing);index=(i+routes.length)%routes.length;current=routes[index];
   if(!keepYear){
     year=current.year;
     currentDate=parseDate(current.record?.date||year);
   }
-  globe.route(current,language,near);hero();$("options").hidden=true;updateMap();highlight();
+  detailMode=detail;
+  globe.route(current,language,near,detail);hero();$("options").hidden=true;updateMap();highlight();
 }
 function progressLabel(){
   const stations=current.points.map((point,i)=>({name:point[2+language],at:globe.distance(i)})).filter(s=>s.name);
@@ -316,7 +435,7 @@ function progressLabel(){
   const caption=sentence[Math.min(sentence.length-1,Math.floor(fraction*sentence.length))];
   const parts=[];
   if(explanation)parts.push(t(...explanation));
-  if(story||small.matches)parts.push(caption);
+  if(story||small.matches||cinematic)parts.push(caption);
   const value=parts.join(" · ");
   if(subtitle.textContent!==value)subtitle.textContent=value;
   subtitle.hidden=!subtitle.textContent;
@@ -324,6 +443,11 @@ function progressLabel(){
 }
 function start(sequence){
   inspector.close();
+  if(detailMode){
+    previewTime=null;
+    detailMode=false;
+    hero();
+  }
   if(playing){playing=false;playback();return}
   if(!touring){auto=sequence;year=current.year;timeline()}
   clearPlace();touring=playing=true;lastTime=performance.now();
@@ -331,13 +455,18 @@ function start(sequence){
   globe.seek(fraction);progressLabel();playback();
 }
 function tick(now){
-  if(playing){
-    const duration=current.point?(story?9500:6000):Math.max(15000,current.points.length*1450);
+  const duration=current.point?(story?9500:6000):Math.max(15000,current.points.length*1450);
+  if(previewTime!==null){
+    previewTime+=Math.max(0,Math.min(120,now-lastTime))*speed;
+    lastTime=now;
+    if(previewTime>=duration){previewTime=null;globe.end()}
+    else globe.seek(previewTime/duration,false);
+  }else if(playing){
     fraction=Math.min(1,fraction+Math.max(0,Math.min(120,now-lastTime))*speed/duration);
     lastTime=now;globe.seek(fraction);progressLabel();
     if(fraction>=1){
       if(story)playChapter(story.tour,story.chapter+1);
-      else if(auto&&index+1<routes.length){select(index+1);start(true)}
+      else if(auto&&index+1<routes.length){select(index+1,false,false,true);start(true)}
       else endTour();
     }
   }
@@ -348,14 +477,12 @@ globe.setup(showPlace,manual,async (lon,lat)=>{
   const request=++pickSequence;
   const generation=loading;
   stopHistory();
-  if(mapYear!==nearest(year)){
-    try{await pendingMap}catch{return}
-    if(request!==pickSequence || generation!==loading || mapYear!==nearest(year))return;
-  }
+  try{await pendingMap}catch{return}
+  if(request!==pickSequence || generation!==loading || mapYear!==nearest(year))return;
   const name=regionAt(lon,lat,1);
   if(name)inspect("region",name);
   else toast(t("该区域暂无标注","No mapped region here"));
-},city=>inspect("city",city.slice(0,2).join(",")));
+},city=>inspect("city",city.slice(0,2).join(",")),site=>inspect("earlySite",site));
 $("tour").onclick=()=>start(false);
 $("play").onclick=()=>historyMode?playHistory():start(true);
 $("stop").onclick=()=>endTour();
@@ -363,15 +490,15 @@ $("scrub").oninput=()=>{fraction=Number($("scrub").value)/1000;globe.seek(fracti
 $("speed").onclick=()=>{
   speed=({1:1.5,1.5:2,2:4,4:.5,.5:1})[speed];$("speed").textContent=speed+"×";if(historyTimer){stopHistory();playHistory()}
 };
-$("next").onclick=()=>story?playChapter(story.tour,story.chapter+1):historyMode?stepMap(1):select(index+1);
-$("previous").onclick=()=>story?playChapter(story.tour,Math.max(0,story.chapter-1)):historyMode?stepMap(-1):select(index-1);
+$("next").onclick=()=>story?playChapter(story.tour,story.chapter+1):historyMode?stepMap(1):openEvent(index+1);
+$("previous").onclick=()=>story?playChapter(story.tour,Math.max(0,story.chapter-1)):historyMode?stepMap(-1):openEvent(index-1);
 $("year").oninput=e=>{
   enterHistory(Number(e.target.value)||1);
 };
 
 $("year").onkeydown=e=>{
   if(["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(e.key)){
-    e.preventDefault();const sign=["ArrowLeft","ArrowDown"].includes(e.key)?-1:1;enterHistory(Math.max(-3000,Math.min(2000,year+sign||sign)));
+    e.preventDefault();const sign=["ArrowLeft","ArrowDown"].includes(e.key)?-1:1;enterHistory(Math.max(MIN_YEAR,Math.min(MAX_YEAR,year+sign||sign)));
   }
 };
 $("save").onclick=()=>{
@@ -390,7 +517,7 @@ $("full").onclick=async()=>{
   catch{toast(t("此窗口不支持全屏","Fullscreen is unavailable in this window"))}
 };
 document.onfullscreenchange=()=>$("full").innerHTML=icon(document.fullscreenElement?"shrink":"expand");
-$("zh").onclick=()=>{language=0;localize()};$("en").onclick=()=>{language=1;localize()};
+$("zh").onclick=()=>{language=0;localize();writeHash()};$("en").onclick=()=>{language=1;localize();writeHash()};
 function row(first,second,sub,click){
   const button=document.createElement("button");button.className="row";
   button.innerHTML="<span>"+escapeText(first)+"</span><div><b>"+escapeText(second)+"</b><small>"+escapeText(sub)+"</small></div>";
@@ -409,20 +536,22 @@ function list(mode){
       if(!routes.some(event=>event.id===r.id)){
         active.add(r.type);$("find").value="";filter();renderPanel();
       }
-      select(routes.findIndex(event=>event.id===r.id));if(!general)showPlace(point);
+      if(general)visit(r.id);
+      else{visit(r.id,false);showPlace(point)}
     });
   });
   if(!$("content").childElementCount)$("content").textContent=mode==="favorites"?t("还没有收藏。点击事件旁的书签即可收藏。","Use the bookmark beside an event to save it here."):t("没有找到匹配的事件或地点","No matching event or place.");
 }
 function link(url,label){return '<a target="_blank" rel="noopener noreferrer" href="'+escapeText(url)+'">'+label+'</a>'}
 function open(mode){
+  setCinema(false);
   if(mode==="detail")return inspect("event",current.id);
   manual();$("options").hidden=true;
   dialog.querySelector("h2").textContent=word(mode);
   $("query").hidden=!["search","catalog"].includes(mode);$("query").value="";
   const content=$("content");content.replaceChildren();
   if(mode==="stories"){storyList()}else if(mode==="edit"){editor(content,t,refreshLibrary)}else if(mode==="info"){
-    content.innerHTML="<p>"+t("拖动地球旋转，滚轮或双指缩放，点击地名定位。左侧可多选分类。拖动时间轴进入疆域模式，地图采用最近的资料年份，底部播放键按资料年代演变。放大后点击圆点查看所选分类的跨年代事件。","Drag to rotate, scroll or pinch to zoom, and select a label to locate a place. Filter events on the left. Scrubbing opens territory mode using the nearest mapped year. Play steps through snapshots. Zoom in for event markers across all dates.")+"</p><p>"+
+    content.innerHTML="<p>"+t("3D 地球可拖动旋转，滚轮或双指捏合缩放。2D 地图可拖动或用手指滑动平移，使用滚轮、双指捏合或加减按钮缩放。点击地名定位。左侧可多选分类。拖动时间轴进入疆域模式，地图采用最近的资料年份，底部播放键按资料年代演变。放大后，地图显示所选年份前后各 100 年的事件点。左侧列表不限年代。","In 3D, drag to rotate and scroll or pinch to zoom. In 2D, drag or swipe to pan. Scroll, pinch, or use the zoom buttons to zoom. Select a label to locate a place. Filter events on the left. Scrubbing opens territory mode using the nearest mapped year. Play steps through snapshots. Zoom in for events within 100 years of the selected year. The sidebar includes all dates.")+"</p><p>"+
       t(`疆域层包含 ${years.length} 幅地图。边界为近似范围，虚线表示概略范围或地方治理。点右上角地图年份可查看该图的资料年代与说明。地表采用现代影像。`,`${years.length} snapshots show approximate extents. Dashed lines mark generalized outlines or local administration. Select the map year for its source dates and notes. The globe uses modern imagery.`)+"</p>"+
       link("https://github.com/aourednik/historical-basemaps","A. Ourednik · Historical Basemaps")+link("maps-license.txt","GPL-3.0")+link("maps/sources.json",t("地图版本","Map versions"))+link("https://science.nasa.gov/resource/blue-marble/","NASA Blue Marble")+link("https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9","Esri World Imagery / Relief")+link("https://github.com/vasturiano/three-globe/tree/master/example/img",t("地球纹理","Earth textures"))+link("https://www.naturalearthdata.com/","Natural Earth")+link("three-license.txt","Three.js");
   }else{
@@ -436,6 +565,8 @@ $("close").onclick=()=>dialog.close();
 dialog.onclick=e=>{if(e.target===dialog&&e.clientX<dialog.getBoundingClientRect().left||e.target===dialog&&e.clientX>dialog.getBoundingClientRect().right)dialog.close()};
 document.addEventListener("keydown",e=>{
   if(dialog.open)return;
+  if(cinematic&&e.key==="Escape"){setCinema(false);return}
+  if(cinematic&&e.code==="Space"&&e.target===document.body){e.preventDefault();start(false);return}
   if(e.key==="Escape"){if(inspector.selected)inspector.close();else if(!$("stepMenu").hidden)toggleSteps(false);else if(!$("options").hidden)$("options").hidden=true;else if(focused>=0)clearPlace();else endTour()}
   if(e.key==="/"&&!e.ctrlKey&&e.target.tagName!=="INPUT"){e.preventDefault();open("search")}
 });
@@ -444,13 +575,96 @@ function escapeText(value){
   const el=document.createElement("span");el.textContent=value;return el.innerHTML.replaceAll('"',"&quot;");
 }
 let snapshotSources;
+function appendEarlyChinaSources(body){
+  if(year<earlyChinaStart||year>=earlyChinaEnd)return;
+  const heading=document.createElement("h3");
+  heading.textContent=t("夏商西周","Xia, Shang & Western Zhou");
+  const note=document.createElement("p");
+  note.textContent=t(
+    "中国区域按前2070、前1600、前1046和前770年的通行纪年切换。虚线面采用旧有概略轮廓（"+date(earlyChinaOutline(year))+"）。考古遗址、都邑和封国点按各自年代显示，换色年份与遗址年代可能不同。",
+    "The China overlay follows conventional chronology at 2070, 1600, 1046 and 770 BCE. Dashed areas reuse the earlier schematic outlines ("+date(earlyChinaOutline(year))+"). Archaeological, urban and regional-state sites appear in their own date ranges."
+  );
+  body.append(heading,note);
+  const stage=earlyChinaStages.findLast(item=>item.year<=year);
+  const active=document.createElement("p");
+  active.textContent=t("当前分期 · ","Current phase · ")+stage.name[language];
+  const explanation=document.createElement("p");
+  explanation.textContent=stage.note[language];
+  body.append(active,explanation);
+  for(const {year:stop,name} of earlyChinaStages){
+    row(date(stop),name[language],t("查看分期","View phase"),()=>{
+      enterHistory(stop);
+      globe.look(113,35,7);
+    });
+  }
+  const sites=earlyChinaSitesAt(year);
+  const label=document.createElement("h3");
+  label.textContent=t("该时段的地点","Sites in this period");
+  body.append(label);
+  for(const site of sites){
+    row(t("地点","Site"),site.name[language],site.span.map(date).join(" – "),()=>{
+      inspect("earlySite",site.id);
+      globe.look(...site.coords,9);
+    });
+  }
+  for(const source of earlyChinaSources)body.insertAdjacentHTML("beforeend",link(source.url,escapeText(source.title)));
+}
+function appendChinaSources(body,stage){
+  const heading=document.createElement("h3");
+  heading.textContent=chinaPeriod(stage)[language]+" · "+date(stage.year);
+  const active=document.createElement("p");
+  active.textContent=stage.name[language]+" · "+stage.states.length+t(" 个区域"," territories");
+  const note=document.createElement("p");
+  note.textContent=chinaNote(stage)[language];
+  body.append(heading,active,note);
+  for(const source of chinaSources(stage))body.insertAdjacentHTML("beforeend",link(source.url,escapeText(source.title)));
+  const groups=[[-770,-635],[-635,-453],[-453,-330],[-330,-230],[-230,-215],[-215,8],[8,189],[189,220],[220,304],[304,376],[376,420],[420,534],[534,581],[581,618],[618,690],[690,755],[755,907],[907,960],[960,1038],[1038,1127],[1127,1206],[1206,1271],[1271,1351],[1351,1368],[1368,1407],[1407,1644],[1644,1912],[1912,chinaEnd]];
+  for(const [from,to] of groups){
+    const items=chinaStages.filter(s=>s.year>=from&&s.year<to);
+    const group=document.createElement("details");
+    group.open=items.includes(stage);
+    const label=document.createElement("summary");
+    label.textContent=date(from)+" – "+date(items.at(-1).end??items.at(-1).year);
+    group.append(label);
+    body.append(group);
+    for(const s of items){
+      row(date(s.year),s.name[language],s.states.length+t(" 个区域"," territories"),()=>{
+        enterHistory(s.year);
+        if(s.source)globe.look(108,34,5.8);
+        else globe.look(116.7,34.4,8.3);
+      });
+      const entry=body.lastElementChild;
+      if(s===stage)entry.setAttribute("aria-current","true");
+      group.append(entry);
+    }
+  }
+}
+function appendAncientWorldSources(body){
+  const sites=ancientWorldSitesAt(year);
+  if(!sites.length)return;
+  const section=document.createElement("details");
+  const label=document.createElement("summary");
+  label.textContent=t("这一时期的全球考古遗址","World archaeological sites in this period")+" · "+sites.length;
+  const note=document.createElement("p");
+  note.textContent=t("选择遗址查看证据、位置和年代。遗址标记随时间切换。","Select a site to see evidence, location and dates. Markers follow the timeline.");
+  section.append(label,note);
+  body.append(section);
+  for(const site of sites){
+    row(site.name[language],t("考古遗址","Archaeological site"),site.span.map(date).join(" – "),()=>{
+      globe.look(...site.coords,7);
+      inspect("earlySite",site.id);
+    });
+    section.append(body.lastElementChild);
+  }
+}
 async function openMapSources(){
   manual();
   if(mapYear!==nearest(year))await updateMap();
   const visible=mapYear;
   if(visible!==nearest(year)){toast(t("地图仍在加载","Map is still loading"));return}
+  const archaeology=year>=earlyChinaStart&&year<earlyChinaEnd;
   const body=$("content");
-  dialog.querySelector("h2").textContent=t("疆域资料","Territory sources")+" · "+date(visible);
+  dialog.querySelector("h2").textContent=t("疆域资料","Territory sources")+" · "+date(archaeology||chinaAt(year)?year:visible);
   $("query").hidden=true;
   body.textContent=t("正在读取资料…","Loading sources…");
   stopHistory();
@@ -463,14 +677,55 @@ async function openMapSources(){
     if(!dialog.open||body.textContent!==t("正在读取资料…","Loading sources…"))return;
     const snapshot=snapshotSources.find(entry=>entry.year===visible);
     body.replaceChildren();
+    const island=taiwanAt(currentDate);
+    const section=document.createElement("details");
+    const label=document.createElement("summary");
+    label.textContent=t("台湾本岛","Taiwan Island")+" · "+displayDate(island.date,language)+" · "+island.title[language];
+    section.append(label);
+    for(const text of [island.note[language],taiwanNote[language]]){
+      const entry=document.createElement("p");entry.textContent=text;section.append(entry);
+    }
+    for(const source of taiwanSources(island))section.insertAdjacentHTML("beforeend",link(source.url,escapeText(source.title)));
+    body.append(section);
+    appendAncientWorldSources(body);
+    const local=chinaAt(year);
+    if(archaeology||local){
+      if(local)appendChinaSources(body,local);
+      else appendEarlyChinaSources(body);
+      const heading=document.createElement("h3");
+      heading.textContent=t("全球底图 · ","Global basemap · ")+date(visible);
+      body.append(heading);
+    }
     const status=document.createElement("p");
     status.textContent=snapshot.kind==="upstream"?t("上游地图 · 边界近似","Upstream snapshot · approximate borders"):
       snapshot.kind==="corrected"?t("已纠偏 · 边界近似","Corrected snapshot · approximate borders"):
       t("关键年份重建 · 局部修订","Reconstructed year · selected regions revised");
+    if(year>years.at(-1)){
+      const note=document.createElement("p");
+      note.textContent=t("当前浏览 "+year+" 年。最新疆域底图为 "+visible+" 年，此后的边界变化尚未收录。","Viewing "+year+". The latest territory map is from "+visible+". Later border changes are not shown.");
+      body.append(note);
+    }
     body.append(status);
+    if(year>=1949 && year<=1960){
+      const note=document.createElement("p");
+      note.textContent=t("西藏区域配色以 1951 年 5 月 23 日《十七条协议》签订为切换节点。10 月 26 日进驻拉萨单独列在时间线。","The map changes Tibet’s color on 23 May 1951, the date of the Seventeen-Point Agreement. Entry of PLA troops into Lhasa on 26 October is a separate timeline event.");
+      body.append(note);
+      body.insertAdjacentHTML("beforeend",link(TIBET_SOURCE,t("西藏自治区政府史料","Tibet Autonomous Region chronology")));
+    }
+    if(year>=1994){
+      const note=document.createElement("p");
+      note.textContent=t("香港按 1997 年 7 月 1 日切换归属。澳门按 1999 年 12 月 20 日切换地点标注。澳门地点标注不表示边界。","Hong Kong’s ownership changes on 1 July 1997. Macao’s location label changes on 20 December 1999. The Macao marker does not depict a boundary.");
+      body.append(note);
+      body.insertAdjacentHTML("beforeend",link(HANDOVER_SOURCE,t("联合国条约库 · 中英及中葡联合声明","UN Treaty Collection · Joint Declarations")));
+    }
     if(snapshot.notes){
       const note=document.createElement("p");
       note.textContent=snapshot.notes[language?"en":"zh"];
+      body.append(note);
+    }
+    if(snapshot.errata){
+      const note=document.createElement("p");
+      note.textContent=snapshot.errata[language?"en":"zh"];
       body.append(note);
     }
     const sources=document.createElement("section");
@@ -498,14 +753,22 @@ function enterHistory(value,keepPlaying=false,keepProfile=false){
   currentDate=typeof value==="number"?parseDate(value):value;
   year=currentDate.year;
   if(keepProfile)inspector.refresh();
+  if(!culturesManual){
+    const wantCultures=year<=-1500;
+    if(wantCultures!==globe.layers.cultures){globe.toggle("cultures");options()}
+  }
   if(!globe.layers.borders&&!globe.layers.cultures){globe.toggle("borders");options()}
   hero();highlight();updateMap();
   $("play").innerHTML=icon(historyTimer?"pause":"play");
   describe("play",historyTimer?t("暂停演变","Pause changes"):t("播放疆域演变","Play territory changes"));
 }
+const mapStops=[...new Set([...years,...islandPhases.map(p=>p.date.year),...chinaStages.map(stage=>stage.year),chinaEnd,...earlyChinaStages.map(stage=>stage.year),earlyChinaEnd,MAX_YEAR])].sort((a,b)=>a-b);
 function stepMap(direction,keepPlaying=false){
-  const i=years.indexOf(nearest(year));
-  enterHistory(years[(i+direction+years.length)%years.length],keepPlaying);
+  const next=direction>0
+    ? mapStops.find(y=>y>year)??mapStops[0]
+    : mapStops.findLast(y=>y<year)??mapStops.at(-1);
+  const phase=islandPhases.find(p=>p.date.year===next);
+  enterHistory(phase?.date??next,keepPlaying&&next!==MAX_YEAR);
 }
 function playHistory(){
   if(historyTimer){stopHistory();return}
@@ -517,12 +780,18 @@ async function updateMap(){
   $("history").classList.toggle("active",historyMode);
   $("snapshot").textContent=t("加载疆域…","Loading…");
   try{
-    pendingMap=drawTerritories(year);
+    pendingMap=drawTerritories(year,currentDate);
     const result=await pendingMap;
     if(request!==loading||!result)return;
-    mapYear=result;globe.mapped();
-    $("snapshot").textContent=(globe.layers.borders||globe.layers.cultures)?t("疆域 · ","Map · ")+date(result):t("显示疆域","Show regions");
-    describe("snapshot",t("查看疆域年代与资料","View map dates and sources"));
+    mapYear=result;
+    globe.setArchaeologicalSites(earlyChinaSitesAt(year),historyMode?ancientWorldSitesAt(year):[]);
+    globe.mapped();
+    const archaeology=year>=earlyChinaStart&&year<earlyChinaEnd;
+    const mapLabel=archaeology||year!==result?t("底图 · ","Basemap · "):t("疆域 · ","Map · ");
+    $("snapshot").textContent=(globe.layers.borders||globe.layers.cultures)?(chinaAt(year)?(chinaAt(year).source?t("分期 · ","Map · "):t("列国 · ","States · "))+date(year):mapLabel+date(result)):t("显示疆域","Show regions");
+    describe("snapshot",chinaAt(year)?t("中国分期图 · ","China map · ")+date(chinaAt(year).year)+" · "+chinaAt(year).name[language]:archaeology
+      ?t("查看夏商西周分期、地点与资料","View Xia, Shang and Western Zhou phases, sites and sources")
+      :t("查看疆域年代与资料","View map dates and sources"));
   }catch{
     if(request===loading)$("snapshot").textContent=t("加载失败，重试","Retry loading map");
   }
@@ -535,15 +804,28 @@ function highlight(){
   buttons.forEach(b=>b.classList.toggle("on",!historyMode&&b.dataset.id===current.id));
   const item=$("results").querySelector(".on");
   if(item)item.scrollIntoView({block:"nearest"});
-  globe.markers(routes,historyMode?null:current.id,indices=>{
-    if(indices.length===1){select(indices[0],false,true);inspect("event",current.id);return}
+  // Historical years skip year zero. Keep sidebar indices for marker clicks.
+  const ordinal=y=>y<0?y+1:y;
+  const nearby=routes.map((event,index)=>({event,index}))
+    .filter(({event})=>Math.abs(ordinal(event.year)-ordinal(year))<=100);
+  globe.markers(nearby,historyMode?null:current.id,indices=>{
+    if(indices.length===1){openEvent(indices[0],true);return}
     manual();$("query").hidden=true;$("content").replaceChildren();
     dialog.querySelector("h2").textContent=t("附近事件","Nearby events");
-    for(const i of indices){const event=routes[i];row(date(event.year),event.title[language],event.tag[language],()=>{select(i,false,true);inspect("event",current.id)})}
+    for(const i of indices){const event=routes[i];row(date(event.year),event.title[language],event.tag[language],()=>openEvent(i,true))}
     dialog.showModal();
   });
 }
+function updateFilterDisclosure(){
+  const expanded=filtersExpanded??!shortSidebar.matches;
+  const toggle=$("toggleFilters");
+  if(!expanded&&$("filterControls").contains(document.activeElement))toggle.focus();
+  toggle.setAttribute("aria-expanded",String(expanded));
+  toggle.firstElementChild.textContent=t("事件筛选","Event filters");
+  $("filterControls").hidden=!expanded;
+}
 function renderPanel(){
+  updateFilterDisclosure();
   $("panelLabel").textContent=word("catalog");$("fold").innerHTML=icon("close");
   $("all").textContent=t("全选","All");$("none").textContent=t("清空","None");
   $("edit").textContent=word("edit");$("find").placeholder=t("搜索事件、地点或年份","Event, place or year");
@@ -556,7 +838,7 @@ function renderPanel(){
     name.textContent=t(c.zh,c.en);label.title=name.textContent;
     count.textContent=fullList.filter(r=>r.groups.includes(c.id)).length;
     input.onchange=()=>{if(input.checked)active.add(c.id);else active.delete(c.id);filter()};
-    label.append(input,name,count);$("filters").append(label);
+    decorate(label,c.id);label.append(name,count,input);$("filters").append(label);
   }
   results();
 }
@@ -568,7 +850,7 @@ function results(){
     button.className="eventLink";button.dataset.id=r.id;
     label.textContent=displayDate(parseDate(r.record?.date||r.year),language);button.append(label,r.title[language]);
     button.title=r.title[language];
-    button.onclick=()=>{select(i);if(small.matches)fold(true)};
+    button.onclick=()=>openEvent(i);
     $("results").append(button);
   });
   highlight();
@@ -579,9 +861,7 @@ function filter(){
   routes=fullList.filter(r=>r.groups.some(id=>active.has(id))&&[r.year,date(r.year),...r.title,...r.tag,...r.points.flatMap(p=>p.slice(2))].join(" ").toLowerCase().replaceAll("’","'").includes(q));
   const retained=routes.findIndex(r=>r.id===current.id);
   index=retained>=0?retained:routes.reduce((best,r,i)=>Math.abs(r.year-year)<Math.abs(routes[best].year-year)?i:best,0);
-  if(!routes.length)enterHistory(currentDate);
-  else if(!historyMode&&retained<0)select(index);
-  else if(historyMode&&(routes.length===1||$("results").childElementCount===0))select(index);
+  if(!historyMode&&retained<0)enterHistory(currentDate);
   ticks();results();
 }
 function enableAll(){
@@ -597,8 +877,15 @@ function refreshLibrary(data){
   else if(!historyMode && routes.length)select(index);
 }
 function init(){
+  parchment(localStorage.getItem("atlas.parchment")==="1");
   if(localStorage.getItem("atlas.viewMode")==="2d")globe.setViewMode("2d");
   $("catalog").onclick=()=>fold(false);$("fold").onclick=()=>fold(true);
+  $("toggleFilters").onclick=()=>{
+    filtersExpanded=$("filterControls").hidden;
+    updateFilterDisclosure();
+  };
+  shortSidebar.addEventListener("change",updateFilterDisclosure);
+  updateFilterDisclosure();
   $("find").oninput=filter;$("all").onclick=enableAll;
   $("none").onclick=()=>{active.clear();filter();renderPanel()};
   $("history").onclick=()=>enterHistory(currentDate);
