@@ -1,5 +1,5 @@
 import {types, journeys, milestones} from "./events.js";
-import {parseDate} from "./calendar.js";
+import {MIN_YEAR,MAX_YEAR,parseDate} from "./calendar.js";
 
 const key = "atlas.library.v1";
 const empty = () => ({version:1, types:[], events:[]});
@@ -108,6 +108,7 @@ export async function getDetails(event) {
   return {...event,record};
 }
 export let packError = false;
+const toursPromise = getJSON("tours.json").catch(()=>({animations:{},tours:[]}));
 try {
   const index = await getJSON("index.json");
   const packs = await Promise.allSettled(index.packs.map(async path=>{
@@ -144,7 +145,7 @@ try {
   }
 } catch { packError = true; }
 
-export const stories = await getJSON("tours.json").catch(()=>({animations:{},tours:[]}));
+export const stories = await toursPromise;
 export function events() {
   const labels = new Map(categories().map(c => [c.id,[c.zh,c.en]]));
   return [...catalog.values(), ...library.events.map(item => point(item, library.version))]
@@ -238,6 +239,7 @@ export function editor(host,t,refresh){
       input.name=key;input.required=true;input.maxLength=2000;
       if(wide)wrap.className="wide";
       if(kind==="select")for(const c of categories())input.add(new Option(t(c.zh,c.en),c.id));
+      if(key==="year"){input.min=MIN_YEAR;input.max=MAX_YEAR}
       if(kind==="number")input.step=key==="year"?1:"any";
       wrap.append(input);form.append(wrap);
     }

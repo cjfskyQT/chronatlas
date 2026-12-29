@@ -41,19 +41,91 @@ export const routes = [
     year:-138, title:["张骞出使西域","Zhang Qian Goes West"], tag:["西汉","Western Han"],
     description:["张骞从长安出发，奉命寻找大月氏。十三年后，他带回了有关中亚各地的见闻。","Zhang Qian left Chang’an to seek an alliance with the Yuezhi. Thirteen years later he returned with accounts of Central Asia."],
     note:["这次出使使汉廷对大宛、大夏等地有了更直接的认识。沿线标出代表性地区，部分途经地点和顺序仍有争议。","His report introduced the Han court to Ferghana and Bactria. The highlighted regions are representative. Parts of his itinerary remain uncertain."],
-    center:[86,37,1.2],points:[changan,[103.8,36.06,"金城一带","Lanzhou area"],[98,40],[88,43],[80,43],[71.5,40.4,"大宛","Ferghana"],[67,39],[66.89,36.75,"大夏","Bactria"]],source:silk
+    center:[86,37,1.2],points:[changan,[103.8,36.06,"金城一带","Lanzhou area"],[98,40],[88,43],[80,43],[71.5,40.4,"大宛","Ferghana"],[67,39],[66.89,36.75,"大夏","Bactria"]],source:silk,
+    record:{
+      date:"-138", endDate:"-126", datePrecision:"year", calendar:"julian", region:"east-asia", geoPrecision:"route",
+      detail:{
+        backgroundZh:"西汉初年北疆受匈奴压力，汉武帝欲联络曾居河西、后西迁中亚阿姆河一带的大月氏（Yuezhi）共击匈奴，遂募使者出使西域。",
+        backgroundEn:"Seeking allies against the Xiongnu on its northern frontier, the Western Han court dispatched an embassy to locate the Yuezhi, who had migrated westward toward Central Asia.",
+        processZh:"约前 138 年张骞率使团自长安西行（中途遭匈奴扣留逾十年），脱身继续西进抵达费尔干纳盆地大宛、锡尔河中游康居及阿姆河流域大夏，于约前 126 年返回长安复命。",
+        processEn:"Departing Chang’an around 138 BCE, Zhang Qian endured over a decade of Xiongnu captivity before reaching Ferghana, Kangju, and Bactria and returning to Chang’an around 126 BCE.",
+        impactZh:"张骞通西域使中原政权获得关于中亚诸国的首手地理与物产认识，为后续丝绸之路沿线长安-天山廊道的官商往来奠定了历史开端。",
+        impactEn:"Zhang Qian’s mission gave the Han court direct intelligence on Central Asian polities and helped inaugurate diplomatic and commercial links along the Chang’an–Tianshan corridor."
+      },
+      phases:[
+        {date:"-138", zh:"约前 138 年：自长安奉命西行出使大月氏", en:"Ca. 138 BCE: Departs Chang’an westward to seek the Yuezhi"},
+        {date:"-126", zh:"约前 126 年：历大宛、大夏等国返回长安献报西域见闻", en:"Ca. 126 BCE: Returns to Chang’an via Ferghana and Bactria"}
+      ],
+      disputes:{
+        zh:"古典史籍对出发确年（前 139 vs 前 138 年）与具体经过路线存在文献差异；所绘路径为代表性地区推演，底图匹配 -100 年（差 38 年）。",
+        en:"Sources differ slightly on departure year (139 vs. 138 BCE) and exact itinerary; the line traces key regions paired with the -100 map snapshot."
+      },
+      sources:[
+        {title:"ChinaKnowledge.de (Ulrich Theobald) · Persons in Chinese History: Zhang Qian 張騫", url:"http://www.chinaknowledge.de/History/Han/personszhangqian.html", retrieved:"2026-12-13"},
+        {title:"UNESCO World Heritage Centre · Silk Roads: Chang'an-Tianshan Corridor", url:"https://whc.unesco.org/en/list/1442/", retrieved:"2026-12-13"}
+      ],
+      reviewStatus:"sourced"
+    }
   },
   {
     year:399,title:["法显求法","Faxian’s Pilgrimage"],tag:["东晋","Eastern Jin"],
     description:["法显西行求取佛教戒律，穿越沙漠与高山，抵达印度。归程中，他又从海上回到中国。","In search of Buddhist monastic texts, Faxian crossed deserts and mountains to India, then returned to China by sea."],
     note:["法显沿陆路进入南亚，在印度多地抄录经典，又在斯里兰卡停留。这里展示其旅行中的主要区域。","Faxian copied manuscripts across India and stayed in Sri Lanka before sailing east. The map follows major regions of his journey."],
-    center:[97,20,1], points:[changan,dunhuang,[79.9,37.1,"于阗","Khotan"],[75,36],[72.8,33.7,"塔克西拉","Taxila"],[85.14,25.6,"华氏城","Pataliputra"],[87.9,22.3],[82,7],[80,7,"斯里兰卡","Sri Lanka"],[95,4],[104,-6,"爪哇一带","Java region"],[109,1],[118,16],[123,28],[120.5,36.2,"崂山","Laoshan"]],source:pilgrims
+    center:[97,20,1], points:[changan,dunhuang,[79.9,37.1,"于阗","Khotan"],[75,36],[72.8,33.7,"塔克西拉","Taxila"],[85.14,25.6,"华氏城","Pataliputra"],[87.9,22.3],[82,7],[80,7,"斯里兰卡","Sri Lanka"],[95,4],[104,-6,"爪哇一带","Java region"],[109,1],[118,16],[123,28],[120.5,36.2,"崂山","Laoshan"]],source:pilgrims,
+    record:{
+      date:"399", endDate:"414", datePrecision:"year", calendar:"julian", region:"east-asia", geoPrecision:"route",
+      detail:{
+        backgroundZh:"东晋时期佛教汉译经典尤其是戒律部分尚多残缺，高僧法显决意亲赴天竺访求完整律藏原典。",
+        backgroundEn:"Seeking complete Buddhist monastic rules (Vinaya) unavailable in China, the Eastern Jin monk Faxian resolved to journey to India.",
+        processZh:"公元 399 年法显自长安出发，经河西、于阗与山地进入天竺，在巴连弗邑等圣迹抄经研习后南下斯里兰卡，再改走海路经东南亚于 412–414 年间安抵山东崂山。",
+        processEn:"Beginning in 399 CE, Faxian walked west from Chang’an through Dunhuang and Khotan into India, copied Vinaya manuscripts in Pataliputra and Sri Lanka, and sailed home via Java to Laoshan (412–414 CE).",
+        impactZh:"法显所著《佛国记》是研究 5 世纪初西域、笈多印度社会及早期印度洋—南海航海的一手实录。",
+        impactEn:"Faxian’s Record of Buddhist Kingdoms provides vital fifth-century eyewitness testimony on Central Asia, Gupta India, and early Indian Ocean maritime routes."
+      },
+      phases:[
+        {date:"399", zh:"自长安西行出发，经西域陆路前往天竺", en:"Departs Chang’an overland toward India"},
+        {date:"414", zh:"经斯里兰卡与东南亚海路归国完毕", en:"Completes sea return via Sri Lanka and Southeast Asia"}
+      ],
+      disputes:{
+        zh:"史籍记返抵崂山在 412 年、全旅程周期常记 399–414 年；图中 16 节点呈陆去海归之主要地理区段示意。",
+        en:"Landfall at Laoshan occurred in 412 CE within the broader 399–414 CE travel window; plotted corridor illustrates his overland outbound and maritime return regions."
+      },
+      sources:[
+        {title:"Silk Road Seattle (University of Washington) · The Journey of Faxian to India", url:"https://depts.washington.edu/silkroad/texts/faxian.html", retrieved:"2026-12-13"},
+        {title:"UNESCO World Heritage Tentative Lists · Silk Roads Sites in India (#5492)", url:"https://whc.unesco.org/en/tentativelists/5492/", retrieved:"2026-12-13"}
+      ],
+      reviewStatus:"sourced"
+    }
   },
   {
     year:629,title:["玄奘西行","Xuanzang’s Journey"],tag:["唐朝","Tang dynasty"],
     description:["玄奘从长安西行，翻越天山，经中亚进入印度，在那烂陀寺研习佛学。","Xuanzang left Chang’an, crossed the Tian Shan and traveled through Central Asia to study at Nalanda in India."],
     note:["他在公元 645 年返回长安。后来编成的《大唐西域记》记录了沿途诸国的风土与见闻。","He returned to Chang’an in 645. His account, the Great Tang Records on the Western Regions, preserves observations about the lands he visited."],
-    center:[86,35,1.3],points:[changan,[98,40],[89.5,42.8,"高昌","Gaochang"],[83,41.7],[75.2,42.8,"碎叶","Suyab"],samarkand,[66.9,36.75],[69.2,34.5,"喀布尔","Kabul"],[74,32],[79,27],[85.45,25.14,"那烂陀","Nalanda"]],source:pilgrims
+    center:[86,35,1.3],points:[changan,[98,40],[89.5,42.8,"高昌","Gaochang"],[83,41.7],[75.2,42.8,"碎叶","Suyab"],samarkand,[66.9,36.75],[69.2,34.5,"喀布尔","Kabul"],[74,32],[79,27],[85.45,25.14,"那烂陀","Nalanda"]],source:pilgrims,
+    record:{
+      date:"629", endDate:"645", datePrecision:"year", calendar:"julian", region:"east-asia", geoPrecision:"route",
+      detail:{
+        backgroundZh:"唐初佛教汉译经典歧义甚多，高僧玄奘立志赴印度那烂陀寺求取梵文原经正本。",
+        backgroundEn:"Seeking authoritative Sanskrit manuscripts to clarify doctrinal questions in Tang China, monk Xuanzang resolved to study at Nalanda in India.",
+        processZh:"玄奘于 629 年自长安出发，经高昌、碎叶、撒马尔罕与喀布尔赴那烂陀寺研习讲论数年，645 年经南路携大批梵本经典还都长安译经。",
+        processEn:"Setting out from Chang’an in 629 CE via Gaochang, Suyab, Samarkand, and Kabul, Xuanzang studied at Nalanda before returning via the southern route in 645 with Sanskrit manuscripts.",
+        impactZh:"其口述《大唐西域记》成为研究 7 世纪中亚与南亚历史地理的基石文献。",
+        impactEn:"His Great Tang Records on the Western Regions remains a foundational geographical and historical source for seventh-century Central and South Asia."
+      },
+      phases:[
+        {date:"629", zh:"自长安西行经西域赴那烂陀求法", en:"Departs Chang’an across Central Asia toward Nalanda"},
+        {date:"645", zh:"携大量梵文佛经返抵长安从事译经事业", en:"Returns to Chang’an with Sanskrit manuscripts"}
+      ],
+      disputes:{
+        zh:"唐代文献关于出关年份分存 629 年（贞观三年，通用口径）与 627 年两说，645 年还都长安无争议。",
+        en:"Tang accounts vary between 629 CE (prevailing) and 627 CE for departure; return to Chang’an in 645 CE is firmly attested."
+      },
+      sources:[
+        {title:"Silk Road Seattle (University of Washington) · Xuanzang's Record of the Western Regions", url:"https://depts.washington.edu/silkroad/texts/xuanzang.html", retrieved:"2026-12-13"},
+        {title:"UNESCO World Heritage Centre · Archaeological Site of Nalanda Mahavihara", url:"https://whc.unesco.org/en/list/1502/", retrieved:"2026-12-13"}
+      ],
+      reviewStatus:"sourced"
+    }
   },
   {
     year:750,title:["丝绸之路","The Silk Road"],tag:["唐朝","Tang dynasty"],
@@ -87,7 +159,31 @@ export const routes = [
     year:1325,title:["伊本·白图泰启程","Ibn Battuta Sets Out"],tag:["中世纪","Middle Ages"],
     description:["年轻的伊本·白图泰从丹吉尔前往麦加。这次朝圣开启了他横跨非洲与亚洲的漫长旅行。","A young Ibn Battuta left Tangier for Mecca. The pilgrimage opened a lifetime of journeys across Africa and Asia."],
     note:["他沿北非海岸东行，经开罗、耶路撒冷和大马士革，加入南下的朝圣队伍，于 1326 年抵达麦加。","Following the North African coast, he passed through Cairo, Jerusalem and Damascus, then joined a southbound caravan and arrived in Mecca in 1326."],
-    center:[18,31,1.2],points:[[-5.8,35.76,"丹吉尔","Tangier"],[3,36.7],[10.18,36.8,"突尼斯","Tunis"],[13.2,32.9],[19.9,31],[29.9,31.2],[31.23,30.04,"开罗","Cairo"],[35.22,31.77],[36.3,33.5,"大马士革","Damascus"],[39.6,24.47],[39.83,21.42,"麦加","Mecca"]],source:"https://orias.berkeley.edu/node/164"
+    center:[18,31,1.2],points:[[-5.8,35.76,"丹吉尔","Tangier"],[3,36.7],[10.18,36.8,"突尼斯","Tunis"],[13.2,32.9],[19.9,31],[29.9,31.2],[31.23,30.04,"开罗","Cairo"],[35.22,31.77],[36.3,33.5,"大马士革","Damascus"],[39.6,24.47],[39.83,21.42,"麦加","Mecca"]],source:"https://orias.berkeley.edu/node/164",
+    record:{
+      date:"1325", endDate:"1326", datePrecision:"year", calendar:"julian", region:"north-africa", geoPrecision:"route",
+      detail:{
+        backgroundZh:"14 世纪伊斯兰法学学者常跨北非与阿拉伯半岛驿站商路游学、朝觐（Hajj）。",
+        backgroundEn:"Fourteenth-century Islamic scholars frequently traveled interconnected caravan networks for study and the Hajj pilgrimage.",
+        processZh:"1325 年摩洛哥学者伊本·白图泰自丹吉尔启程东行，经突尼斯、开罗与大马士革加入朝觐商队，于 1326 年抵达麦加。",
+        processEn:"In 1325 Ibn Battuta left Tangier across North Africa via Tunis, Cairo, and Damascus, joining a pilgrimage caravan to reach Mecca in 1326.",
+        impactZh:"朝圣后他继续游历欧亚非三洲约 29 年（至东非、印度、中国与西非马里），所留游记《异域奇游》为 14 世纪世界史珍贵档案。",
+        impactEn:"Continuing onward for roughly 29 years across East Africa, Asia, and Mali, he left one of the richest travel chronicles of the fourteenth-century world."
+      },
+      phases:[
+        {date:"1325", zh:"自丹吉尔启程东行", en:"Departs Tangier on pilgrimage"},
+        {date:"1326", zh:"经开罗与大马士革抵达麦加（此后开启约 29 年远游）", en:"Reaches Mecca via Cairo and Damascus"}
+      ],
+      disputes:{
+        zh:"地图仅绘制 1325–1326 年首段朝圣路，未囊括后续约 29 年亚非欧远游全迹。",
+        en:"Map traces the initial 1325–1326 pilgrimage leg to Mecca rather than his subsequent 29 years of travel."
+      },
+      sources:[
+        {title:"ORIAS (UC Berkeley) · The Travels of Ibn Battuta", url:"https://orias.berkeley.edu/node/164", retrieved:"2026-12-13"},
+        {title:"ORIAS (UC Berkeley) · Teaching the Travels of Ibn Battuta", url:"https://orias.berkeley.edu/resources-teachers/travels-ibn-battuta", retrieved:"2026-12-13"}
+      ],
+      reviewStatus:"sourced"
+    }
   },
   {
     year:1405,title:["郑和下西洋","Zheng He Sets Sail"],tag:["明朝","Ming dynasty"],
@@ -124,30 +220,147 @@ export const routes = [
     year:1497,title:["绕过好望角","Around the Cape"],tag:["大航海时代","Age of Exploration"],
     description:["达·伽马的船队驶离里斯本，绕过非洲南端，再从东非横渡印度洋，于次年抵达古里。","Vasco da Gama’s ships left Lisbon, rounded southern Africa and crossed the Indian Ocean from East Africa to Calicut the following year."],
     note:["在马林迪，当地领航员帮助船队利用季风驶向印度。这条航线把葡萄牙带入已有数百年历史的印度洋贸易网络。","At Malindi a pilot helped the fleet take advantage of monsoon winds. Portugal entered an Indian Ocean trading network already centuries old."],
-    center:[28,0,1],points:[[-9.14,38.72,"里斯本","Lisbon"],[-18,27],[-23.5,15,"佛得角","Cape Verde"],[-32,-12],[-16,-30],[18.47,-34.36,"好望角","Cape of Good Hope"],[22,-36],[32,-32],[36,-23],[41,-15],[39.1,-3.2,"马林迪","Malindi"],[58,4],calicut],source:"https://www.worldhistory.org/Vasco_da_Gama/"
+    center:[28,0,1],points:[[-9.14,38.72,"里斯本","Lisbon"],[-18,27],[-23.5,15,"佛得角","Cape Verde"],[-32,-12],[-16,-30],[18.47,-34.36,"好望角","Cape of Good Hope"],[22,-36],[32,-32],[36,-23],[41,-15],[39.1,-3.2,"马林迪","Malindi"],[58,4],calicut],source:"https://www.worldhistory.org/Vasco_da_Gama/",
+    record:{
+      date:"1497-07-08", endDate:"1498-05-20", datePrecision:"day", calendar:"julian", region:"europe", geoPrecision:"route",
+      detail:{
+        backgroundZh:"葡萄牙王室在发现好望角后谋求绕开中东中间环节、由大西洋海路直通印度洋香料市场。",
+        backgroundEn:"After rounding the Cape, the Portuguese Crown dispatched Vasco da Gama to open a direct ocean route to Indian Ocean spice markets.",
+        processZh:"1497 年 7 月 8 日达·伽马率四船 170 人自里斯本起航，迂回南大西洋绕好望角至东非马林迪，借助当地领航员历时 23 天顺季风于 1498 年 5 月 20 日抵达印度古里附近。",
+        processEn:"Departing Lisbon on 8 July 1497 with four ships and 170 men, da Gama rounded the Cape of Good Hope to Malindi and, guided 23 days across the Indian Ocean by a local pilot, reached Calicut on 20 May 1498.",
+        impactZh:"首次打通西欧绕非直达南亚的商业海路，开启了葡萄牙印度洋贸易网络扩张与跨洋地缘变局。",
+        impactEn:"The expedition opened the direct sea link between Atlantic Europe and South Asia, reshaping Indian Ocean commerce."
+      },
+      phases:[
+        {date:"1497-07-08", zh:"率四船约 170 人自里斯本起航", en:"Sails from Lisbon with four ships and 170 crewmen"},
+        {date:"1498-05-20", zh:"横渡印度洋抵印度古里附近", en:"Reaches near Calicut, India"}
+      ],
+      disputes:{
+        zh:"采用儒略历（1497-07-08 出发、1498-05-20 抵印）；返抵里斯本在 1499 年，航线为绕借南大西洋风带概略示意。",
+        en:"Dates follow the Julian calendar; the return voyage reached Lisbon in 1499."
+      },
+      sources:[
+        {title:"The Mariners' Museum and Park · Ages of Exploration: Vasco da Gama", url:"https://exploration.marinersmuseum.org/subject/vasco-da-gama/", retrieved:"2026-12-13"}
+      ],
+      reviewStatus:"sourced"
+    }
   },
   {
     year:1519,title:["首次环球航行","The First Circumnavigation"],tag:["大航海时代","Age of Exploration"],
     description:["麦哲伦率船队西行，穿过南美洲南端的海峡。1522 年，埃尔卡诺带领维多利亚号返回西班牙。","Magellan led a fleet west through the strait at the tip of South America. In 1522 Elcano brought the Victoria back to Spain."],
     note:["麦哲伦在菲律宾去世，船队继续驶向香料群岛。最初出发的五艘船中，只有维多利亚号完成环球航行。","Magellan died in the Philippines. The expedition continued to the Spice Islands. Of the five ships that set out, only the Victoria completed the circuit."],
-    center:[-65,-9,0.96],points:[[-6.35,36.78,"桑卢卡尔","Sanlúcar"],[-17,28],[-26,1],[-43.17,-22.9,"里约热内卢","Rio de Janeiro"],[-58,-41],[-68,-52.4,"麦哲伦海峡","Strait of Magellan"],[-74,-53],[-85,-34],[-123,-12],[-168,5],[144.8,13.5,"关岛","Guam"],[124,10.3,"宿务","Cebu"],[127,0.6,"香料群岛","Spice Islands"],[125,-10],[95,-28],[57,-36],[20,-36,"非洲南端","Southern Africa"],[1,-24],[-24,15],[-17,31],[-6.35,36.78]],source:"https://www.loc.gov/resource/gdcwdl.wdl_03972/"
+    center:[-65,-9,0.96],points:[[-6.35,36.78,"桑卢卡尔","Sanlúcar"],[-17,28],[-26,1],[-43.17,-22.9,"里约热内卢","Rio de Janeiro"],[-58,-41],[-68,-52.4,"麦哲伦海峡","Strait of Magellan"],[-74,-53],[-85,-34],[-123,-12],[-168,5],[144.8,13.5,"关岛","Guam"],[124,10.3,"宿务","Cebu"],[127,0.6,"香料群岛","Spice Islands"],[125,-10],[95,-28],[57,-36],[20,-36,"非洲南端","Southern Africa"],[1,-24],[-24,15],[-17,31],[-6.35,36.78]],source:"https://www.loc.gov/resource/gdcwdl.wdl_03972/",
+    record:{
+      date:"1519-09-20", endDate:"1522-09-06", datePrecision:"day", calendar:"julian", region:"europe", geoPrecision:"route",
+      detail:{
+        backgroundZh:"16 世纪初西班牙与葡萄牙竞逐通往亚洲香料群岛的航线，麦哲伦获西班牙王室资助筹建向西跨越美洲与大洋的五艘船队。",
+        backgroundEn:"Seeking a western route to the Spice Islands for Spain, Ferdinand Magellan assembled a five-ship expedition.",
+        processZh:"1519 年 9 月 20 日船队由约 200 名船员乘五艘船自桑卢卡尔启航，经麦哲伦海峡横渡太平洋抵关岛与宿务；麦哲伦遇难后，余部抵香料群岛并于 1522 年 9 月 6 日仅余 18 人驾“维多利亚”号返抵西班牙。",
+        processEn:"Leaving Sanlúcar on 20 September 1519 with five ships and roughly 200 men, the fleet crossed the Strait of Magellan and the Pacific; after Magellan died in the Philippines, the Victoria returned on 6 September 1522 with 18 survivors.",
+        impactZh:"航行首次实证三大洋彼此贯通并促成跨太平洋航路开辟，成为近代全球海洋史与制图学的重要分水岭。",
+        impactEn:"The voyage demonstrated the navigable interconnection of Earth’s oceans and reshaped global cartography and maritime history."
+      },
+      phases:[
+        {date:"1519-09-20", zh:"五艘船队自西班牙桑卢卡尔起航西行", en:"Five-ship fleet departs Sanlúcar de Barrameda"},
+        {date:"1522-09-06", zh:"“维多利亚”号与 18 名幸存者返抵西班牙完成环球", en:"Victoria returns to Sanlúcar with 18 survivors"}
+      ],
+      disputes:{
+        zh:"采用儒略历（1519-09-20 至 1522-09-06）。关于出发准确总人数各史料略有出入；因向西绕地球一周，船员返抵时发现日志日期与西班牙当地相差一日。",
+        en:"Dates follow the Julian calendar; accounts vary slightly on initial crew totals, and westward circumnavigation produced a one-day logbook offset upon return."
+      },
+      sources:[
+        {title:"The Mariners' Museum and Park · Ages of Exploration: Ferdinand Magellan", url:"https://exploration.marinersmuseum.org/subject/ferdinand-magellan/", retrieved:"2026-12-13"},
+        {title:"Library of Congress (World Digital Library) · Magellan’s First Circumnavigation", url:"https://www.loc.gov/resource/gdcwdl.wdl_03972/", retrieved:"2026-12-13"}
+      ],
+      reviewStatus:"sourced"
+    }
   },
   {
     year:1804,title:["穿越北美大陆","Across North America"],tag:["北美探险","North America"],
     description:["刘易斯和克拉克率队沿密苏里河逆流而上，在原住民向导和社群的帮助下翻越落基山脉，抵达太平洋。","Lewis and Clark traveled up the Missouri River. Indigenous guides and communities helped the expedition cross the Rockies and reach the Pacific."],
     note:["考察队在曼丹人和希达察人村落附近过冬。1805 年，他们循哥伦比亚河水系西行，在海岸附近修建了克拉特索普堡。","The party wintered near Mandan and Hidatsa villages. In 1805 it followed the Columbia River system west and built Fort Clatsop near the coast."],
-    center:[-107,44,1.45],points:[[-90.1,38.8,"杜波依斯营地","Camp Dubois"],[-94.6,39.1],[-96,41.3],[-100.6,46.8],[-101.4,47.3,"曼丹堡","Fort Mandan"],[-106,48],[-111.3,47.5,"大瀑布","Great Falls"],[-112.9,44.97],[-115.6,46.5],[-119,46.2],[-122.7,45.6],[-123.88,46.13,"克拉特索普堡","Fort Clatsop"]],source:"https://www.nps.gov/lecl/index.htm"
+    center:[-107,44,1.45],points:[[-90.1,38.8,"杜波依斯营地","Camp Dubois"],[-94.6,39.1],[-96,41.3],[-100.6,46.8],[-101.4,47.3,"曼丹堡","Fort Mandan"],[-106,48],[-111.3,47.5,"大瀑布","Great Falls"],[-112.9,44.97],[-115.6,46.5],[-119,46.2],[-122.7,45.6],[-123.88,46.13,"克拉特索普堡","Fort Clatsop"]],source:"https://www.nps.gov/lecl/index.htm",
+    record:{
+      date:"1804", endDate:"1806", datePrecision:"year", calendar:"gregorian", region:"north-america", geoPrecision:"route",
+      detail:{
+        backgroundZh:"1803 年“路易斯安那购地”后，美国政府派遣刘易斯与克拉克探险队测绘密苏里河至太平洋岸的西部地形与原住民政情。",
+        backgroundEn:"After the 1803 Louisiana Purchase, the U.S. dispatched Meriwether Lewis and William Clark to survey the Missouri and Columbia basins.",
+        processZh:"1804 年探险队自杜波依斯营地溯密苏里河至曼丹堡越冬，1805 年在萨卡加维亚等原住民协助下越过落基山脉抵太平洋建克拉特索普堡，并于 1806 年返抵东部。",
+        processEn:"Departing Camp Dubois in 1804 to winter at Fort Mandan, the party crossed the Rockies with Indigenous aid to reach the Pacific at Fort Clatsop in 1805 and returned in 1806.",
+        impactZh:"探险队留下了系统地理博物记录，同时揭开了美利坚合众国大规模向西部原住民领地扩张的序幕。",
+        impactEn:"The survey mapped western North America while foreshadowing rapid U.S. expansion across Indigenous homelands."
+      },
+      phases:[
+        {date:"1804", zh:"沿密苏里河西行至曼丹堡越冬", en:"Ascends the Missouri River to Fort Mandan"},
+        {date:"1806", zh:"历 1805 抵太平洋后于 1806 年往返归来", en:"Returns east in 1806 after reaching the Pacific"}
+      ],
+      disputes:{
+        zh:"地图仅绘制西行至太平洋岸主线，未重绘 1806 年东返路线；“路易斯安那购地”属 1803 年，匹配近邻底图背景。",
+        en:"Map traces the westbound route to Fort Clatsop rather than split 1806 return tracks."
+      },
+      sources:[
+        {title:"National Park Service · Lewis and Clark National Historic Trail", url:"https://www.nps.gov/lecl/index.htm", retrieved:"2026-12-13"},
+        {title:"National Park Service · Lewis and Clark History & Culture", url:"https://www.nps.gov/lecl/learn/historyculture/index.htm", retrieved:"2026-12-13"}
+      ],
+      reviewStatus:"sourced"
+    }
   },
   {
     year:1869,title:["横贯大陆铁路","Rails Across America"],tag:["工业时代","Industrial Age"],
     description:["两支铁路建设队在犹他州普罗蒙特里峰会合。来自中国、爱尔兰等地的工人铺设了跨越山脉和荒漠的铁轨。","Rail crews met at Promontory Summit in Utah. Workers from China, Ireland and elsewhere laid tracks across mountains and deserts."],
     note:["1869 年 5 月 10 日，中央太平洋铁路和联合太平洋铁路在这里接轨。图中展示从萨克拉门托到奥马哈的主要区段。","On May 10, 1869, the Central Pacific and Union Pacific lines joined here. The map traces the main sections from Sacramento to Omaha."],
-    center:[-109,41,1.7],points:[[-121.49,38.58,"萨克拉门托","Sacramento"],[-119.8,39.5],[-116,40.9],[-112.55,41.62,"普罗蒙特里峰","Promontory"],[-109.5,41.5],[-104.82,41.14,"夏延","Cheyenne"],[-100.8,41.1],[-95.94,41.26,"奥马哈","Omaha"]],source:"https://www.nps.gov/gosp/index.htm"
+    center:[-109,41,1.7],points:[[-121.49,38.58,"萨克拉门托","Sacramento"],[-119.8,39.5],[-116,40.9],[-112.55,41.62,"普罗蒙特里峰","Promontory"],[-109.5,41.5],[-104.82,41.14,"夏延","Cheyenne"],[-100.8,41.1],[-95.94,41.26,"奥马哈","Omaha"]],source:"https://www.nps.gov/gosp/index.htm",
+    record:{
+      date:"1869-05-10", datePrecision:"day", calendar:"gregorian", region:"north-america", geoPrecision:"route",
+      detail:{
+        backgroundZh:"美国政府资助中央太平洋（东向）与联合太平洋（西向）两家公司双向并进，修筑连接太平洋岸与中东部铁路网的横贯大陆铁路。",
+        backgroundEn:"Backed by federal charters, the Central Pacific and Union Pacific companies built east and west to connect California with the Missouri River railhead.",
+        processZh:"1869 年 5 月 10 日两支筑路大军在犹他州普罗蒙特里峰举行接轨仪式（Last Spike）；中国、爱尔兰等各地铁路工人承担了极其艰巨的穿山凿道工段。",
+        processEn:"On 10 May 1869 the lines joined at Promontory Summit, Utah, capping years of arduous mountain and desert construction powered largely by Chinese, Irish, and other laborers.",
+        impactZh:"干线贯通把横贯北美行程压缩至数日，加速美国西部开发整合，同时也深刻冲击了平原原住民的土地与生计。",
+        impactEn:"Completing the line cut cross-continental travel to days, reshaping U.S. settlement, commerce, and Plains Indigenous lands."
+      },
+      phases:[
+        {date:"1869-05-10", zh:"两家公司铁路在犹他州普罗蒙特里峰会师接轨", en:"Central Pacific and Union Pacific meet at Promontory Summit"}
+      ],
+      disputes:{
+        zh:"1869 年 5 月 10 日为普罗蒙特里接轨仪式日；全线部分枢纽桥梁稍晚方完全直通。",
+        en:"10 May 1869 marks the Last Spike ceremony between Sacramento and Omaha."
+      },
+      sources:[
+        {title:"National Park Service · Golden Spike National Historical Park: History & Culture", url:"https://www.nps.gov/gosp/learn/historyculture/index.htm", retrieved:"2026-12-13"},
+        {title:"National Park Service · Golden Spike National Historical Park", url:"https://www.nps.gov/gosp/index.htm", retrieved:"2026-12-13"}
+      ],
+      reviewStatus:"sourced"
+    }
   },
   {
     year:1924,title:["首次环球飞行","Around the World by Air"],tag:["航空时代","Age of Aviation"],
     description:["四架双翼飞机从西雅图出发，向西飞越太平洋。历时 175 天，两架飞机完成了首次环球飞行。","Four biplanes left Seattle heading west across the Pacific. After 175 days, two had completed the first flight around the world."],
     note:["飞行员沿途在浮筒与机轮之间切换，以适应海面和陆地起降。地图选取了这次多段飞行的部分停靠点。","Crews exchanged pontoons for wheels as they moved between water and land. The map shows a selection of stops from the many legs of the flight."],
-    center:[145,38,0.95],points:[seattle,[-135,57],[-166.5,53.9,"荷兰港","Dutch Harbor"],[174,52],[156,50],[139.7,35.7,"东京","Tokyo"],[121.5,31.2,"上海","Shanghai"],[105.8,21],[96.1,16.8],[88.36,22.57,"加尔各答","Calcutta"],[67,25],[44.4,33.3,"巴格达","Baghdad"],[29,41],[2.35,48.86,"巴黎","Paris"],[-3,58],[-21.94,64.14,"雷克雅未克","Reykjavík"],[-45.4,60],[-60,53],[-71.1,42.36,"波士顿","Boston"],[-95,32],[-118.25,34],[-122.33,47.61]],source:"https://airandspace.si.edu/stories/editorial/story-first-flight-around-world"
+    center:[145,38,0.95],points:[seattle,[-135,57],[-166.5,53.9,"荷兰港","Dutch Harbor"],[174,52],[156,50],[139.7,35.7,"东京","Tokyo"],[121.5,31.2,"上海","Shanghai"],[105.8,21],[96.1,16.8],[88.36,22.57,"加尔各答","Calcutta"],[67,25],[44.4,33.3,"巴格达","Baghdad"],[29,41],[2.35,48.86,"巴黎","Paris"],[-3,58],[-21.94,64.14,"雷克雅未克","Reykjavík"],[-45.4,60],[-60,53],[-71.1,42.36,"波士顿","Boston"],[-95,32],[-118.25,34],[-122.33,47.61]],source:"https://airandspace.si.edu/stories/editorial/story-first-flight-around-world",
+    record:{
+      date:"1924-04-06", endDate:"1924-09-28", datePrecision:"day", calendar:"gregorian", region:"north-america", geoPrecision:"route",
+      detail:{
+        backgroundZh:"一战后远程航空探险兴起，美国陆军航空勤务队经一年多筹备，调集四架道格拉斯双翼机尝试人类首次环球飞行。",
+        backgroundEn:"After more than a year of global logistical planning, the U.S. Army Air Service dispatched four Douglas World Cruiser biplanes on the first aerial circumnavigation attempt.",
+        processZh:"1924 年 4 月 6 日八名机组人员自西雅图向西起飞，经荷兰港、东京、上海、加尔各答、巴格达、巴黎、雷克雅未克与波士顿，沿途换装浮筒与机轮，于 9 月 28 日历时 175 天、净飞 371 小时 11 分、航程 27,550 英里返抵西雅图。",
+        processEn:"Leaving Seattle on 6 April 1924, eight aviators flew westward via Dutch Harbor, Tokyo, Shanghai, Calcutta, Baghdad, Paris, Reykjavík, and Boston, returning on 28 September after 175 days (371 hours 11 minutes flown over 27,550 miles).",
+        impactZh:"虽有两架飞机中途失事受损（无人员遇难），其余两架仍顺利飞完全程，确立了跨洋洲际航行的重要里程碑。",
+        impactEn:"Despite two aircraft losses en route with no fatalities, the completion proved the viability of intercontinental aviation."
+      },
+      phases:[
+        {date:"1924-04-06", zh:"四架道格拉斯双翼机自西雅图起飞向西航行", en:"Four biplanes depart Seattle heading west"},
+        {date:"1924-09-28", zh:"历时 175 天返抵西雅图，完成首次环球飞行", en:"Returns to Seattle after 175 days"}
+      ],
+      disputes:{
+        zh:"仅“芝加哥号”与“新奥尔良号”完整飞完全程；路线选取 22 个航点中的代表性城市港口示意。",
+        en:"Two of the four original aircraft completed the full circuit; the plotted line displays representative waypoints."
+      },
+      sources:[
+        {title:"Smithsonian National Air and Space Museum · The Story of the First Flight Around the World", url:"https://airandspace.si.edu/stories/editorial/story-first-flight-around-world", retrieved:"2026-12-13"}
+      ],
+      reviewStatus:"sourced"
+    }
   }
 ];

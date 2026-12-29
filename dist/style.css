@@ -31,7 +31,7 @@ nav svg{width:18px;height:18px}
 .language{font-size:14px;border:1px solid #b7cdea47;border-radius:6px;padding:3px}
 .language button{width:47px;height:28px;border-radius:3px;color:#c2cdd9}
 .language .selected{background:#efca8b;color:#17191e;font-weight:600}
-article{position:absolute;left:var(--side);top:clamp(116px,22vh,26vh);width:min(29vw,440px);text-shadow:0 2px 16px #04090fde;pointer-events:none}
+article{position:absolute;left:var(--side);top:clamp(108px,19vh,23vh);width:min(29vw,440px);text-shadow:0 2px 16px #04090fde;pointer-events:none}
 article button,article input{pointer-events:auto}
 .era{color:var(--gold);gap:16px;letter-spacing:.14em;font-size:15px;font-weight:500}
 .era i{position:relative;display:block;width:46px;height:1px;background:var(--gold)}
@@ -42,7 +42,7 @@ h1.long{font-size:clamp(34px,3.55vw,66px)}
 :lang(en) h1{font-weight:400;letter-spacing:-.04em;font-size:clamp(48px,5.1vw,95px);line-height:1.06}
 :lang(en) h1.long{font-size:clamp(36px,3.6vw,70px)}
 :lang(en) .era{font-size:14px;letter-spacing:.09em;text-transform:uppercase}
-#description{color:#c5d0df;font-size:clamp(16px,1.2vw,20px);line-height:2;letter-spacing:.05em;max-width:24em}
+#description{color:#c5d0df;font-size:clamp(16px,1.2vw,20px);line-height:2;letter-spacing:.05em;max-width:24em;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 :lang(en) #description{line-height:1.68;letter-spacing:0}
 .actions{margin-top:3.7vh;gap:14px}
 .actions button{height:48px;border-radius:7px;padding:0 21px;font-size:15px;font-weight:500;border:1px solid #a7b6c96b;background:#0c1928b0}
@@ -57,6 +57,8 @@ h1.long{font-size:clamp(34px,3.55vw,66px)}
 #progress{margin-top:24px;max-width:330px;color:var(--gold);font-size:15px}
 #progress div{display:flex;justify-content:space-between;align-items:center}
 #scrub{width:100%;accent-color:var(--gold);cursor:pointer}
+@media(min-width:801px) and (min-height:561px){body.touring article{top:clamp(88px,12.5vh,16vh)}body.touring h1{margin:1.5vh 0}body.touring .actions{margin-top:2.4vh}body.touring #progress{margin-top:16px}:lang(en) body.touring h1.long{font-size:clamp(28px,2.6vw,44px);line-height:1.12}}
+body.touring #description{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 aside,#options,#placeCard{position:absolute;right:3.5vw;bottom:calc(var(--bar) + 5vh);display:grid;gap:12px}
 aside>button,aside>div,#options,#placeCard{border:1px solid #bdd8f03b;background:#0b1726cc;backdrop-filter:blur(13px);border-radius:9px}
 aside button{width:46px;height:46px;border-radius:8px}

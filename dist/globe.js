@@ -1,7 +1,8 @@
+import {surface} from "./surface.js";
 import {effect} from "./effects.js";
 import * as THREE from "./three.js";
 import { miniatures } from "./miniatures.js";
-import { texture,previousTexture,transitionMix,highlightCapital,mapPixels,configureTexture,drawVectorTerritories,drawPolityLabels,setVisibility } from "./territory.js";
+import { texture,previousTexture,transitionMix,highlightCapital,mapPixels,configureTexture,drawVectorTerritories,drawPolityLabels,drawHandoverLabels,setVisibility } from "./territory.js";
 import { createTileLayer } from "./tiles.js";
 
 const rad = Math.PI / 180;
@@ -18,7 +19,7 @@ const ctx = overlay.getContext("2d");
 const stage = document.querySelector("#stage");
 const places = document.querySelector("#places");
 const stars = document.querySelector("#stars");
-const renderer = canvas.getContext("webgl2",{alpha:true,antialias:true});
+const renderer = canvas.getContext("webgl2",{alpha:true,antialias:innerWidth*innerHeight*Math.min(devicePixelRatio,2)**2<=3000000});
 const webgl = renderer && new THREE.WebGLRenderer({canvas,context:renderer,alpha:true,antialias:true});
 const scene = new THREE.Scene();
 const model = miniatures(scene);
@@ -35,7 +36,7 @@ flatScene.add(flatTileRoot);
 
 const textureLoader = new THREE.TextureLoader();
 const terrain = textureLoader.load("earth.jpg",()=>{dirty=true});
-const relief = textureLoader.load("relief.png",()=>{dirty=true});
+const relief = textureLoader.load("relief.webp",()=>{dirty=true});
 terrain.wrapS=THREE.RepeatWrapping;
 terrain.wrapT=THREE.ClampToEdgeWrapping;
 relief.wrapS=THREE.RepeatWrapping;
@@ -46,9 +47,16 @@ if(webgl){
   relief.anisotropy=Math.min(8,maxAniso);
   configureTexture(maxAniso);
 }
-const tileLayer = webgl?createTileLayer(world,()=>webgl.capabilities.getMaxAnisotropy(),()=>{dirty=true},flatTileRoot):null;
+const tileLayer = webgl?createTileLayer(world,()=>webgl.capabilities.getMaxAnisotropy(),()=>{tilesDirty=true},flatTileRoot,terrain,relief):null;
 const geometry = new THREE.SphereGeometry(1,256,144);
 geometry.rotateY(-Math.PI/2);
+// The vector canvas is composited over the raster map. Compensate for that
+// source-over step so equal fills retain their opacity during the handoff.
+const rasterOpacityShader = `
+  float rasterOpacity(float alpha, float rasterWeight) {
+    return alpha * rasterWeight / max(1.0 - alpha * (1.0 - rasterWeight), 0.0001);
+  }
+`;
 const material = new THREE.ShaderMaterial({
   uniforms:{earthMap:{value:terrain},heightMap:{value:relief},grid:{value:0},areas:{value:texture},priorAreas:{value:previousTexture},mapMix:{value:1},borders:{value:0}},
   vertexShader:`
@@ -62,50 +70,36 @@ const material = new THREE.ShaderMaterial({
   fragmentShader:`
     varying vec2 st;
     varying vec3 v;
-    uniform sampler2D earthMap;
-    uniform sampler2D heightMap;
+    ${surface}
     uniform float grid;
     uniform sampler2D areas;
     uniform sampler2D priorAreas;
     uniform float mapMix;
     uniform float borders;
+    ${rasterOpacityShader}
     void main(){
-      vec3 base=texture2D(earthMap,st).rgb;
+      
       vec3 n=normalize(v);
       vec3 sun=normalize(vec3(-.48,.65,.77));
-      vec2 stepUV=vec2(.00052,.00103);
-      float h=texture2D(heightMap,st).r;
-      float dx=texture2D(heightMap,st+vec2(stepUV.x,0.)).r-texture2D(heightMap,st-vec2(stepUV.x,0.)).r;
-      float dy=texture2D(heightMap,st+vec2(0.,stepUV.y)).r-texture2D(heightMap,st-vec2(0.,stepUV.y)).r;
-      float land=smoothstep(-.045,.035,base.g-base.b+.035);
-      float lum=dot(base,vec3(.29,.58,.13));
-      vec3 ground=mix(base,vec3(lum*1.14,lum*1.04,lum*.85),.32)*1.18;
-      vec3 water=vec3(.017,.083,.155)+base*vec3(.37,.71,.88);
-      vec3 color=mix(water,ground,land);
-      color*=clamp(1.+(dx-dy)*1.75,.52,1.5);
       float light=max(dot(n,sun),0.);
-      color*=.28+.86*light;
-      color+=vec3(.005,.024,.046);
+      vec3 color=surfaceAt(st,light);
       vec4 area=texture2D(areas,st);
-      float illumination=.6+.56*light;
       if(mapMix<1.){
         vec4 previous=texture2D(priorAreas,st);
-        vec3 oldColor=mix(color,previous.rgb*illumination,previous.a*borders);
-        vec3 nextColor=mix(color,area.rgb*illumination,area.a*borders);
+        vec3 oldColor=mix(color,previous.rgb,rasterOpacity(previous.a,borders));
+        vec3 nextColor=mix(color,area.rgb,rasterOpacity(area.a,borders));
         color=mix(oldColor,nextColor,mapMix);
         float changed=length(area.rgb*area.a-previous.rgb*previous.a);
         float edge=smoothstep(.52,.87,area.a)*smoothstep(.12,.65,changed);
         color+=vec3(.27,.14,.04)*edge*borders*sin(3.14159*mapMix);
       }else{
-        color=mix(color,area.rgb*illumination,area.a*borders);
+        color=mix(color,area.rgb,rasterOpacity(area.a,borders));
       }
       vec2 coords=st*vec2(24.,12.);
       vec2 g=abs(fract(coords-.5)-.5)/max(fwidth(coords),vec2(.0001));
       color+=grid*.13*vec3(.7,.85,1.)*(1.-min(min(g.x,g.y),1.));
       float rim=1.-max(n.z,0.);
-      color=mix(color,vec3(.13,.37,.68),.29*pow(rim,2.2));
-      color+=vec3(.27,.60,.96)*pow(rim,5.)*(.64+.5*light);
-      color+=vec3(.45,.73,.94)*pow(rim,16.)*.62;
+      color=atmosphere(color,rim,light);
       gl_FragColor=vec4(color,1.);
     }`
 });
@@ -132,13 +126,13 @@ const flatMaterial = new THREE.ShaderMaterial({
     }`,
   fragmentShader:`
     varying vec2 vUv;
-    uniform sampler2D earthMap;
-    uniform sampler2D heightMap;
+    ${surface}
     uniform float grid;
     uniform sampler2D areas;
     uniform sampler2D priorAreas;
     uniform float mapMix;
     uniform float borders;
+    ${rasterOpacityShader}
     uniform vec4 uView;     // cx, cy, lonRad, mercY(lat)
     uniform float uScale;   // flatScale (px per Mercator radian)
     uniform vec2 uViewport; // w, h
@@ -154,31 +148,20 @@ const flatMaterial = new THREE.ShaderMaterial({
       float lonRad=uView.z+dLon;
       float latRad=2.0*atan(exp(mY))-1.57079632679;
       vec2 st=vec2((lonRad/6.28318530718)+0.5,clamp(0.5+latRad/3.14159265359,0.0005,0.9995));
-      vec3 base=texture2D(earthMap,st).rgb;
-      vec2 stepUV=vec2(.00052,.00103);
-      float dx=texture2D(heightMap,st+vec2(stepUV.x,0.)).r-texture2D(heightMap,st-vec2(stepUV.x,0.)).r;
-      float dy=texture2D(heightMap,st+vec2(0.,stepUV.y)).r-texture2D(heightMap,st-vec2(0.,stepUV.y)).r;
-      float land=smoothstep(-.045,.035,base.g-base.b+.035);
-      float lum=dot(base,vec3(.29,.58,.13));
-      vec3 ground=mix(base,vec3(lum*1.14,lum*1.04,lum*.85),.32)*1.16;
-      vec3 water=vec3(.018,.086,.16)+base*vec3(.37,.71,.88);
-      vec3 color=mix(water,ground,land);
-      color*=clamp(1.+(dx-dy)*1.8,.55,1.48);
+      
       float light=.82;
-      color*=.28+.86*light;
-      color+=vec3(.005,.024,.046);
+      vec3 color=surfaceAt(st,light);
       vec4 area=texture2D(areas,st);
-      float illumination=.6+.56*light;
       if(mapMix<1.){
         vec4 previous=texture2D(priorAreas,st);
-        vec3 oldColor=mix(color,previous.rgb*illumination,previous.a*borders);
-        vec3 nextColor=mix(color,area.rgb*illumination,area.a*borders);
+        vec3 oldColor=mix(color,previous.rgb,rasterOpacity(previous.a,borders));
+        vec3 nextColor=mix(color,area.rgb,rasterOpacity(area.a,borders));
         color=mix(oldColor,nextColor,mapMix);
         float changed=length(area.rgb*area.a-previous.rgb*previous.a);
         float edge=smoothstep(.52,.87,area.a)*smoothstep(.12,.65,changed);
         color+=vec3(.27,.14,.04)*edge*borders*sin(3.14159*mapMix);
       }else{
-        color=mix(color,area.rgb*illumination,area.a*borders);
+        color=mix(color,area.rgb,rasterOpacity(area.a,borders));
       }
       vec2 coords=vec2((lonRad/6.28318530718)*24.0,(latRad/3.14159265359)*12.0);
       vec2 g=abs(fract(coords-.5)-.5)/max(fwidth(coords),vec2(.0001));
@@ -192,19 +175,24 @@ const flatQuad = new THREE.Mesh(new THREE.PlaneGeometry(1,1),flatMaterial);
 flatQuad.renderOrder=-10;
 flatScene.add(flatQuad);
 
+let tilesDirty=false,overlayDirty=true,preview=false,lastMotion=-Infinity;
 let w,h,cx,cy,radius,pixel,mobile,dirty=true;
 let lon=72,lat=29,zoom=1,target=[lon,lat,zoom],route,paths=[],labels=[];
-let lang=0,selected=-1,tour=null,modelBox=null;
+let lang=0,selected=-1,tour=null,following=false,modelBox=null;
 let viewMode="3d";
-const layers={geography:true,borders:true,cultures:false,hdTiles:true,relief:false,labels:true,route:true,grid:false};
+const layers={geography:true,borders:true,cultures:false,earlyChina:true,ancientWorld:true,hdTiles:true,relief:false,labels:true,route:true,grid:false};
 let onPlace=()=>{},onManual=()=>{},onRegion=()=>{},mapData,priorMapData;
+let onEarlySite=()=>{},earlySites=[],ancientSites=[],earlyHits=[];
 let renderedMix=1;
 const pos = ([lng,latitude]) => new THREE.Vector3(
   Math.sin(lng*rad)*Math.cos(latitude*rad), Math.sin(latitude*rad), Math.cos(lng*rad)*Math.cos(latitude*rad)
 );
 function flatScale(){
-  const cosLat=Math.max(0.14,Math.cos(clamp(lat,-MAX_2D_LAT,MAX_2D_LAT)*rad));
-  return radius*zoom*cosLat;
+  return radius*zoom;
+}
+// Old share links stored a zoom whose projection scale depended on latitude.
+export function legacyFlatZoom(latitude,oldZoom){
+  return oldZoom*Math.max(0.14,Math.cos(clamp(latitude,-MAX_2D_LAT,MAX_2D_LAT)*rad));
 }
 function screenToLonLat2D(sx,sy){
   const s=flatScale();
@@ -234,7 +222,8 @@ function makePath(points){
 }
 function sky(){
   const c=stars.getContext("2d");
-  stars.width=w*pixel;stars.height=h*pixel;c.scale(pixel,pixel);
+  const scale=ratioFor(1600000);
+  stars.width=Math.round(w*scale);stars.height=Math.round(h*scale);c.scale(scale,scale);
   let seed=1947;
   const rand=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
   for(let i=0;i<w*h/530;i++){
@@ -246,29 +235,54 @@ function sky(){
     }
   }
 }
+// Keep input and projection in CSS pixels. Limit each backing store separately.
+function ratioFor(budget){
+  return Math.min(devicePixelRatio,2,Math.sqrt(budget/(w*h)),8192/Math.max(w,h));
+}
+function sizePlanet(){
+  if(!webgl)return;
+  const scale=ratioFor(preview?1450000:3900000);
+  if(canvas.width!==Math.floor(w*scale)||canvas.height!==Math.floor(h*scale)){
+    webgl.setDrawingBufferSize(w,h,scale);
+  }
+}
 function resize(){
-  w=innerWidth;h=innerHeight;pixel=Math.min(devicePixelRatio,2);
+  w=Math.max(1,innerWidth);h=Math.max(1,innerHeight);pixel=ratioFor(4800000);
   mobile=w<=800 && h>560;
   const short=h<=560&&w>h;
   const sidebar=parseFloat(getComputedStyle(document.body).getPropertyValue("--panel"))||0;
   cx=mobile?w*.5:short?w*.69:sidebar+(w-sidebar)*.651;
   cy=h*(mobile?.322:short?.46:.478);
   radius=mobile?Math.min(w*.444,h*.226):Math.min((w-sidebar)*.298,h*.364);
-  overlay.width=w*pixel;overlay.height=h*pixel;ctx.setTransform(pixel,0,0,pixel,0,0);
+  if(document.body.classList.contains("cinema")){
+    cx=w*.5;cy=h*(mobile?.36:.42);
+    radius=Math.min(w*.46,h*.355);
+  }
+  const changed=overlay.width!==Math.round(w*pixel)||overlay.height!==Math.round(h*pixel);
+  if(changed){
+    overlay.width=Math.round(w*pixel);overlay.height=Math.round(h*pixel);
+    sky();
+  }
+  ctx.setTransform(pixel,0,0,pixel,0,0);
+  dc.setTransform(pixel,0,0,pixel,0,0);
   flatCamera.left=0;flatCamera.right=w;flatCamera.top=h;flatCamera.bottom=0;flatCamera.updateProjectionMatrix();
   flatQuad.scale.set(w,h,1);flatQuad.position.set(w*.5,h*.5,0);
   flatMaterial.uniforms.uViewport.value.set(w,h);
-  if(webgl){webgl.setPixelRatio(pixel);webgl.setSize(w,h,false)}
-  sky();dirty=true;
+  sizePlanet();dirty=true;
 }
-window.addEventListener("resize",resize);
-resize();
+let pendingResize=false;
+window.addEventListener("resize",()=>{
+  if(pendingResize)return;
+  pendingResize=true;
+  requestAnimationFrame(()=>{pendingResize=false;resize()});
+});
+
 
 // A software projection keeps the map usable on devices without WebGL2.
 let pixels;
 let markers=[],chooseMarker,visibleMarkers=[];
 const maxZoom=64;
-const detail=document.querySelector("#detailMap"),dc=detail.getContext("2d");
+const detail=document.querySelector("#detailMap"),dc=detail.getContext("2d");resize();
 let geography, onCity;
 let cityHits=[];
 async function loadDetail(){
@@ -327,7 +341,8 @@ function computeViewBox(invQuat){
 function updateScaleBar(){
   const el=document.getElementById("scaleBar");
   if(!el)return;
-  const metersPerPx=6371000/Math.max(1,radius*zoom);
+  const groundScale=viewMode==="2d"?Math.cos(lat*rad):1;
+  const metersPerPx=6371000*groundScale/Math.max(1,radius*zoom);
   const targetMeters=metersPerPx*105;
   const pow10=Math.pow(10,Math.floor(Math.log10(targetMeters)));
   let nice=pow10;
@@ -379,6 +394,7 @@ function drawDetail(vecBlend,mix){
     }
     polityBoxes=drawPolityLabels(dc,w,h,project,pos,zoom,lang,vecBlend*mix,viewBox,eventBoxes);
   }
+  if(layers.borders&&layers.labels)drawHandoverLabels(dc,w,h,project,pos,zoom,lang);
   if(!needGeo||!geography||geography.loading)return;
   const occupied=[];
   dc.font="13px Segoe UI, Microsoft Yahei, sans-serif";
@@ -399,7 +415,7 @@ function drawDetail(vecBlend,mix){
 }
 function drawMarkers(){
   visibleMarkers=[];
-  if(zoom<1.85||tour!==null)return;
+  if(zoom<1.85||(tour!==null&&following))return;
   for(const item of markers){
     const p=project(item.node);
     if(p.z<=0||p.x<0||p.y<65||p.x>w||p.y>h-90)continue;
@@ -418,6 +434,45 @@ function drawMarkers(){
     }
   }
 }
+function drawEarlySites(){
+  earlyHits=[];
+  if(tour!==null&&following)return;
+  const visibleSites=[
+    ...(layers.earlyChina&&zoom>=2.15?earlySites:[]),
+    ...(layers.ancientWorld?ancientSites:[])
+  ];
+  if(!visibleSites.length)return;
+  const colors={archaeology:"#bde9f2",centre:"#ffdc93",regional:"#c8dcad"};
+  const placed=[];
+  ctx.save();
+  ctx.font="600 13px Segoe UI, Microsoft YaHei, sans-serif";
+  ctx.textAlign="left";
+  ctx.textBaseline="middle";
+  for(const {site,node} of visibleSites){
+    const p=project(node);
+    if(p.z<=0||p.x<9||p.y<72||p.x>w-9||p.y>h-95)continue;
+    if(earlyHits.some(hit=>Math.hypot(hit.x-p.x,hit.y-p.y)<11))continue;
+    circle(p.x,p.y,6,"#151e2b");
+    ctx.fillStyle=colors[site.kind];
+    if(site.kind==="centre")ctx.fillRect(p.x-3.3,p.y-3.3,6.6,6.6);
+    else if(site.kind==="regional"){
+      ctx.beginPath();
+      ctx.moveTo(p.x,p.y-4.7);ctx.lineTo(p.x+4.7,p.y);
+      ctx.lineTo(p.x,p.y+4.7);ctx.lineTo(p.x-4.7,p.y);
+      ctx.closePath();ctx.fill();
+    }else circle(p.x,p.y,3.9,colors[site.kind]);
+    earlyHits.push({x:p.x,y:p.y,site});
+    if(!layers.labels||zoom<3)continue;
+    const label=site.name[lang],left=p.x+9,right=left+ctx.measureText(label).width;
+    if(right>w-5||placed.some(b=>Math.abs(b.y-p.y)<18&&left<b.right+6&&right>b.left-6))continue;
+    ctx.fillStyle="#142030ec";
+    ctx.fillRect(left-3,p.y-9,right-left+7,18);
+    ctx.fillStyle=colors[site.kind];
+    ctx.fillText(label,left,p.y);
+    placed.push({left,right,y:p.y});
+  }
+  ctx.restore();
+}
 function ensureSoftwarePixels(){
   if(!terrain.image)return false;
   if(!pixels){
@@ -428,6 +483,9 @@ function ensureSoftwarePixels(){
     pixels=c.getImageData(0,0,2048,1024).data;
   }
   return true;
+}
+function rasterOpacity(alpha, rasterWeight) {
+  return alpha * rasterWeight / Math.max(1 - alpha * (1 - rasterWeight), 0.0001);
 }
 function softwareGlobe(r,blend,mix){
   if(!ensureSoftwarePixels())return;
@@ -447,8 +505,8 @@ function softwareGlobe(r,blend,mix){
     for(let k=0;k<3;k++)img.data[j+k]=pixels[i+k]*light+[3,11,20][k]+[70,145,230][k]*Math.pow(1-z,5)+grid;
     if(mapData&&blend>0){
       const p=(Math.floor((i/4)%2048*2)+Math.floor(Math.floor(i/8192)*2)*4096)*4;
-      const alpha=mapData[p+3]/255*blend*mix;
-      const oldAlpha=priorMapData?priorMapData[p+3]/255*blend*(1-mix):0;
+      const alpha=rasterOpacity(mapData[p+3]/255,blend)*mix;
+      const oldAlpha=priorMapData?rasterOpacity(priorMapData[p+3]/255,blend)*(1-mix):0;
       for(let k=0;k<3;k++){
         img.data[j+k]=img.data[j+k]*(1-alpha-oldAlpha)+mapData[p+k]*alpha+(priorMapData?.[p+k]||0)*oldAlpha;
       }
@@ -486,8 +544,8 @@ function softwareFlat(blend,mix){
       for(let k=0;k<3;k++)img.data[j+k]=pixels[i+k]*.95+[3,11,20][k]+grid;
       if(mapData&&blend>0){
         const p=(col*2+row*2*4096)*4;
-        const alpha=mapData[p+3]/255*blend*mix;
-        const oldAlpha=priorMapData?priorMapData[p+3]/255*blend*(1-mix):0;
+        const alpha=rasterOpacity(mapData[p+3]/255,blend)*mix;
+        const oldAlpha=priorMapData?rasterOpacity(priorMapData[p+3]/255,blend)*(1-mix):0;
         for(let k=0;k<3;k++){
           img.data[j+k]=img.data[j+k]*(1-alpha-oldAlpha)+mapData[p+k]*alpha+(priorMapData?.[p+k]||0)*oldAlpha;
         }
@@ -497,9 +555,11 @@ function softwareFlat(blend,mix){
   }
   c.putImageData(img,0,0);
 }
+const vectorBlendRange = {"2d":[1.4,1.8],"3d":[2,2.6]};
 function computeVecBlend(showRegions){
   if(!showRegions)return 0;
-  return viewMode==="2d"?clamp((zoom-1.4)/0.4,0,1):clamp((zoom-2.0)/0.6,0,1);
+  const [start,end]=vectorBlendRange[viewMode];
+  return clamp((zoom-start)/(end-start),0,1);
 }
 function showModel(r){
   if(tour===null || !route || !route.animation.model){
@@ -521,7 +581,7 @@ function showModel(r){
   modelBox={x:point.x,y:point.y-size*1.45,width:size*3.4};
   return true;
 }
-function renderWorld(mix){
+function renderWorld(mix,redrawDetail){
   material.uniforms.mapMix.value=mix;
   flatMaterial.uniforms.mapMix.value=mix;
   const r=radius*zoom;
@@ -545,6 +605,7 @@ function renderWorld(mix){
         tileLayer.update2D({
           zoom,lon,lat,scale2D:s,cx,cy,w,h,
           enabled:layers.hdTiles,
+          fadeAfter:showRegions?vectorBlendRange[viewMode][1]:0,
           relief:layers.relief,
           grid:Number(layers.grid)
         });
@@ -569,6 +630,7 @@ function renderWorld(mix){
           zoom,lon,lat,radius,cx,cy,w,h,
           invQuat:world.quaternion.clone().invert(),
           enabled:layers.hdTiles,
+          fadeAfter:showRegions?vectorBlendRange[viewMode][1]:0,
           relief:layers.relief,
           grid:Number(layers.grid)
         });
@@ -577,12 +639,13 @@ function renderWorld(mix){
       webgl.autoClear=true;
       webgl.render(scene,camera);
     }else softwareGlobe(r,borderUniform,mix);
-    canvas.style.filter="drop-shadow(0 0 5px #499aff99) drop-shadow(0 0 26px #1869bf5c)";
+    canvas.style.filter=preview||r>Math.hypot(Math.max(cx,w-cx),Math.max(cy,h-cy))?"":"drop-shadow(0 0 5px #77b4db75) drop-shadow(0 0 26px #347aa448)";
   }
-  drawDetail(vecBlend,mix);
-  updateScaleBar();
+  if(redrawDetail){drawDetail(vecBlend,mix);updateScaleBar()}
+  tilesDirty=false;
   dirty=false;
 }
+const projected=new THREE.Vector3();
 function project(p){
   if(viewMode==="2d"){
     const len=p.length()||1;
@@ -595,7 +658,7 @@ function project(p){
       z:1
     };
   }
-  const v=p.clone().applyQuaternion(world.quaternion);
+  const v=projected.copy(p).applyQuaternion(world.quaternion);
   return {x:cx+v.x*radius*zoom,y:cy-v.y*radius*zoom,z:v.z};
 }
 function circle(x,y,r,fill){
@@ -690,8 +753,11 @@ function buildLabels(){
   });
   labels.sort((a,b)=>Number(b.major)-Number(a.major));
 }
-function seek(t){
+function seek(t,follow=true){
   tour=t;
+  following=follow;
+  overlayDirty=true;
+  if(!follow)return;
   if(route.point){
     const [x,y]=route.points[0];
     const arc=Math.sin(Math.PI*t);
@@ -703,6 +769,7 @@ function seek(t){
   const p=samples[i].clone().lerp(samples[Math.min(i+1,samples.length-1)],amount-i).normalize();
   target=[Math.atan2(p.x,p.z)/rad,Math.asin(p.y)/rad,Math.max(1.35,route.center[2])* (mobile?1:1.22)];
 }
+let lastView=[];
 function frame(time){
   if(target){
     const targetLat=viewMode==="2d"?clamp(target[1],-MAX_2D_LAT,MAX_2D_LAT):target[1];
@@ -711,17 +778,34 @@ function frame(time){
     lon=wrapLon(lon+dx*rate);lat+=dy*rate;zoom+=dz*rate;dirty=true;
     if(Math.abs(dx)+Math.abs(dy)+Math.abs(dz)<.002)target=null;
   }
+  if(lon!==lastView[0]||lat!==lastView[1]||zoom!==lastView[2]){
+    lastView=[lon,lat,zoom];lastMotion=time;
+  }
+  const moving=webgl && time-lastMotion<260 && ratioFor(3900000)>ratioFor(1450000)*1.12;
+  if(preview!==moving){
+    preview=moving;sizePlanet();dirty=true;
+  }
   const mix=(layers.borders||layers.cultures)?transitionMix(time):1;
-  if(dirty||mix!==renderedMix){
-    renderWorld(mix);
+  const changed=dirty||mix!==renderedMix;
+  // Animated models live in WebGL, even when only the route advances.
+  const redrawModel=webgl&&overlayDirty&&tour!==null&&route?.animation.model;
+  if(changed||tilesDirty||redrawModel){
+    renderWorld(mix,changed);
     renderedMix=mix;
     if(mix===1)priorMapData=null;
   }
-  if(route)drawRoutes(time);else ctx.clearRect(0,0,w,h);
-  drawMarkers();
-  document.body.classList.toggle('closeup',zoom>1.36&&!!route);
-  const readout=document.getElementById("zoomValue");
-  if(readout)readout.textContent=zoom.toFixed(1)+"×";
+  // Only the travelling light on an idle route needs a continuous overlay.
+  if(changed||overlayDirty||(route&&!route.point&&layers.route&&tour===null)){
+    if(route)drawRoutes(time);else ctx.clearRect(0,0,w,h);
+    drawMarkers();
+    drawEarlySites();
+    overlayDirty=false;
+  }
+  if(changed){
+    document.body.classList.toggle('closeup',zoom>1.36&&!!route);
+    const readout=document.getElementById("zoomValue"),value=zoom.toFixed(1)+"×";
+    if(readout&&readout.textContent!==value)readout.textContent=value;
+  }
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
@@ -731,12 +815,46 @@ function distance(){
   const [a,b]=[...pointers.values()];
   return Math.hypot(a.x-b.x,a.y-b.y);
 }
+function panFlat(dx,dy){
+  const scale=flatScale();
+  lon=wrapLon(lon-dx/(scale*rad));
+  lat=clamp(invMercY(mercY(lat)+dy/scale),-MAX_2D_LAT,MAX_2D_LAT);
+}
+let flatPinch,flatPinchFrame=0;
+function midpoint(){
+  const [a,b]=pointers.values();
+  return {x:(a.x+b.x)/2,y:(a.y+b.y)/2};
+}
+function applyFlatPinch(){
+  flatPinchFrame=0;
+  if(!flatPinch||pointers.size!==2||viewMode!=="2d")return;
+  const center=midpoint();
+  panFlat(center.x-flatPinch.center.x,center.y-flatPinch.center.y);
+  flatPinch.center=center;
+  // Allow small differences between the fingers during a parallel swipe.
+  const change=distance()-flatPinch.distance;
+  const spread=Math.sign(change)*Math.max(0,Math.abs(change)-8);
+  zoom=clamp(flatPinch.zoom*(1+spread/Math.max(1,flatPinch.distance)),.62,maxZoom);
+  dirty=true;
+}
+function finishFlatPinch(){
+  if(flatPinchFrame){
+    cancelAnimationFrame(flatPinchFrame);
+    applyFlatPinch();
+  }
+  flatPinch=null;
+}
 function manual(){target=null;onManual()}
 stage.addEventListener("pointerdown",e=>{
   if(e.target.closest("button"))return;
   stage.setPointerCapture(e.pointerId);
-  pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});dragged=false;
-  if(pointers.size===2)before=distance();
+  if(pointers.size>=2)return;
+  pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  dragged=pointers.size===2;
+  if(dragged){
+    before=distance();
+    if(viewMode==="2d")flatPinch={distance:before,zoom,center:midpoint()};
+  }
 });
 stage.addEventListener("pointermove",e=>{
   const point=pointers.get(e.pointerId);
@@ -745,19 +863,25 @@ stage.addEventListener("pointermove",e=>{
   if(!dragged&&Math.abs(dx)+Math.abs(dy)<3)return;
   dragged=true;manual();point.x=e.clientX;point.y=e.clientY;
   if(pointers.size===2){
+    if(viewMode==="2d"&&flatPinch){
+      if(!flatPinchFrame)flatPinchFrame=requestAnimationFrame(applyFlatPinch);
+      return;
+    }
     const d=distance();zoom=clamp(zoom*d/Math.max(1,before),.62,maxZoom);before=d;
   }else if(viewMode==="2d"){
-    const s=flatScale();
-    lon=wrapLon(lon-dx/(s*rad));
-    lat=clamp(invMercY(mercY(lat)+dy/s),-MAX_2D_LAT,MAX_2D_LAT);
+    panFlat(dx,dy);
   }else{
     lon-=dx*60/(radius*zoom);lat=clamp(lat+dy*60/(radius*zoom),-88,88);
   }
   dirty=true;
 });
 stage.addEventListener("pointerup",e=>{
+  if(!pointers.has(e.pointerId))return;
+  finishFlatPinch();
   pointers.delete(e.pointerId);
   if(!dragged){
+    const earlyHit=earlyHits.find(p=>Math.hypot(p.x-e.clientX,p.y-e.clientY)<9);
+    if(earlyHit)return onEarlySite(earlyHit.site.id);
     const group=visibleMarkers.find(p=>Math.hypot(p.x-e.clientX,p.y-e.clientY)<15);
     if(group){chooseMarker(group.items.map(m=>m.index));return}
     const hit=labels.find(l=>{
@@ -780,7 +904,10 @@ stage.addEventListener("pointerup",e=>{
     }
   }
 });
-stage.addEventListener("pointercancel",e=>pointers.delete(e.pointerId));
+stage.addEventListener("pointercancel",e=>{
+  if(!pointers.delete(e.pointerId))return;
+  finishFlatPinch();
+});
 stage.addEventListener("wheel",e=>{
   e.preventDefault();manual();
   const next=clamp(zoom*Math.exp(-e.deltaY*.002),.62,maxZoom);
@@ -788,15 +915,9 @@ stage.addEventListener("wheel",e=>{
     const hit=screenToLonLat2D(e.clientX,e.clientY);
     zoom=next;
     if(hit){
-      const targetMy=mercY(hit.lat);
-      let newLat=lat;
-      for(let k=0;k<3;k++){
-        const s=radius*zoom*Math.max(0.14,Math.cos(clamp(newLat,-MAX_2D_LAT,MAX_2D_LAT)*rad));
-        newLat=clamp(invMercY(targetMy-(cy-e.clientY)/s),-MAX_2D_LAT,MAX_2D_LAT);
-      }
-      lat=newLat;
-      const s=flatScale();
-      lon=wrapLon(hit.lon-(e.clientX-cx)/(s*rad));
+      const scale=flatScale();
+      lat=clamp(invMercY(mercY(hit.lat)-(cy-e.clientY)/scale),-MAX_2D_LAT,MAX_2D_LAT);
+      lon=wrapLon(hit.lon-(e.clientX-cx)/(scale*rad));
     }
     dirty=true;
     return;
@@ -824,7 +945,13 @@ stage.onkeydown=e=>{
   }
 };
 export const globe={
-  setup(place,move,region,city){onPlace=place;onManual=move;onRegion=region;onCity=city},
+  setup(place,move,region,city,earlySite){onPlace=place;onManual=move;onRegion=region;onCity=city;onEarlySite=earlySite},
+  setArchaeologicalSites(chinaSites, worldSites){
+    earlySites=chinaSites.map(site=>({site,node:pos(site.coords)}));
+    ancientSites=worldSites.map(site=>({site,node:pos(site.coords)}));
+    earlyHits=[];
+    overlayDirty=true;
+  },
   view(){
     const [x,y,z]=target||[lon,lat,zoom];
     return [((x%360)+540)%360-180,y,z];
@@ -847,19 +974,26 @@ export const globe={
     flatMaterial.uniforms.borders.value=b;
     dirty=true;
   },
-  markers(events,selectedId,choose){
-    markers=events.map((r,index)=>({index,title:r.title,node:pos(r.points[0]),id:r.id})).filter(m=>m.id!==selectedId);
-    chooseMarker=choose;
+  markers(entries,selectedId,choose){
+    markers=entries.filter(({event})=>event.id!==selectedId)
+      .map(({index,event})=>({index,title:event.title,node:pos(event.points[0]),id:event.id}));
+    chooseMarker=choose;overlayDirty=true;
   },
-  route(data,language,near=false){
-    route=data;lang=language;tour=null;selected=-1;
+  route(data,language,near=false,instant=false){
+    dirty=true;route=data;lang=language;tour=null;selected=-1;
     paths=[data.points,...(data.branches||[])].map(makePath);
     buildLabels();target=near?[...route.points[0].slice(0,2),zoom]:route.center;
+    if(instant){
+      lon=wrapLon(target[0]);
+      lat=viewMode==="2d"?clamp(target[1],-MAX_2D_LAT,MAX_2D_LAT):target[1];
+      zoom=clamp(target[2],.62,maxZoom);
+      target=null;
+    }
   },
   language(value){dirty=true;lang=value;if(route)buildLabels()},
   focus(idx){selected=idx;const [x,y]=route.points[idx];target=[x,y,Math.max(zoom,1.45)]},
   distance(idx){return route.point?0:paths[0].stations[idx]/(paths[0].samples.length-1)},
-  clear(){selected=-1},
+  clear(){selected=-1;overlayDirty=true},
   reset(){selected=-1;tour=null;target=route?.center||[72,29,1]},
   zoom(factor){onManual();target=[lon,lat,clamp((target?.[2]??zoom)*factor,.62,maxZoom)]},
   viewMode(){return viewMode},
@@ -877,7 +1011,9 @@ export const globe={
     return viewMode;
   },
   toggleViewMode(){return this.setViewMode(viewMode==="2d"?"3d":"2d")},
-  viewState(){return {lon,lat,zoom,mode:viewMode}},
+  viewState(){
+    return {lon,lat,zoom,mode:viewMode,pixelsPerMercatorRadian:viewMode==="2d"?flatScale():null};
+  },
   layers,
   toggle(key){
     layers[key]=!layers[key];

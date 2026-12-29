@@ -1,11 +1,18 @@
+import {ancientWorldSites} from "./maps/ancient-world.js";
+import {phases,taiwanSelection,taiwanNames,onTaiwan,taiwanNote,taiwanAt,taiwanSources} from "./maps/taiwan.js";
+import {chinaAt,replacesCityRecord,chinaName,chinaStages,chinaNote} from "./maps/china-stages.js";
+import {baiyueNote,baiyueSources} from "./maps/eastern-zhou.js";
+import {plate} from "./plates.js";
 import {translate, nearest, ensureMeta} from "./territory.js";
 import {getDetails} from "./library.js";
 import {parseDate, displayDate} from "./calendar.js";
+import {earlyChinaSites,earlyChinaOutline} from "./maps/early-china.js";
 
 const panel = document.getElementById("inspector");
 const body = document.getElementById("profileBody");
 const tabs = document.getElementById("profileTabs");
-let atlas, profiles, comparisons, request, selection, renderId = 0;
+let zhouCities,imperialCities,mqCities,mgCities,chinaRegional={};
+let atlas, profiles, comparisons, sourcesByYear = new Map(), request, selection, renderId = 0;
 async function loadProfiles(){
   if (!request) {
     request = Promise.all([
@@ -14,10 +21,14 @@ async function loadProfiles(){
         if (!response.ok) throw Error(file);
         return response.json();
       }),
-      fetch("data/comparisons.json").then(r=>r.ok?r.json():{comparisons:[]}).catch(()=>({comparisons:[]}))
+      fetch("data/comparisons.json").then(r=>r.ok?r.json():{comparisons:[]}).catch(()=>({comparisons:[]})),
+      fetch("maps/sources.json").then(r=>r.ok?r.json():[]).catch(()=>[]),
+      fetch("data/china_regional_profiles.json").then(r=>r.ok?r.json():{}).catch(()=>({}))
     ]);
   }
-  [atlas,profiles,comparisons] = await request;
+  let mapSourcesList;
+  [atlas,profiles,comparisons,mapSourcesList,chinaRegional] = await request;
+  sourcesByYear = new Map((Array.isArray(mapSourcesList)?mapSourcesList:[]).map(s=>[s.year,s]));
 }
 function add(tag, label, parent=body) {
   const element = document.createElement(tag);
@@ -43,7 +54,7 @@ function atYear(changes, yearIndex){
 }
 const coordinates = ([x,y])=>x+","+y;
 const nearby = ([x,y],[a,b])=>Math.hypot((x-a)*Math.cos(y*Math.PI/180),y-b)<.16;
-export function createInspector({t,lang,all,year,visit,move,jump,mapSources}){
+export function createInspector({t,lang,all,year,selectedDate,visit,move,jump,mapSources}){
   const title = document.getElementById("profileName");
   const kind = document.getElementById("profileKind");
   const fold = document.getElementById("collapseProfile");
@@ -51,6 +62,7 @@ export function createInspector({t,lang,all,year,visit,move,jump,mapSources}){
     selection = null;
     renderId++;
     panel.hidden = true;
+    document.querySelector("article .actions").append(document.getElementById("save"));
     document.body.classList.remove("inspecting");
   }
   document.getElementById("closeProfile").onclick = close;
@@ -60,6 +72,12 @@ export function createInspector({t,lang,all,year,visit,move,jump,mapSources}){
     fold.title = collapsed ? t("展开","Expand") : t("收起","Collapse");
   };
   const when = value=>displayDate(parseDate(value),lang());
+  const whenSpan = value=>{
+    const parsed=parseDate(value);
+    if(parsed)return displayDate(parsed,lang());
+    const y=Number(value);
+    return Number.isInteger(y)&&y!==0?displayDate({year:y,month:0,day:0},lang()):String(value);
+  };
   function events(list){
     for (const event of list){
       action(when(event.record?.date || event.year)+" · "+event.title[lang()],()=>visit(event.id));
@@ -72,6 +90,7 @@ export function createInspector({t,lang,all,year,visit,move,jump,mapSources}){
     title.textContent = event.title[lang()];
     const sections = [
       [t("概览","Overview"),()=>{
+        body.append(plate(event));
         add("p",(event.note || event.description)[lang()]);
         for(const [key,label] of [["background",t("背景","Background")],["process",t("经过","Course")],["impact",t("影响","Impact")]]){
           const copy = detail[key+(lang()?"En":"Zh")];
@@ -182,14 +201,22 @@ export function createInspector({t,lang,all,year,visit,move,jump,mapSources}){
     if(aliases.length)add("p",aliases.join(" · "));
     const list=all().filter(e=>e.points.some(p=>p[2] && nearby(p,point)));
     if(list.length){add("h3",t("附近事件","Nearby events"));events(list)}
-    if(city){
+    if(city&&onTaiwan(city)){
+      add("h3",t("台湾本岛历史分期","Taiwan Island timeline"));
+      add("small",t("按现代坐标定位，岛内分期不代表该城市当时的归属。","Modern location. Island phases do not establish who governed this city."));
+      islandTimeline();
+    }else if(city){
       add("h3",t("历年地图中的归属","Territory by snapshot"));
       add("small",t("按现代城市坐标取样，年份为地图资料年。","Sampled at modern coordinates. Dates refer to maps."));
-      for (const [i,n] of [...city[4]].reverse()){
-        if(!n)continue;
-        const name=atlas.names[n];
-        action(when(atlas.years[i])+" · "+translate(name,lang()),()=>{
-          jump(atlas.years[i]);move(city[0],city[1],5);
+      const key=coordinates(city);
+      const early=zhouCities?.[key],imperial=imperialCities?.[key],mq=mqCities?.[key],mg=mgCities?.[key];
+      const records=city[4].map(([i,n])=>[atlas.years[i],atlas.names[n]])
+        .filter(([y,name])=>name&&name!=="Baiyue"&&!(early&&y>=-770&&y<-215)&&!replacesCityRecord(y,name,y>=1912?mg:y>=1407?mq:imperial));
+      records.push(...early||[],...imperial||[],...mq||[],...mg||[]);
+      for(const [y,name] of records.sort((a,b)=>b[0]-a[0])){
+        if(!name)continue;
+        action(when(y)+" · "+translate(name,lang()),()=>{
+          jump(y);move(city[0],city[1],chinaAt(y)?10:5);
           show("region",name);
         });
       }
@@ -197,21 +224,127 @@ export function createInspector({t,lang,all,year,visit,move,jump,mapSources}){
     sources(profile?.sources || []);
     action(t("当前地图来源","Current map sources"),mapSources);
   }
+  function islandTimeline(){
+    const active=taiwanAt(selectedDate());
+    for(const p of phases){
+      const button=action(when(p.start)+" · "+p.title[lang()],()=>{
+        jump(p.start);
+        show("region",p.name);
+      });
+      if(p===active)button.setAttribute("aria-current","true");
+    }
+  }
   function regionView(name){
+    if(taiwanNames.has(name)){
+      const p=taiwanAt(selectedDate());
+      name=taiwanSelection(p,name);
+      kind.textContent=t("台湾本岛","Taiwan Island")+" · "+displayDate(selectedDate(),lang());
+      title.textContent=lang()?name:taiwanNames.get(name);
+      add("h3",when(p.start)+" · "+p.title[lang()]);
+      add("p",p.note[lang()]);
+      add("small",taiwanNote[lang()]);
+      sources(taiwanSources(p));
+      add("h3",t("本岛分期","Island timeline"));
+      islandTimeline();
+      return;
+    }
+    if(name==="Baiyue"){
+      kind.textContent=t("族群分布","Peoples and cultures");
+      title.textContent=t("百越诸部","Baiyue peoples");
+      add("p",baiyueNote[lang()]);
+      sources(baiyueSources);
+      action(t("当前地图来源","Current map sources"),mapSources);
+      return;
+    }
+    const local=chinaAt(year());
+    const hasCuratedMq=local?.year>=1407&&(Object.hasOwn(profiles.polities,name)||Object.keys(profiles.polities).some(k=>profiles.polities[k].aliases?.includes(name)));
+    if(local?.states.includes(name)&&!hasCuratedMq){
+      kind.textContent=(local.source?t("区域分期","Regional phase"):t("列国疆域","Regional map"))+" · "+when(local.year);
+      title.textContent=lang()?name:chinaName(name);
+      add("p",lang()?chinaName(name):name);
+      add("h3",t("本期变化","This phase"));
+      add("p",local.name[lang()]);
+      if(local.source){
+        const role=local.roles[name];
+        add("small",when(local.year)+" – "+when(local.end)+" · "+({
+          protectorate:t("都护与间接管辖","Protectorate or indirect rule"),
+          neighbor:t("周边地区","Neighboring region"),
+          rival:t("地方势力或并立政权","Regional or rival power")
+        }[role]||t("主要政权或势力","Principal power")));
+      }
+      const reg=chinaRegional?.[name];
+      if(reg){
+        add("h3",reg.span.map(whenSpan).join(" – "));
+        add("p",reg.note[lang()]);
+        if(reg.sources?.length)sources(reg.sources);
+      }
+      add("small",chinaNote(local)[lang()]);
+      action(t("全部分期与资料","All phases and sources"),mapSources);
+      add("h3",t("该区域出现的分期","Maps showing this territory"));
+      const sample=add("div","");
+      sample.className="samples";
+      for(const s of chinaStages.filter(s=>s.states.includes(name))){
+        const btn=action(when(s.year),()=>jump(s.year),sample);
+        btn.title=s.name[lang()];
+      }
+      return;
+    }
     if(!Object.hasOwn(atlas.snapshots,name))return close();
-    const key=Object.keys(profiles.polities).find(k=>k===name||profiles.polities[k].aliases.includes(name));
-    const profile=profiles.polities[key];
-    const matches=value=>value===name || Boolean(profile && (value===key || profile.aliases.includes(value)));
-    const snapshot=nearest(year());
+    const key=Object.hasOwn(profiles.polities,name)
+      ?name
+      :Object.keys(profiles.polities).find(k=>profiles.polities[k].aliases?.includes(name));
+    const profile=key?profiles.polities[key]:null;
+    const matches=value=>value===name || Boolean(profile && (value===key || profile.aliases?.includes(value)));
+    const earlyOutline=earlyChinaOutline(year());
+    const snapshot=["Xia","Shang Dynasty","Western Zhou"].includes(name)&&Number.isInteger(earlyOutline)
+      ? earlyOutline : nearest(year());
     kind.textContent=t("疆域档案","Territory")+" · "+when(snapshot);
-    title.textContent=translate(key||name,lang());
-    const alternate=translate(key||name,1-lang());
+    title.textContent=translate(name,lang());
+    const alternate=translate(name,1-lang());
     if(alternate!==title.textContent)add("p",alternate);
+    if(profile && key!==name){
+      const lineage=translate(key,lang());
+      if(lineage!==title.textContent){
+        const line=add("p",t("所属谱系 · ","Lineage · ")+lineage);
+        line.className="lineageNote";
+      }
+    }
+    const selfYears=atlas.snapshots[name] || [];
+    const metaYear=selfYears.includes(snapshot)?snapshot:selfYears.at(-1);
+    const [owner,style]=(metaYear!==undefined && atlas.meta?.[name]?.[String(metaYear)]) || [name,""];
+    const scopeText=style==="approximate"
+      ?t("概略范围（手绘/示意）","Generalized area (schematic)")
+      :style==="administration"
+        ?t("行政管辖示意","Administrative scope (schematic)")
+        :style==="culture"
+          ?t("考古文化分布示意（非政权疆界）","Archaeological culture extent (non-polity)")
+          :style==="peoples"
+            ?t("人类活动／族群分布示意（非政权疆界）","Human activity / peoples extent (non-polity)")
+            :t("实控范围","De facto control");
+    const spanText=selfYears.length>1
+      ?t(`${when(selfYears[0])} – ${when(selfYears.at(-1))}（共 ${selfYears.length} 幅快照）`,`${when(selfYears[0])} – ${when(selfYears.at(-1))} (${selfYears.length} snapshots)`)
+      :selfYears.length===1
+        ?when(selfYears[0])
+        :t("未记录","Unrecorded");
     if(profile){
-      add("h3",profile.span.map(when).join(" – "));
+      add("h3",profile.span.map(whenSpan).join(" – "));
       add("p",profile.note[lang()]);
     }
-    const mappedYears=new Set([name,key,...(profile?.aliases || [])].flatMap(label=>atlas.snapshots[label] || []));
+    if(local?.states.includes(name)&&hasCuratedMq){
+      add("h3",t("本期分期 · ","Phase · ")+when(local.year));
+      add("p",local.name[lang()]);
+    }
+    const metaBox=document.createElement("div");
+    metaBox.className="metaList";
+    add("p",t("归属：","Attribution: ")+translate(owner,lang()),metaBox);
+    add("small",t("“归属”表示地图分类或管辖/宗主关系，不等同于现代主权认定。","Attribution reflects map grouping or administrative/suzerain ties, not modern sovereignty."),metaBox);
+    add("p",t("范围性质：","Scope: ")+scopeText,metaBox);
+    add("p",t("出现年份：","Map appearances: ")+spanText,metaBox);
+    body.append(metaBox);
+    if(!profile){
+      add("p",t("暂无人工政权详档；以上归属、范围性质与出现年份均来自当前快照可核验元数据。","No curated polity profile yet; attribution, scope, and map records above come directly from verified snapshot metadata."));
+    }
+    const mappedYears=new Set([name,key,...(profile?.aliases || [])].filter(Boolean).flatMap(label=>atlas.snapshots[label] || []));
     const indices=atlas.years.map((_,i)=>i).filter(i=>mappedYears.has(atlas.years[i]));
     const idx=atlas.years.indexOf(snapshot);
     const sample=indices.includes(idx)?idx:indices.at(-1);
@@ -232,13 +365,42 @@ export function createInspector({t,lang,all,year,visit,move,jump,mapSources}){
       dates.className="samples";
       for(const i of indices)action(when(atlas.years[i]),()=>jump(atlas.years[i]),dates);
     }
+    const snapSource=sourcesByYear.get(snapshot);
+    const langKey=lang()?"en":"zh";
+    const noteCopy=snapSource?.notes?.[langKey] || "";
+    const errataCopy=snapSource?.errata?.[langKey] || "";
+    if(noteCopy || errataCopy){
+      add("h3",t("本图说明","Snapshot notes"));
+      if(noteCopy){const p=add("p",noteCopy);p.className="errataNote"}
+      if(errataCopy && errataCopy!==noteCopy){const p=add("p",errataCopy);p.className="errataNote"}
+    }
     sources(profile?.sources || []);
     action(t("当前地图来源","Current map sources"),mapSources);
+  }
+  function earlySiteView(id,focus){
+    const site=earlyChinaSites.find(item=>item.id===id)??ancientWorldSites.find(item=>item.id===id);
+    if(!site)return close();
+    const kinds={
+      archaeology:t("考古遗址","Archaeological site"),
+      centre:t("重要都邑或政治中心","Urban or political centre"),
+      regional:t("封国都邑或遗址","Regional state centre or site")
+    };
+    kind.textContent=kinds[site.kind];
+    title.textContent=site.name[lang()];
+    add("h3",t("约 ","Approx. ")+site.span.map(when).join(" – "));
+    add("p",site.note[lang()]);
+    add("small",t("点位和显示年代均为近似值。遗址点用于定位考古活动。","The point and display dates are approximate. The marker locates archaeological activity."));
+    sources(site.sources);
+    if(focus)move(...site.coords,9);
   }
   async function show(type,id,tab=0,focus=false){
     const stamp=++renderId;
     selection={type,id,tab};
     panel.hidden=false;
+    const save=document.getElementById("save");
+    if(type==="event"&&id===document.querySelector(".eventLink.on")?.dataset.id)
+      fold.before(save);
+    else document.querySelector("article .actions").append(save);
     panel.classList.remove("compact");
     document.body.classList.add("inspecting");
     fold.setAttribute("aria-expanded","true");
@@ -246,10 +408,25 @@ export function createInspector({t,lang,all,year,visit,move,jump,mapSources}){
     document.getElementById("closeProfile").title=t("关闭","Close");
     body.replaceChildren();
     tabs.replaceChildren();
+    if(type==="earlySite"){
+      earlySiteView(id,focus);
+      body.scrollTop=0;
+      return;
+    }
     title.textContent=t("读取档案…","Loading…");
     kind.textContent="";
     try{
-      await Promise.all([loadProfiles(),ensureMeta()]);
+      const [lon,lat]=type==="city"?id.split(",").map(Number):[];
+      const local=lon>=99&&lon<=127&&lat>=22&&lat<=44;
+      await Promise.all([loadProfiles(),ensureMeta(),local&&!zhouCities&&
+        fetch("maps/zhou/cities.json").then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(data=>zhouCities=data),
+        lon>=58&&lon<=143&&lat>=10&&lat<=58&&!imperialCities&&
+        fetch("maps/qin-tang/cities.json").then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(data=>imperialCities=data),
+        lon>=58&&lon<=146&&lat>=10&&lat<=58&&!mqCities&&
+        fetch("maps/ming-qing/cities.json").then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(data=>mqCities=data),
+        lon>=58&&lon<=146&&lat>=10&&lat<=58&&!mgCities&&
+        fetch("maps/minguo/cities.json").then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(data=>mgCities=data)
+      ]);
     }catch{
       request=null;
       if(stamp===renderId)action(t("重新读取","Retry"),()=>show(type,id,tab,focus));

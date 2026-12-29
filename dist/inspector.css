@@ -29,6 +29,7 @@
   padding:16px 22px 20px;
   overflow-wrap:anywhere;
   backdrop-filter:blur(14px);
+  box-shadow:0 4px 14px #02081244;
 }
 .inspecting article,.inspecting #caravan,.inspecting #mapKey{display:none}
 .profileHead{display:flex;align-items:center;gap:8px}
@@ -44,6 +45,11 @@
 #profileBody p{margin:12px 0;line-height:1.78}
 #profileBody h3{margin:18px 0 6px;font:600 16px/1.55 var(--serif);color:var(--gold)}
 #profileBody small{display:block;color:#aabbd0;margin-bottom:12px}
+#profileBody .lineageNote{font-size:13px;color:#b8c8dc;margin:-6px 0 10px}
+.metaList{margin:12px 0;padding:10px 12px;border:1px solid #b8cfee29;border-radius:8px;background:#0d1f3566}
+#profileBody .metaList p{margin:4px 0;font-size:14px;line-height:1.55}
+#profileBody .metaList small{margin:2px 0 8px;font-size:12px;line-height:1.45;color:#93a9c2}
+#profileBody .errataNote{font-size:13px;line-height:1.65;color:#c2d0e0;margin:6px 0}
 #profileBody button,#profileBody a{display:block;width:100%;text-align:left;white-space:normal;padding:10px 5px;border-bottom:1px solid #b8cfee1f;font-size:15px}
 #profileBody a{color:#a6d3f1;text-underline-offset:4px}
 #profileBody button:hover{background:#eac57c12}
@@ -95,6 +101,16 @@ h1{overflow-wrap:anywhere}
 @media(max-height:560px) and (orientation:landscape){#dateTools{right:210px}}
 body:has(#history.active):not(.inspecting) #shade{
   background:linear-gradient(#030810a8,transparent 18%,transparent 80%,#0308109c);
+}
+body.eventDetail:not(.inspecting) #shade{display:none}
+body.inspecting #shade{
+  background:linear-gradient(90deg,#030810a8 var(--panel),transparent calc(var(--panel) + clamp(32px,5vw,80px))),
+    linear-gradient(#03081080,transparent 10%,transparent 92%,#03081073);
+}
+@media(max-width:800px),(max-height:560px){
+  body.inspecting #shade{
+    background:linear-gradient(#03081080,transparent 10%,transparent 92%,#03081073);
+  }
 }
 body.view-2d header{background:linear-gradient(#030810e8,#030810a1)}
 @media(max-width:480px){

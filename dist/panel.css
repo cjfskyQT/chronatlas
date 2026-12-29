@@ -9,7 +9,12 @@ body.folded{--panel:0px}
 .filterLine{gap:15px;margin:12px 0 9px;font-size:13px;color:#b8c6d5}
 #edit{margin-left:auto;color:var(--gold)}
 #filters,#results{overflow:auto;scrollbar-width:thin;scrollbar-color:#54647766 transparent}
-#filters{max-height:44%;flex-shrink:0;padding-bottom:6px}
+#toggleFilters{justify-content:space-between;gap:8px;min-height:32px;margin-top:8px;padding:3px 8px;border:1px solid var(--line);border-radius:6px;color:#d7e0e9;font-size:14px}
+#toggleFilters svg{width:16px;height:16px}
+#toggleFilters[aria-expanded="true"] svg{transform:rotate(180deg)}
+#filterControls{display:flex;flex-direction:column;max-height:48%;min-height:0}
+#filterControls .filterLine{flex:none}
+#filters{min-height:0;padding-bottom:6px}
 .filterRow{height:30px;gap:10px;font-size:14px;color:#d7e0e9;cursor:pointer}
 .filterRow:hover,.eventLink:hover{color:#ffdaa0;background:#f9cf8610}
 .filterRow input{accent-color:var(--gold);width:15px;height:15px;margin:0;flex-shrink:0}
@@ -18,7 +23,7 @@ body.folded{--panel:0px}
 #find,.editForm input,.editForm textarea,.editForm select{background:#060e18;color:#e5ebf3;border:1px solid #b8cfee3b;border-radius:6px;padding:8px 10px;font:14px/1.5 inherit;min-width:0}
 #find{margin:12px 0 7px;font-size:14px;width:100%}
 #count{font-size:13px;color:#92a2b6;margin:3px 0 8px}
-#results{flex:1;margin:0 -6px;padding:0 4px 14px}
+#results{flex:1;min-height:0;margin:0 -6px;padding:0 4px 14px}
 .eventLink{color:#e0e5ed;display:block;width:100%;overflow:hidden;text-overflow:ellipsis;font-size:14px;padding:8px 10px;text-align:left;border-radius:5px}
 .eventLink small{display:block;color:#93a8bf;font-size:12px}
 .eventLink.on{background:#eac57c1c;box-shadow:inset 2px 0 var(--gold);color:#f8d697}
@@ -78,10 +83,14 @@ body.closeup #caravan{display:none}
  #cursor span{font-size:12px}
  body:not(.folded) h1,body:not(.folded) h1.long{font-size:32px}
 }
+@media(max-height:800px){
+ #filterControls{max-height:36%}
+ #results .eventLink{padding-block:5px}
+}
 @media(max-height:560px) and (orientation:landscape){
  article{width:43vw}
  #shade,body.touring #shade{background:linear-gradient(90deg,#050a15f7,transparent)}
  #catalog,#epoch{top:52px}
  aside{top:98px}
- #sidebar{width:300px}#filters{max-height:30%}
+ #sidebar{width:min(300px,88vw)}
 }

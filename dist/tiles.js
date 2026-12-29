@@ -1,8 +1,22 @@
+import {detail} from "./surface.js";
 import * as THREE from "./three.js";
 
 const RAD = Math.PI / 180;
 const MAX_CACHE = 256;
-const MAX_INFLIGHT = 20;
+const MAX_INFLIGHT = 10;
+// A visible working set larger than the cache causes repeated eviction and refetch.
+// Merge siblings into parent tiles, reserving room for the prior view.
+export function fitTiles(needed,z){
+  while(needed.size>MAX_CACHE*0.625 && z>3){
+    const parents=new Map();
+    for(const tile of needed.values()){
+      const x=tile.x>>1,y=tile.y>>1,id=x+","+y;
+      if(!parents.has(id)||parents.get(id).dist>tile.dist)parents.set(id,{x,y,dist:tile.dist});
+    }
+    needed=parents;z--;
+  }
+  return {needed,z};
+}
 const MERC_LIMIT = 85.051128;
 
 const mercY = deg => Math.asinh(Math.tan(THREE.MathUtils.clamp(deg, -MERC_LIMIT, MERC_LIMIT) * RAD));
@@ -34,21 +48,17 @@ const FRAG = `
   uniform float opacity;
   uniform float grid;
   uniform float isRelief;
+  ${detail}
   void main() {
-    vec3 base = texture2D(map, vUv).rgb;
+
     vec3 n = normalize(vNormal);
     vec3 sun = normalize(vec3(-0.48, 0.65, 0.77));
     float light = max(dot(n, sun), 0.0);
-    vec3 color = isRelief > 0.5
-      ? mix(base, base * vec3(0.95, 0.89, 0.76), 0.45) * (0.48 + 0.62 * light)
-      : base * (0.42 + 0.68 * light);
-    color += vec3(0.004, 0.018, 0.036);
+    vec3 color = tileColor(vGrid,light);
     vec2 g = abs(fract(vGrid - 0.5) - 0.5) / max(fwidth(vGrid), vec2(0.0001));
     color += grid * 0.13 * vec3(0.7, 0.85, 1.0) * (1.0 - min(min(g.x, g.y), 1.0));
     float rim = 1.0 - max(n.z, 0.0);
-    color = mix(color, vec3(0.13, 0.37, 0.68), 0.29 * pow(rim, 2.2));
-    color += vec3(0.27, 0.60, 0.96) * pow(rim, 5.0) * (0.64 + 0.5 * light);
-    color += vec3(0.45, 0.73, 0.94) * pow(rim, 16.0) * 0.62;
+    color = atmosphere(color,rim,light);
     gl_FragColor = vec4(color, opacity);
   }
 `;
@@ -67,18 +77,16 @@ const FLAT_FRAG = `
   uniform float opacity;
   uniform float grid;
   uniform float isRelief;
+  ${detail}
   uniform vec4 tileBounds; // lon0Deg, lon1Deg, mercYBottom, mercYTop
   void main() {
-    vec3 base = texture2D(map, vUv).rgb;
-    vec3 color = isRelief > 0.5
-      ? mix(base, base * vec3(0.95, 0.89, 0.76), 0.42) * 0.96
-      : base * 0.96;
-    color += vec3(0.004, 0.016, 0.032);
-    if (grid > 0.5) {
-      float lonDeg = mix(tileBounds.x, tileBounds.y, vUv.x);
+
+    float lonDeg = mix(tileBounds.x, tileBounds.y, vUv.x);
       float mY = mix(tileBounds.z, tileBounds.w, vUv.y);
       float latDeg = degrees(2.0 * atan(exp(mY)) - 1.57079632679);
       vec2 coords = vec2(lonDeg / 15.0, latDeg / 15.0);
+    vec3 color = tileColor(coords,.82);
+    if (grid > 0.5) {
       vec2 g = abs(fract(coords - 0.5) - 0.5) / max(fwidth(coords), vec2(0.0001));
       color += 0.13 * vec3(0.7, 0.85, 1.0) * (1.0 - min(min(g.x, g.y), 1.0));
     }
@@ -163,7 +171,7 @@ function lonLatToTile(lonDeg, latDeg, z) {
   return [tx, ty];
 }
 
-export function createTileLayer(world, getMaxAnisotropy, onTileLoaded, flatParent = null) {
+export function createTileLayer(world, getMaxAnisotropy, onTileLoaded, flatParent, earthMap, heightMap) {
   const group = new THREE.Group();
   world.add(group);
 
@@ -172,6 +180,17 @@ export function createTileLayer(world, getMaxAnisotropy, onTileLoaded, flatParen
   const unitPlane = flatGroup ? new THREE.PlaneGeometry(1, 1) : null;
 
   const cache = new Map();
+  const retryAfter = new Map();
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  let fadePending=false;
+  function opacity(entry, fade){
+    const progress = reduceMotion.matches ? 1 : Math.min(1,(performance.now()-entry.loadedAt)/320);
+    if(progress<1&&!fadePending){
+      fadePending=true;
+      requestAnimationFrame(()=>{fadePending=false;onTileLoaded()});
+    }
+    return fade*progress*progress*(3-2*progress);
+  }
   const inflight = new Map();
   const queue = [];
   let stamp = 0;
@@ -186,7 +205,7 @@ export function createTileLayer(world, getMaxAnisotropy, onTileLoaded, flatParen
     const mat = new THREE.ShaderMaterial({
       uniforms: {
         map: { value: entry.texture },
-        opacity: { value: 1 },
+        earthMap: {value:earthMap}, heightMap: {value:heightMap}, opacity: { value: 1 },
         grid: { value: 0 },
         isRelief: { value: entry.style === "relief" ? 1 : 0 },
         tileBounds: { value: new THREE.Vector4(lon0, lon1, myBot, myTop) }
@@ -276,9 +295,10 @@ export function createTileLayer(world, getMaxAnisotropy, onTileLoaded, flatParen
           });
         })
         .then(img => {
+          if(inflight.get(job.key)!==record)return;
           inflight.delete(job.key);
           const tex = new THREE.Texture(img);
-          tex.colorSpace = THREE.SRGBColorSpace;
+          tex.colorSpace = THREE.NoColorSpace;
           tex.wrapS = THREE.ClampToEdgeWrapping;
           tex.wrapT = THREE.ClampToEdgeWrapping;
           tex.minFilter = THREE.LinearMipmapLinearFilter;
@@ -290,7 +310,7 @@ export function createTileLayer(world, getMaxAnisotropy, onTileLoaded, flatParen
           const mat = new THREE.ShaderMaterial({
             uniforms: {
               map: { value: tex },
-              opacity: { value: 1 },
+              earthMap: {value:earthMap}, heightMap: {value:heightMap}, opacity: { value: 1 },
               grid: { value: 0 },
               isRelief: { value: job.style === "relief" ? 1 : 0 }
             },
@@ -306,6 +326,7 @@ export function createTileLayer(world, getMaxAnisotropy, onTileLoaded, flatParen
           mesh.renderOrder = job.z;
           mesh.visible = false;
           group.add(mesh);
+          retryAfter.delete(job.key);
           cache.set(job.key, {
             key: job.key,
             style: job.style,
@@ -315,14 +336,21 @@ export function createTileLayer(world, getMaxAnisotropy, onTileLoaded, flatParen
             texture: tex,
             mesh,
             flatMesh: null,
-            lastUsed: stamp
+            loadedAt: performance.now(), lastUsed: stamp
           });
           evictIfNeeded();
           onTileLoaded();
           pumpQueue();
         })
         .catch(() => {
-          inflight.delete(job.key);
+          if(inflight.get(job.key)===record){
+            inflight.delete(job.key);
+            const attempts=(retryAfter.get(job.key)?.attempts||0)+1;
+            const delay=attempts===1?1200:attempts===2?5000:60000;
+            retryAfter.set(job.key,{attempts,until:performance.now()+delay});
+            if(attempts<3)setTimeout(onTileLoaded,delay+20);
+            if(retryAfter.size>512)retryAfter.delete(retryAfter.keys().next().value);
+          }
           pumpQueue();
         });
     }
@@ -335,6 +363,7 @@ export function createTileLayer(world, getMaxAnisotropy, onTileLoaded, flatParen
       existing.lastUsed = stamp;
       return existing;
     }
+    if (retryAfter.get(key)?.until>performance.now()) return null;
     if (!inflight.has(key) && !queue.some(q => q.key === key)) {
       queue.push({ key, style, z, x, y, priority });
     }
@@ -348,39 +377,42 @@ export function createTileLayer(world, getMaxAnisotropy, onTileLoaded, flatParen
     }
   }
 
-  function pruneInflightAndQueue(style, targetZ) {
+  function pruneInflightAndQueue(style, targetZ, needed) {
+    // A flight can cross hundreds of tiles without changing the zoom level.
+    const visible = job => job.style===style && job.z===targetZ && needed.has(job.x+","+job.y);
     for (const [k, rec] of inflight) {
-      if (rec.style !== style || rec.z > targetZ || rec.z < targetZ - 1) {
+      if (!visible(rec)) {
         rec.controller.abort();
         inflight.delete(k);
       }
     }
     for (let i = queue.length - 1; i >= 0; i--) {
-      if (queue[i].style !== style || queue[i].z !== targetZ) queue.splice(i, 1);
+      if (!visible(queue[i])) queue.splice(i, 1);
     }
   }
 
-  function update({ zoom, lon, lat, radius, cx, cy, w, h, invQuat, enabled, relief, grid }) {
+  function update({ zoom, lon, lat, radius, cx, cy, w, h, invQuat, enabled, relief, grid, fadeAfter = 0 }) {
     stamp++;
     hideAll();
     if (flatGroup) flatGroup.visible = false;
     if (!enabled || zoom < 1.65) {
       group.visible = false;
-      queue.length = 0;
+      pruneInflightAndQueue(null,0,new Map());
       return;
     }
 
     const style = relief ? "relief" : "imagery";
-    const fade = THREE.MathUtils.clamp((zoom - 1.65) / 0.75, 0, 1);
+    const fadeStart = Math.max(1.65, fadeAfter);
+    const fade = THREE.MathUtils.clamp((zoom - fadeStart) / (3.2 - fadeStart), 0, 1);
     const cosLat = Math.max(0.25, Math.cos(lat * RAD));
-    const targetZ = THREE.MathUtils.clamp(
+    let targetZ = THREE.MathUtils.clamp(
       Math.round(Math.log2((2 * Math.PI * radius * zoom * cosLat) / 256) + 0.4),
       3,
       10
     );
     const n = 1 << targetZ;
 
-    const needed = new Map();
+    let needed = new Map();
     const cols = Math.min(28, Math.max(9, Math.ceil(w / 64) + 1));
     const rows = Math.min(20, Math.max(7, Math.ceil(h / 64) + 1));
     const vec = new THREE.Vector3();
@@ -424,7 +456,8 @@ export function createTileLayer(world, getMaxAnisotropy, onTileLoaded, flatParen
       }
     }
 
-    pruneInflightAndQueue(style, targetZ);
+    ({needed,z:targetZ}=fitTiles(needed,targetZ));
+    pruneInflightAndQueue(style, targetZ, needed);
 
     group.visible = true;
     const tiles = [...needed.values()].sort((a, b) => a.dist - b.dist);
@@ -432,7 +465,7 @@ export function createTileLayer(world, getMaxAnisotropy, onTileLoaded, flatParen
       const loaded = requestTile(style, targetZ, t.x, t.y, t.dist);
       if (loaded) {
         loaded.mesh.visible = true;
-        loaded.mesh.material.uniforms.opacity.value = fade;
+        loaded.mesh.material.uniforms.opacity.value = opacity(loaded,fade);
         loaded.mesh.material.uniforms.grid.value = grid;
       } else {
         for (let pz = targetZ - 1; pz >= 3; pz--) {
@@ -469,23 +502,24 @@ export function createTileLayer(world, getMaxAnisotropy, onTileLoaded, flatParen
     mesh.position.set(screenX, h - screenY, 0.1 + entry.z * 0.05);
     mesh.scale.set(tileW + 0.6, tileH + 0.6, 1);
     mesh.visible = true;
-    mesh.material.uniforms.opacity.value = fade;
+    mesh.material.uniforms.opacity.value = opacity(entry,fade);
     mesh.material.uniforms.grid.value = grid;
   }
 
-  function update2D({ zoom, lon, lat, scale2D, cx, cy, w, h, enabled, relief, grid }) {
+  function update2D({ zoom, lon, lat, scale2D, cx, cy, w, h, enabled, relief, grid, fadeAfter = 0 }) {
     stamp++;
     hideAll();
     group.visible = false;
     if (!flatGroup || !enabled || zoom < 1.35) {
       if (flatGroup) flatGroup.visible = false;
-      queue.length = 0;
+      pruneInflightAndQueue(null,0,new Map());
       return;
     }
 
     const style = relief ? "relief" : "imagery";
-    const fade = THREE.MathUtils.clamp((zoom - 1.35) / 0.55, 0, 1);
-    const targetZ = THREE.MathUtils.clamp(
+    const fadeStart = Math.max(1.35, fadeAfter);
+    const fade = THREE.MathUtils.clamp((zoom - fadeStart) / (2.75 - fadeStart), 0, 1);
+    let targetZ = THREE.MathUtils.clamp(
       Math.round(Math.log2((2 * Math.PI * scale2D) / 256) + 0.35),
       3,
       10
@@ -504,7 +538,7 @@ export function createTileLayer(world, getMaxAnisotropy, onTileLoaded, flatParen
     const txStart = Math.floor(((lonLeft + 180) / 360) * n);
     const txEnd = Math.floor(((lonRight + 180) / 360) * n);
 
-    const needed = new Map();
+    let needed = new Map();
     const maxCols = Math.min(n, txEnd - txStart + 1);
     for (let ty = tyMin; ty <= tyMax; ty++) {
       const myC = Math.PI * (1 - 2 * (ty + 0.5) / n);
@@ -521,7 +555,8 @@ export function createTileLayer(world, getMaxAnisotropy, onTileLoaded, flatParen
       }
     }
 
-    pruneInflightAndQueue(style, targetZ);
+    ({needed,z:targetZ}=fitTiles(needed,targetZ));
+    pruneInflightAndQueue(style, targetZ, needed);
 
     flatGroup.visible = true;
     const tiles = [...needed.values()].sort((a, b) => a.dist - b.dist);

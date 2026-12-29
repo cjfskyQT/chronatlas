@@ -3,12 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="atlas-version" content="M7">
   <title>时境 · Atlas of Time</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="panel.css">
   <link rel="stylesheet" href="inspector.css">
   <link rel="icon" href="data:,">
-  <link rel="preload" href="earth.jpg" as="image">
+  <link rel="preload" href="earth.jpg" as="image" crossorigin>
+  <link rel="preload" href="relief.webp" as="image" crossorigin>
+  <link rel="preload" href="data/index.json" as="fetch" crossorigin>
+  <link rel="preload" href="data/tours.json" as="fetch" crossorigin>
+  <link rel="preload" href="data/polity_i18n.json" as="fetch" crossorigin>
+  <link rel="preload" href="data/polities.json" as="fetch" crossorigin>
+  <link rel="stylesheet" href="m7.css">
 </head>
 <body>
   <canvas id="stars" aria-hidden="true"></canvas>
@@ -20,7 +27,7 @@
       <div id="places"></div>
     </div>
     <div id="shade"></div>
-    <img id="caravan" src="caravan.png" alt="">
+    <img id="caravan" src="caravan.webp" alt="" decoding="async" fetchpriority="low">
     <article>
       <div class="era"><i></i><span id="era"></span></div>
       <h1></h1>
@@ -30,6 +37,7 @@
         <button id="detail"></button>
         <button id="save" class="round" data-icon="bookmark"></button>
       </div>
+      <button id="cinema" hidden></button>
       <section id="progress" hidden>
         <div><strong></strong><button id="stop" data-icon="close"></button></div>
         <p id="subtitle"></p>
@@ -69,8 +77,13 @@
   </header>
   <section id="sidebar">
     <div class="panelTitle"><strong id="panelLabel"></strong><button id="fold"></button></div>
-    <div class="filterLine"><button id="all"></button><button id="none"></button><button id="edit"></button></div>
-    <div id="filters"></div>
+    <button id="toggleFilters" type="button" aria-expanded="true" aria-controls="filterControls">
+      <span></span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div id="filterControls">
+      <div class="filterLine"><button id="all"></button><button id="none"></button><button id="edit"></button></div>
+      <div id="filters"></div>
+    </div>
     <input type="search" id="find" autocomplete="off">
     <div id="count"></div>
     <div id="results"></div>
@@ -95,9 +108,10 @@
       <div id="rail"></div>
       <div id="years"></div>
       <div id="cursor"><span></span><i></i></div>
-      <input type="range" min="-3000" max="2000" step="1" id="year">
+      <input type="range" min="-3000" max="2025" step="1" id="year">
     </div>
-    <button id="speed">1×</button>
+    <div id="timeScale"><button id="wider">−</button><button id="spanYears"></button><button id="closer">+</button></div>
+      <button id="speed">1×</button>
     <button id="info" data-icon="info"></button>
   </footer>
   <dialog>
