@@ -1,0 +1,19 @@
+{
+  "year": -1250,
+  "base": -1500,
+  "operations": [],
+  "references": [
+    "UNESCO World Heritage Centre — Hattusha (377): https://whc.unesco.org/en/list/377/",
+    "UNESCO World Heritage Centre — Mycenae and Tiryns (941): https://whc.unesco.org/en/list/941/",
+    "UNESCO World Heritage Centre — Chavin Archaeological Site (330): https://whc.unesco.org/en/list/330/",
+    "OpenStax World History Vol. 1 — Ancient Near East: https://openstax.org/books/world-history-volume-1/pages/3-2-mesopotamia"
+  ],
+  "errata": {
+    "zh": "勘误（2026-12-21 追加，考古 10 节点补齐）：前 1250 年系晚青铜时代鼎盛期，本图复用前 1500 年底图几何以避免误跳至前 1000 年（西周尚未建立、赫梯帝国尚未解体）。哈图沙（-1650 至 -1200）、迈锡尼与梯林斯（-1600 至 -1100）、波弗蒂波因特（-1700 至 -1100）及查文遗址早期（-1500 至 -300）均在独立遗址层对应显示；奥尔梅克处于圣洛伦索兴盛期（约前 1400–前 900），多拉维拉主要城市期已于约前 1500 年退出。",
+    "en": "Erratum (added 2026-12-21, Archaeology 10-node gap snapshots): 1250 BCE represents the Late Bronze Age peak; inherits 1500 BCE geometry so Western Zhou, Syro-Hittite states, and Early Iron Age Greece do not appear prematurely. Hattusha (-1650 to -1200), Mycenae/Tiryns (-1600 to -1100), Poverty Point (-1700 to -1100), and early Chavin (-1500 to -300) are shown on the site layer; Olmec centers on San Lorenzo; Dholavira's main window has exited."
+  },
+  "notes": {
+    "zh": "补齐全球考古 10 节点缺口快照前 1250 年（基于前 1500 年底图）：消除原最近邻误跳至前 1000 年导致提前出现西周、新赫梯与早铁器希腊的问题；保留商代晚商殷墟阶段、赫梯帝国鼎盛、迈锡尼与梯林斯宫殿期、中亚述、埃及新王国（拉美西斯二世）及波弗蒂波因特活跃期。",
+    "en": "Fills the 1250 BCE archaeology 10-node gap snapshot (base 1500 BCE), preventing nearest-neighbor jumps to 1000 BCE that prematurely showed Western Zhou, Syro-Hittite states, and Early Iron Age Greece. Preserves late Shang (Yinxu phase), peak Hittite Empire, Mycenaean palaces, Middle Assyria, New Kingdom Egypt, and active Poverty Point earthworks."
+  }
+}

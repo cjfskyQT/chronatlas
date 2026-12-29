@@ -1,0 +1,19 @@
+{
+  "year": 1993,
+  "operations": [],
+  "references": [
+    "Office of the Historian — Countries: Czechoslovakia: https://history.state.gov/countries/czechoslovakia",
+    "Office of the Historian — Countries: Slovakia: https://history.state.gov/countries/slovakia",
+    "Office of the Historian — Countries: Eritrea: https://history.state.gov/countries/eritrea",
+    "Office of the Historian — Milestones: The Oslo Accords: https://history.state.gov/milestones/1993-2000/oslo"
+  ],
+  "errata": {
+    "zh": "勘误（2026-12-21 追加，欧洲二期二批）：新增 1993 年快照（基于 1994，自 1993-01-01 起分离捷克与斯洛伐克），配合前端按日规则实现厄立特里亚独立（1993-05-24）与《奥斯陆协议》签署日（1993-09-13）西岸/加沙行政状态切换。",
+    "en": "Erratum (added 2026-12-21, Europe Phase 2 Batch 2): Added 1993 snapshot (base 1994, Czech Republic and Slovakia separated from 1 Jan 1993), paired with handover.js rules for Eritrean independence (24 May 1993) and Oslo I status change (13 Sep 1993)."
+  },
+  "base": 1994,
+  "notes": {
+    "zh": "基于 1994 年底图新增欧洲第二阶段转折快照 1993 年：自 1993-01-01 起拆分捷克与斯洛伐克（天鹅绒分离），保留修复后的瑞士与南联盟/波黑，并配合前端按日规则实现厄立特里亚独立（1993-05-24）与《奥斯陆协议》签署切换（1993-09-13）。",
+    "en": "Europe Phase 2 transition snapshot for 1993 based on 1994: separates Czech Republic and Slovakia from 1 January 1993 (Velvet Divorce), retains fixed Switzerland and Balkan geometry, and pairs with handover.js for Eritrea's independence (24 May 1993) and Oslo I transition (13 September 1993)."
+  }
+}

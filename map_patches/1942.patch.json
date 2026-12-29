@@ -1,0 +1,69 @@
+{
+  "year": 1942,
+  "base": 1941,
+  "notes": {
+    "zh": "基于 1941 年底图新增二战逐年快照 1942 年（轴心国极盛）：11 月德意占领维希法国全境；太平洋战场马来亚、菲律宾、荷属东印度与法属印度支那进入日军占领或军事控制。",
+    "en": "WWII annual snapshot 1942 (base 1941, Axis peak): all metropolitan France under Axis occupation (Nov 1942); Malaya, Philippines, Dutch East Indies, and French Indo-China under Japanese occupation/control."
+  },
+  "operations": [
+    {
+      "op": "replace_geometry",
+      "match": [
+        "Northern France (German occupation)",
+        "Vichy France"
+      ],
+      "name": "France (German occupation)",
+      "owner": "Germany",
+      "style": "administration",
+      "_tag": "wwii-annual"
+    },
+    {
+      "op": "rename",
+      "match": [
+        "Malaya"
+      ],
+      "name": "Malaya (Japanese occupation)",
+      "owner": "Empire of Japan",
+      "style": "administration",
+      "_tag": "wwii-annual"
+    },
+    {
+      "op": "rename",
+      "match": [
+        "Philippines"
+      ],
+      "name": "Philippines (Japanese occupation)",
+      "owner": "Empire of Japan",
+      "style": "administration",
+      "_tag": "wwii-annual"
+    },
+    {
+      "op": "rename",
+      "match": [
+        "Dutch East Indies"
+      ],
+      "name": "Dutch East Indies (Japanese occupation)",
+      "owner": "Empire of Japan",
+      "style": "administration",
+      "_tag": "wwii-annual"
+    },
+    {
+      "op": "rename",
+      "match": [
+        "French Indo-China"
+      ],
+      "name": "French Indo-China (Japanese control)",
+      "owner": "Empire of Japan",
+      "style": "administration",
+      "_tag": "wwii-annual"
+    }
+  ],
+  "references": [
+    "U.S. Holocaust Memorial Museum — World War II in Europe: https://encyclopedia.ushmm.org/content/en/article/world-war-ii-in-europe",
+    "U.S. National Archives — World War II Records: https://www.archives.gov/research/military/ww2"
+  ],
+  "errata": {
+    "zh": "勘误（2026-12-21，二战逐年 1942）：法属印度支那在 1940–1945 年初形式上保留维希政权行政架构、实质受日军驻军控制；缅甸亦于 1942 年遭日军占领，但本底图 1938 尚未单独拆分缅甸与英属印度，故仅在说明注明。",
+    "en": "Erratum (2026-12-21, WWII annual 1942): French Indo-China retained nominal Vichy administration under Japanese military control until March 1945. Burma was also occupied by Japan in 1942, noted here because 1938 upstream does not split Burma out of India."
+  }
+}

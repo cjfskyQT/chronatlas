@@ -1,0 +1,262 @@
+{
+  "notes": {
+    "zh": "补入上游缺失的黎巴嫩北岸（贝鲁特—的黎波里）0.0151 平方度，按相邻要素并入 Fatimid Caliphate。本补丁只填补该处几何缺口，未改动其他疆域。几何取自 Natural Earth 10m admin-0（https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_0_countries.geojson，sha256 239eec57ac17f100a11e2536cffc56752c318b50ae765b0918ff7aab4ce8f255）。",
+    "en": "Fills the missing northern Lebanese coast (Beirut-Tripoli, 0.0151 deg2) into the adjacent feature(s) Fatimid Caliphate. This patch only closes that geometry gap and leaves all other territories unchanged. Geometry from Natural Earth 10m admin-0 (https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_0_countries.geojson, sha256 239eec57ac17f100a11e2536cffc56752c318b50ae765b0918ff7aab4ce8f255)."
+  },
+  "references": [
+    "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_0_countries.geojson",
+    "https://www.naturalearthdata.com/about/terms-of-use/",
+    "https://afe.easia.columbia.edu/timelines/china_timeline.htm",
+    "https://www.metmuseum.org/toah/ht/07/eac.html"
+  ],
+  "operations": [
+    {
+      "op": "replace_geometry",
+      "match": [
+        "Fatimid Caliphate"
+      ],
+      "name": "Fatimid Caliphate",
+      "owner": "Fatimid Caliphate",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                35.483246,
+                33.872463
+              ],
+              [
+                35.479991,
+                33.884263
+              ],
+              [
+                35.473806,
+                33.893866
+              ],
+              [
+                35.47047,
+                33.902086
+              ],
+              [
+                35.475841,
+                33.90998
+              ],
+              [
+                35.486583,
+                33.912991
+              ],
+              [
+                35.499766,
+                33.9112
+              ],
+              [
+                35.509251,
+                33.90777
+              ],
+              [
+                35.491851,
+                33.830825
+              ],
+              [
+                35.479174,
+                33.813163
+              ],
+              [
+                35.481293,
+                33.823676
+              ],
+              [
+                35.483002,
+                33.86518
+              ],
+              [
+                35.483246,
+                33.872463
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                35.665212,
+                34.311347
+              ],
+              [
+                35.688731,
+                34.328315
+              ],
+              [
+                35.705821,
+                34.316596
+              ],
+              [
+                35.722179,
+                34.33747
+              ],
+              [
+                35.737315,
+                34.369208
+              ],
+              [
+                35.750743,
+                34.389797
+              ],
+              [
+                35.806163,
+                34.414984
+              ],
+              [
+                35.823578,
+                34.434516
+              ],
+              [
+                35.805431,
+                34.458686
+              ],
+              [
+                35.805431,
+                34.464911
+              ],
+              [
+                35.823985,
+                34.460842
+              ],
+              [
+                35.859247,
+                34.468455
+              ],
+              [
+                35.873065,
+                34.422287
+              ],
+              [
+                35.821006,
+                34.343776
+              ],
+              [
+                35.716208,
+                34.31237
+              ],
+              [
+                35.648051,
+                34.240682
+              ],
+              [
+                35.648285,
+                34.253607
+              ],
+              [
+                35.653005,
+                34.284857
+              ],
+              [
+                35.665212,
+                34.311347
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "op": "partition",
+      "match": [
+        "Xixia"
+      ],
+      "name": "Qocho Uyghurs",
+      "owner": "Qocho Uyghurs",
+      "style": "approximate",
+      "clip": [
+        [
+          84.5,
+          38.0
+        ],
+        [
+          93.0,
+          38.0
+        ],
+        [
+          93.0,
+          42.5
+        ],
+        [
+          84.5,
+          42.5
+        ]
+      ]
+    },
+    {
+      "op": "partition",
+      "match": [
+        "Xixia"
+      ],
+      "name": "Hexi Uyghurs",
+      "owner": "Hexi Uyghurs",
+      "style": "approximate",
+      "clip": [
+        [
+          93.0,
+          37.5
+        ],
+        [
+          105.0,
+          37.5
+        ],
+        [
+          105.0,
+          42.5
+        ],
+        [
+          93.0,
+          42.5
+        ]
+      ]
+    },
+    {
+      "op": "partition",
+      "match": [
+        "Xixia"
+      ],
+      "name": "Dingnan (Dangxiang)",
+      "owner": "Dingnan (Dangxiang)",
+      "style": "approximate",
+      "clip": [
+        [
+          105.0,
+          36.5
+        ],
+        [
+          111.5,
+          36.5
+        ],
+        [
+          111.5,
+          42.5
+        ],
+        [
+          105.0,
+          42.5
+        ]
+      ]
+    },
+    {
+      "op": "remove",
+      "match": [
+        "Xixia"
+      ]
+    },
+    {
+      "op": "rename",
+      "match": [
+        "Nan Chao"
+      ],
+      "name": "Dali Kingdom",
+      "owner": "Dali Kingdom"
+    }
+  ],
+  "errata": {
+    "zh": "勘误（2026-12-15 追加，中国区域）：上游把西夏画成横跨 85.1°E–110.5°E 的整条（面积 78.6 平方度），且 1000 年西夏尚未建国（1038 年）。本轮把 85–93°E 条带划为高昌回鹘、93–107.2°E 划为河西回鹘、107.2°E 以东为定难军（党项），移除 Xixia；另把 902 年已亡的 Nan Chao（南诏）改称 Dali Kingdom（大理国）。",
+    "en": "Erratum (added 2026-12-15, China region): upstream draws Xixia as a single band from 85.1E to 110.5E (78.6 deg2), and Xixia was not founded until 1038. The 85-93E strip is reassigned to Qocho Uyghurs, 93-107.2E to Hexi Uyghurs and east of 107.2E to Dingnan (Dangxiang), and 'Xixia' is removed. 'Nan Chao' (extinct in 902) is renamed 'Dali Kingdom'."
+  }
+}

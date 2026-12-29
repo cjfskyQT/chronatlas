@@ -1,0 +1,31 @@
+{
+  "base": 1840,
+  "notes": {
+    "zh": "1861 年意大利统一建国快照（3 月 17 日）：撒丁—皮埃蒙特联合伦巴第（米兰）、托斯卡纳（佛罗伦萨）、帕尔马、摩德纳、卢卡与两西西里（那不勒斯／巴勒莫）宣告成立意大利王国；威尼西亚（威尼斯）仍属奥地利至 1866 年，教皇国（罗马）存续至 1870 年。",
+    "en": "1861 Unification of Italy snapshot (17 March 1861): Piedmont-Sardinia unites Lombardy, Tuscany, Parma, Modena, Lucca, and the Two Sicilies into the Kingdom of Italy; Venetia remains Austrian until 1866 and Rome remains under the Papal States until 1870."
+  },
+  "references": [
+    "https://history.state.gov/countries/italy",
+    "https://openstax.org/books/world-history-volume-2/pages/7-4-nationalism-liberalism-conservatism-and-the-political-order"
+  ],
+  "operations": [
+    {
+      "_tag": "milestone-100",
+      "op": "replace_geometry",
+      "match": [
+        "Kingdom of Sardinia",
+        "Lombardy",
+        "Tuscany",
+        "Parma",
+        "Modena",
+        "Lucca",
+        "Massa",
+        "Fivizzano",
+        "Pontremoli",
+        "Kingdom of the Two Sicilies"
+      ],
+      "name": "Kingdom of Italy",
+      "owner": "Kingdom of Italy"
+    }
+  ]
+}

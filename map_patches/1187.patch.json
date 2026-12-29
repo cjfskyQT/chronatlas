@@ -1,0 +1,141 @@
+{
+  "base": 1200,
+  "notes": {
+    "zh": "1187 年哈丁战役与萨拉丁收复耶路撒冷（10 月 2 日）后格局：阿尤布苏丹国控制埃及、耶路撒冷、阿卡与大马士革，十字军安条克公国仍在叙利亚北翼存续（至 1268 年）。",
+    "en": "1187 post-Hattin snapshot: after Saladin recaptures Jerusalem (2 October 1187), the Ayyubid Sultanate controls Egypt, Jerusalem, Acre, and Damascus while the Crusader Principality of Antioch endures in the north (until 1268)."
+  },
+  "references": [
+    "https://openstax.org/books/world-history-volume-1/pages/11-2-the-arab-islamic-conquests-and-the-first-islamic-states",
+    "https://openstax.org/books/world-history-volume-1/pages/10-2-the-byzantine-empire-and-persia"
+  ],
+  "operations": [
+    {
+      "_tag": "crusades-1648",
+      "op": "add_feature",
+      "name": "Principality of Antioch",
+      "owner": "Principality of Antioch",
+      "carve": [
+        "Byzantine Empire"
+      ],
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              35.664,
+              35.4595
+            ],
+            [
+              35.6804,
+              35.5277
+            ],
+            [
+              35.7332,
+              35.5854
+            ],
+            [
+              35.6914,
+              35.685
+            ],
+            [
+              35.7395,
+              35.6903
+            ],
+            [
+              35.8559,
+              35.8345
+            ],
+            [
+              35.8291,
+              35.8848
+            ],
+            [
+              35.7185,
+              36.0916
+            ],
+            [
+              35.6649,
+              36.1335
+            ],
+            [
+              35.7086,
+              36.2122
+            ],
+            [
+              35.8141,
+              36.2985
+            ],
+            [
+              35.8172,
+              36.301
+            ],
+            [
+              36.0953,
+              36.4825
+            ],
+            [
+              36.1045,
+              36.5612
+            ],
+            [
+              36.0824,
+              36.6215
+            ],
+            [
+              35.9568,
+              36.7475
+            ],
+            [
+              35.8909,
+              36.7711
+            ],
+            [
+              35.6717,
+              36.6058
+            ],
+            [
+              35.5676,
+              36.5874
+            ],
+            [
+              35.5062,
+              36.5586
+            ],
+            [
+              35.5476,
+              36.5402
+            ],
+            [
+              35.5,
+              36.453
+            ],
+            [
+              35.5,
+              37.1
+            ],
+            [
+              36.8,
+              37.1
+            ],
+            [
+              36.8,
+              35.4
+            ],
+            [
+              35.6299,
+              35.4
+            ],
+            [
+              35.6073,
+              35.4175
+            ],
+            [
+              35.664,
+              35.4595
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

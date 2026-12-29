@@ -1,0 +1,59 @@
+{
+  "year": 1941,
+  "base": 1940,
+  "notes": {
+    "zh": "基于 1940 年底图新增二战逐年快照 1941 年：4 月南斯拉夫与希腊遭轴心国占领，6 月巴巴罗萨行动后波罗的海三国与波兰东部转入德军占领；东线苏联境内动态战线暂以勘误文字说明。",
+    "en": "WWII annual snapshot 1941 (base 1940): Axis occupation of Yugoslavia and Greece (Apr 1941), German takeover of Baltic States and eastern Poland after Operation Barbarossa (Jun 1941)."
+  },
+  "operations": [
+    {
+      "op": "rename",
+      "match": [
+        "Yugoslavia"
+      ],
+      "name": "Yugoslavia (Axis occupation)",
+      "owner": "Germany",
+      "style": "administration",
+      "_tag": "wwii-annual"
+    },
+    {
+      "op": "rename",
+      "match": [
+        "Greece"
+      ],
+      "name": "Greece (Axis occupation)",
+      "owner": "Italy",
+      "style": "administration",
+      "_tag": "wwii-annual"
+    },
+    {
+      "op": "rename",
+      "match": [
+        "Baltic States (Soviet occupation)"
+      ],
+      "name": "Baltic States (German occupation)",
+      "owner": "Germany",
+      "style": "administration",
+      "_tag": "wwii-annual"
+    },
+    {
+      "op": "replace_geometry",
+      "match": [
+        "Poland (German occupation)",
+        "Eastern Poland (Soviet occupation)"
+      ],
+      "name": "Poland (German occupation)",
+      "owner": "Germany",
+      "style": "administration",
+      "_tag": "wwii-annual"
+    }
+  ],
+  "references": [
+    "U.S. Holocaust Memorial Museum — World War II in Europe: https://encyclopedia.ushmm.org/content/en/article/world-war-ii-in-europe",
+    "U.S. National Archives — World War II Records: https://www.archives.gov/research/military/ww2"
+  ],
+  "errata": {
+    "zh": "勘误（2026-12-21，二战逐年 1941）：1941 年 6 月 22 日巴巴罗萨行动后德军推进至列宁格勒、莫斯科近郊与顿河以西，本图采用国家级政权轮廓，未绘制动态战役战线（详见二战专题导览与战役动画）。",
+    "en": "Erratum (2026-12-21, WWII annual 1941): Following Operation Barbarossa (22 Jun 1941), Axis forces reached the approaches of Leningrad, Moscow, and Rostov; this map preserves country-level polygons rather than drawing speculative frontlines (see the WWII tour for battle animations)."
+  }
+}

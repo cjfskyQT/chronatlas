@@ -1,0 +1,39 @@
+{
+  "year": 1919,
+  "operations": [
+    {
+      "op": "replace_geometry",
+      "match": [
+        "Germany",
+        "Danzig"
+      ],
+      "name": "Germany",
+      "owner": "Germany",
+      "style": "polity",
+      "_tag": "eu-p2-b2"
+    },
+    {
+      "op": "rename",
+      "match": [
+        "USSR"
+      ],
+      "name": "Soviet Russia",
+      "owner": "Soviet Russia",
+      "style": "polity",
+      "_tag": "eu-p2-b2"
+    }
+  ],
+  "references": [
+    "Office of the Historian — Milestones: The Paris Peace Conference: https://history.state.gov/milestones/1914-1920/paris-peace",
+    "Office of the Historian — Countries: Russia: https://history.state.gov/countries/russia"
+  ],
+  "errata": {
+    "zh": "勘误（2026-12-21 追加，欧洲二期二批）：新增 1919 年巴黎和会快照（继承 1920 中欧新国家格局并修正两项提前出现政权）：但泽自由市在 1920-01-10 之前归还德国；苏联改标苏俄 Soviet Russia（1922-12-30 方组建苏联）。",
+    "en": "Erratum (added 2026-12-21, Europe Phase 2 Batch 2): Added 1919 Paris Peace Conference snapshot (inheriting 1920 Central European successor states): merged Danzig back into Germany prior to 10 January 1920 and renamed USSR to Soviet Russia prior to 30 December 1922."
+  },
+  "base": 1920,
+  "notes": {
+    "zh": "基于 1920 年底图新增欧洲第二阶段转折快照 1919 年（巴黎和会年）：但泽自由市于 1920-01-10《凡尔赛条约》生效时才正式设立，故合并回德国；苏联于 1922-12-30 成立，故改标苏俄（Soviet Russia）。",
+    "en": "Europe Phase 2 transition snapshot for 1919 (Paris Peace Conference) based on 1920: Danzig remains part of Germany prior to the Treaty of Versailles taking effect on 10 January 1920; USSR is renamed Soviet Russia prior to the Union's founding on 30 December 1922."
+  }
+}

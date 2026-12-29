@@ -1,0 +1,18 @@
+{
+  "year": -750,
+  "base": -700,
+  "operations": [],
+  "references": [
+    "The Metropolitan Museum of Art — Urartu: https://www.metmuseum.org/fr/essays/urartu",
+    "UNESCO World Heritage Centre — Chavin Archaeological Site (330): https://whc.unesco.org/en/list/330/",
+    "OpenStax World History Vol. 1 — Ancient Near East: https://openstax.org/books/world-history-volume-1/pages/3-2-mesopotamia"
+  ],
+  "errata": {
+    "zh": "勘误（2026-12-21 追加，考古 10 节点补齐）：前 750 年全球底图沿用前 700 年几何（中国区由东周 zhou/-750 图层独立显示）。需注意时间差：新亚述吞并大马士革（前 732 年）与撒马利亚（前 722 年）晚于本图约 18–28 年；拉皮塔遗址特乌马（-1120 至 -800）已退出显示窗口；乌拉尔图此时正值萨尔杜里二世鼎盛期，希腊城邦与哈尔施塔特（约前 800 年起）均已成形。",
+    "en": "Erratum (added 2026-12-21, Archaeology 10-node gap snapshots): 750 BCE reuses 700 BCE global geometry (with zhou/-750 handling Eastern Zhou China). Caveat: Assyria's annexations of Damascus (732 BCE) and Samaria (722 BCE) occurred shortly after 750 BCE; Teouma (-1120 to -800) has exited. Urartu peaks under Sarduri II, and Greek poleis and Hallstatt (from c. 800 BCE) are established."
+  },
+  "notes": {
+    "zh": "补齐全球考古 10 节点缺口快照前 750 年（基于前 700 年底图，中国区由周代分期图 zhou/-750 覆盖）：对应乌拉尔图鼎盛期、新亚述崛起、库施二十五王朝兴起、早期古风希腊城邦、哈尔施塔特文化初兴、拉文塔奥尔梅克与查文文化活跃期。",
+    "en": "Fills the 750 BCE archaeology 10-node gap snapshot (base 700 BCE; China overridden by zhou/-750). Aligns with peak Urartu, rising Neo-Assyria, Kushite ascendancy, early Archaic Greek poleis, early Hallstatt culture, La Venta Olmec, and active Chavin."
+  }
+}

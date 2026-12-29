@@ -1,0 +1,185 @@
+{
+  "notes": {
+    "zh": "补入上游缺失的黎巴嫩北岸（贝鲁特—的黎波里）0.0151 平方度，按相邻要素并入 Rome (Diocletianus)。本补丁只填补该处几何缺口，未改动其他疆域。几何取自 Natural Earth 10m admin-0（https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_0_countries.geojson，sha256 239eec57ac17f100a11e2536cffc56752c318b50ae765b0918ff7aab4ce8f255）。",
+    "en": "Fills the missing northern Lebanese coast (Beirut-Tripoli, 0.0151 deg2) into the adjacent feature(s) Rome (Diocletianus). This patch only closes that geometry gap and leaves all other territories unchanged. Geometry from Natural Earth 10m admin-0 (https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_0_countries.geojson, sha256 239eec57ac17f100a11e2536cffc56752c318b50ae765b0918ff7aab4ce8f255)."
+  },
+  "references": [
+    "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_0_countries.geojson",
+    "https://www.naturalearthdata.com/about/terms-of-use/",
+    "https://afe.easia.columbia.edu/timelines/china_timeline.htm",
+    "https://openstax.org/books/world-history-volume-1/pages/10-2-the-byzantine-empire-and-persia"
+  ],
+  "operations": [
+    {
+      "op": "replace_geometry",
+      "match": [
+        "Rome (Diocletianus)"
+      ],
+      "name": "Rome (Diocletianus)",
+      "owner": "Rome (Diocletianus)",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                35.483246,
+                33.872463
+              ],
+              [
+                35.479991,
+                33.884263
+              ],
+              [
+                35.473806,
+                33.893866
+              ],
+              [
+                35.47047,
+                33.902086
+              ],
+              [
+                35.475841,
+                33.90998
+              ],
+              [
+                35.486583,
+                33.912991
+              ],
+              [
+                35.499766,
+                33.9112
+              ],
+              [
+                35.509251,
+                33.90777
+              ],
+              [
+                35.491851,
+                33.830825
+              ],
+              [
+                35.479174,
+                33.813163
+              ],
+              [
+                35.481293,
+                33.823676
+              ],
+              [
+                35.483002,
+                33.86518
+              ],
+              [
+                35.483246,
+                33.872463
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                35.665212,
+                34.311347
+              ],
+              [
+                35.688731,
+                34.328315
+              ],
+              [
+                35.705821,
+                34.316596
+              ],
+              [
+                35.722179,
+                34.33747
+              ],
+              [
+                35.737315,
+                34.369208
+              ],
+              [
+                35.750743,
+                34.389797
+              ],
+              [
+                35.806163,
+                34.414984
+              ],
+              [
+                35.823578,
+                34.434516
+              ],
+              [
+                35.805431,
+                34.458686
+              ],
+              [
+                35.805431,
+                34.464911
+              ],
+              [
+                35.823985,
+                34.460842
+              ],
+              [
+                35.859247,
+                34.468455
+              ],
+              [
+                35.873065,
+                34.422287
+              ],
+              [
+                35.821006,
+                34.343776
+              ],
+              [
+                35.716208,
+                34.31237
+              ],
+              [
+                35.648051,
+                34.240682
+              ],
+              [
+                35.648285,
+                34.253607
+              ],
+              [
+                35.653005,
+                34.284857
+              ],
+              [
+                35.665212,
+                34.311347
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "op": "replace_geometry",
+      "match": [
+        "Jin",
+        "Han Zhao"
+      ],
+      "name": "Jin",
+      "owner": "Jin"
+    },
+    {
+      "_tag": "e4-europe",
+      "op": "rename",
+      "match": [
+        "Parthian Empire"
+      ],
+      "name": "Sasanian Empire",
+      "owner": "Sasanian Empire"
+    }
+  ],
+  "errata": {
+    "zh": "勘误（2026-12-15 追加，中国区域）：上游该年已有 304 年才建立的 Han Zhao（汉赵）与 Jin 并列；本轮将其合并为统一的 Jin（西晋，280 年灭吴）。 勘误（2026-12-19 追加，欧洲 E4）：帕提亚（安息）帝国已于公元 224 年为萨珊波斯取代，故将上游 Parthian Empire（196.02 平方度）更名为 Sasanian Empire（萨珊波斯帝国）。",
+    "en": "Erratum (added 2026-12-15, China region): upstream already shows Han Zhao (founded 304) beside Jin in this year; they are merged into a unified Jin (Western Jin, reunified in 280). Erratum (added 2026-12-19, Europe E4): Renames anachronistic Parthian Empire (ended 224 CE) to Sasanian Empire."
+  }
+}

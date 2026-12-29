@@ -155,8 +155,11 @@ def build(folder, target):
     for year in snapshots.years:
         write_snapshot(snapshots, year, target)
         sources.append(snapshots.metadata(year))
-    (target / "sources.json").write_text(json.dumps(sources, ensure_ascii=False, indent=2)+"\n", encoding="utf8")
-    transitions = [year for year in snapshots.years if year not in snapshots.catalog]
+    (target / "sources.json").write_text(json.dumps(sources, ensure_ascii=False, separators=(",", ":"))+"\n", encoding="utf8")
+    # Keep explicit historical sovereignty barriers so nearest() never jumps ahead
+    # (e.g. 1750 must stay on 1715 British American colonies rather than 1783 USA).
+    world_transitions = {-1750, -1250, -750, -250, 1099, 1187, 1204, 1261, 1453, 1569, 1648, 1683, 1713, 1772, 1783, 1795, 1806, 1807, 1812, 1815, 1861, 1918, 1919, 1920, 1923, 1939, 1940, 1941, 1942, 1943, 1944, 1945, 1960, 1990, 1992, 1993}
+    transitions = sorted({year for year in snapshots.years if year not in snapshots.catalog} | (world_transitions & set(snapshots.years)))
     (target / "years.js").write_text(
         f"export const years = {snapshots.years};\nexport const transitionYears = {transitions};\n",
         encoding="utf8",

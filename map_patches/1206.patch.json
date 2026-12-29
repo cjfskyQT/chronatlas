@@ -6,7 +6,11 @@
   },
   "references": [
     "https://www.metmuseum.org/toah/hd/khan1/hd_khan1.htm",
-    "https://www.metmuseum.org/toah/ht/07/eac.html"
+    "https://www.metmuseum.org/toah/ht/07/eac.html",
+    "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_0_countries.geojson",
+    "https://www.naturalearthdata.com/about/terms-of-use/",
+    "https://afe.easia.columbia.edu/timelines/china_timeline.htm",
+    "https://openstax.org/books/world-history-volume-1/pages/11-2-the-arab-islamic-conquests-and-the-first-islamic-states"
   ],
   "operations": [
     {
@@ -67,5 +71,9 @@
       },
       "style": "approximate"
     }
-  ]
+  ],
+  "errata": {
+    "zh": "勘误（2026-12-15 追加）：补入上游缺失的黎巴嫩北岸（贝鲁特—的黎波里）0.0151 平方度，按相邻要素并入 Fatimid Caliphate。本补丁只填补该处几何缺口，未改动其他疆域。几何取自 Natural Earth 10m admin-0（https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_0_countries.geojson，sha256 239eec57ac17f100a11e2536cffc56752c318b50ae765b0918ff7aab4ce8f255）。 勘误（2026-12-15 追加，中国区域）：本年份以 1200 年为底，继承其修正：西夏西界收回到 92.8°E 以东（以西并入西辽）。 勘误（2026-12-22 追加，全球多时代勘误）：继承 1200 基线对近东与北非政权（阿拔斯、花剌子模、阿尤布、穆瓦希德）的时代修订，并移除已合并进阿尤布底面的重复法蒂玛海岸补丁。",
+    "en": "Erratum (added 2026-12-15): Fills the missing northern Lebanese coast (Beirut-Tripoli, 0.0151 deg2) into the adjacent feature(s) Fatimid Caliphate. This patch only closes that geometry gap and leaves all other territories unchanged. Geometry from Natural Earth 10m admin-0 (https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_0_countries.geojson, sha256 239eec57ac17f100a11e2536cffc56752c318b50ae765b0918ff7aab4ce8f255). Erratum (added 2026-12-15, China region): this year is based on 1200 and inherits its fixes: Xixia's western limit is pulled back east of 92.8E (the western strip joins Western Liao). Erratum (added 2026-12-22, global multi-era errata): inherited the revised 1200 Near East and Maghreb baseline (Abbasid, Khwarazmian, Ayyubid, Almohad) and dropped the redundant Fatimid coastal patch."
+  }
 }

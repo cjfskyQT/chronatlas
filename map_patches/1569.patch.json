@@ -1,0 +1,21 @@
+{
+  "base": 1530,
+  "notes": {
+    "zh": "1569 年 7 月 1 日《卢布林联合条约》签署，波兰王国与立陶宛大公国正式合并为实行选举君主制的波兰—立陶宛联邦（以 1530 年全球底图为基准更新国号）。",
+    "en": "1569 Union of Lublin snapshot (1 July 1569): formally merges the Kingdom of Poland and Grand Duchy of Lithuania into the elective Polish–Lithuanian Commonwealth (built on the 1530 global baseline)."
+  },
+  "references": [
+    "https://history.state.gov/countries/poland"
+  ],
+  "operations": [
+    {
+      "_tag": "eu-1204-1795",
+      "op": "rename",
+      "match": [
+        "Poland-Lithuania"
+      ],
+      "name": "Polish–Lithuanian Commonwealth",
+      "owner": "Polish–Lithuanian Commonwealth"
+    }
+  ]
+}

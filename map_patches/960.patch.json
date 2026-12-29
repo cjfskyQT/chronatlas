@@ -1,207 +1,169 @@
 {
   "base": 1000,
   "notes": {
-    "zh": "从 1000 年宋的范围取开封周边北宋核心。保留南唐、吴越和北汉的近似活动区，避免将之后的统一提前。",
-    "en": "Uses the 1000 Song outline for a clipped Northern Song core. Southern Tang, Wuyue and Northern Han are shown as generalized regions."
+    "zh": "全球其他区域沿用 1000 年底图与法蒂玛王朝黎巴嫩补丁；中国及周边区域已于 B1/P2 接入《江山时序 Jiangshan Atlas》（GPL-3.0）960 年 `s_beisong_a0` 政权层，呈现北宋初、十国、辽、定难军、归义军与甘州回鹘、高昌回鹘、吐蕃诸部、大理与黔中诸部。历史疆域为示意性近似，非测绘边界。",
+    "en": "Uses the 1000 global baseline (plus Fatimid Levant coastal fix) while replacing the China and borderland window via B1/P2 with the GPL-3.0 `s_beisong_a0` polity layer from Jiangshan Atlas (DeanChensj/jiangshan-map), covering Northern Song, Ten Kingdoms, Liao, Dingnan, Guiyi & Ganzhou Uyghurs, Qocho, Tibet, Dali, and Qianzhong tribes as schematic historical approximations."
   },
   "references": [
+    "https://github.com/DeanChensj/jiangshan-map",
     "https://afe.easia.columbia.edu/timelines/china_timeline.htm",
-    "https://www.metmuseum.org/toah/ht/07/eac.html"
+    "https://www.metmuseum.org/toah/ht/07/eac.html",
+    "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_0_countries.geojson",
+    "https://www.naturalearthdata.com/about/terms-of-use/"
   ],
   "operations": [
     {
-      "op": "remove",
+      "op": "replace_geometry",
       "match": [
-        "Song Empire",
-        "Xixia"
-      ]
-    },
-    {
-      "op": "add_feature",
-      "name": "Northern Song",
-      "from": {
-        "year": 1000,
-        "name": "Song Empire"
-      },
-      "owner": "Song Empire",
-      "clip": [
-        [
-          105,
-          29
-        ],
-        [
-          110,
-          30.2
-        ],
-        [
-          115.5,
-          31
-        ],
-        [
-          121.7,
-          32.2
-        ],
-        [
-          125,
-          34
-        ],
-        [
-          125,
-          38
-        ],
-        [
-          117,
-          40
-        ],
-        [
-          113,
-          37.5
-        ],
-        [
-          110,
-          38.2
-        ],
-        [
-          106,
-          36
-        ]
+        "Fatimid Caliphate"
       ],
-      "style": "approximate"
-    },
-    {
-      "op": "add_feature",
-      "name": "Southern Tang",
+      "name": "Fatimid Caliphate",
+      "owner": "Fatimid Caliphate",
       "geometry": {
-        "type": "Polygon",
+        "type": "MultiPolygon",
         "coordinates": [
           [
             [
-              113.7,
-              27.8
-            ],
-            [
-              116.3,
-              27.4
-            ],
-            [
-              119.35,
-              29.4
-            ],
-            [
-              120.05,
-              31
-            ],
-            [
-              119.93,
-              33.1
-            ],
-            [
-              117.5,
-              33
-            ],
-            [
-              114.55,
-              31.6
-            ],
-            [
-              113.65,
-              30
-            ],
-            [
-              113.7,
-              27.8
+              [
+                35.483246,
+                33.872463
+              ],
+              [
+                35.479991,
+                33.884263
+              ],
+              [
+                35.473806,
+                33.893866
+              ],
+              [
+                35.47047,
+                33.902086
+              ],
+              [
+                35.475841,
+                33.90998
+              ],
+              [
+                35.486583,
+                33.912991
+              ],
+              [
+                35.499766,
+                33.9112
+              ],
+              [
+                35.509251,
+                33.90777
+              ],
+              [
+                35.491851,
+                33.830825
+              ],
+              [
+                35.479174,
+                33.813163
+              ],
+              [
+                35.481293,
+                33.823676
+              ],
+              [
+                35.483002,
+                33.86518
+              ],
+              [
+                35.483246,
+                33.872463
+              ]
             ]
-          ]
-        ]
-      },
-      "carve": [
-        "Northern Song"
-      ],
-      "style": "approximate"
-    },
-    {
-      "op": "add_feature",
-      "name": "Wuyue",
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [
+          ],
           [
             [
-              119.05,
-              27.3
-            ],
-            [
-              120.5,
-              27.1
-            ],
-            [
-              122.35,
-              29.4
-            ],
-            [
-              122,
-              31.5
-            ],
-            [
-              119.25,
-              31
-            ],
-            [
-              118.85,
-              29.3
-            ],
-            [
-              119.05,
-              27.3
+              [
+                35.665212,
+                34.311347
+              ],
+              [
+                35.688731,
+                34.328315
+              ],
+              [
+                35.705821,
+                34.316596
+              ],
+              [
+                35.722179,
+                34.33747
+              ],
+              [
+                35.737315,
+                34.369208
+              ],
+              [
+                35.750743,
+                34.389797
+              ],
+              [
+                35.806163,
+                34.414984
+              ],
+              [
+                35.823578,
+                34.434516
+              ],
+              [
+                35.805431,
+                34.458686
+              ],
+              [
+                35.805431,
+                34.464911
+              ],
+              [
+                35.823985,
+                34.460842
+              ],
+              [
+                35.859247,
+                34.468455
+              ],
+              [
+                35.873065,
+                34.422287
+              ],
+              [
+                35.821006,
+                34.343776
+              ],
+              [
+                35.716208,
+                34.31237
+              ],
+              [
+                35.648051,
+                34.240682
+              ],
+              [
+                35.648285,
+                34.253607
+              ],
+              [
+                35.653005,
+                34.284857
+              ],
+              [
+                35.665212,
+                34.311347
+              ]
             ]
           ]
         ]
-      },
-      "carve": [
-        "Northern Song",
-        "Southern Tang"
-      ],
-      "style": "approximate"
-    },
-    {
-      "op": "add_feature",
-      "name": "Northern Han",
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [
-          [
-            [
-              111.1,
-              36.2
-            ],
-            [
-              113.8,
-              36.9
-            ],
-            [
-              114.2,
-              38.7
-            ],
-            [
-              112.5,
-              39.2
-            ],
-            [
-              111.2,
-              38
-            ],
-            [
-              111.1,
-              36.2
-            ]
-          ]
-        ]
-      },
-      "carve": [
-        "Northern Song",
-        "Liao"
-      ],
-      "style": "approximate"
+      }
     }
-  ]
+  ],
+  "errata": {
+    "zh": "勘误（2026-12-15 追加）：补入上游缺失的黎巴嫩北岸（贝鲁特—的黎波里）0.0151 平方度，按相邻要素并入 Fatimid Caliphate。本补丁只填补该处几何缺口，未改动其他疆域。几何取自 Natural Earth 10m admin-0（https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_0_countries.geojson，sha256 239eec57ac17f100a11e2536cffc56752c318b50ae765b0918ff7aab4ce8f255）。 勘误（2026-12-15 追加，中国区域）：原补丁移除 1000 年快照中的 Xixia，而本轮在 1000 年把 Xixia 拆分为定难军、河西回鹘、高昌回鹘，故 960 年移除项改为只移除 Song Empire。另以 1000 年宋的轮廓裁剪补入上游空白处的后蜀、南汉、湖南（武平）、荆南、清源军（泉漳），并把福州并入吴越、闽北闽西并入南唐。各区为概略范围。 升级（2026-12-17 P2 细化试点）：退役上述 1000 宋轮廓裁切手绘操作，改由中国覆盖层 china_layers/960.json 合入《江山时序 Jiangshan Atlas》（https://github.com/DeanChensj/jiangshan-map，GPL-3.0）s_beisong_a0 政权轮廓，保留高昌、归义军与甘州回鹘、定难军、北汉、北宋、辽、南唐、吴越、清源军、南汉、武平、荆南、后蜀、黔中诸部（羁縻）、大理与吐蕃诸部等；历史疆域为示意性近似、并非测绘成果。",
+    "en": "Erratum (added 2026-12-15): Fills the missing northern Lebanese coast (Beirut-Tripoli, 0.0151 deg2) into the adjacent feature(s) Fatimid Caliphate. This patch only closes that geometry gap and leaves all other territories unchanged. Geometry from Natural Earth 10m admin-0 (https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_0_countries.geojson, sha256 239eec57ac17f100a11e2536cffc56752c318b50ae765b0918ff7aab4ce8f255). Erratum (added 2026-12-15, China region): the original patch removed 'Xixia' from the 1000 snapshot, but 1000 now splits Xixia into Dingnan, Hexi Uyghurs and Qocho Uyghurs, so the 960 removal is limited to 'Song Empire'. Clipped from the 1000 Song outline, Later Shu, Southern Han, Hunan (Wuping), Jingnan and Qingyuan Circuit are added, and Fuzhou is merged into Wuyue while northern/western Fujian joins Southern Tang. All are generalized areas. Upgrade (added 2026-12-17 P2 pilot): Retired the legacy clipped-from-1000 China operations above in favor of the B1 China overlay china_layers/960.json sourced from Jiangshan Atlas (https://github.com/DeanChensj/jiangshan-map, GPL-3.0, snapshot s_beisong_a0), covering Northern Song, Ten Kingdoms, Liao, Dingnan, Guiyi & Ganzhou Uyghurs, Qocho, Tibet, Dali, and Qianzhong tribes as schematic historical approximations."
+  }
 }

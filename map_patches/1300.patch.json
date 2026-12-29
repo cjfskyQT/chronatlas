@@ -1,0 +1,239 @@
+{
+  "notes": {
+    "zh": "补入上游缺失的黎巴嫩北岸（贝鲁特—的黎波里）0.0151 平方度，按相邻要素并入 Mamluke Sultanate。本补丁只填补该处几何缺口，未改动其他疆域。几何取自 Natural Earth 10m admin-0（https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_0_countries.geojson，sha256 239eec57ac17f100a11e2536cffc56752c318b50ae765b0918ff7aab4ce8f255）。",
+    "en": "Fills the missing northern Lebanese coast (Beirut-Tripoli, 0.0151 deg2) into the adjacent feature(s) Mamluke Sultanate. This patch only closes that geometry gap and leaves all other territories unchanged. Geometry from Natural Earth 10m admin-0 (https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_0_countries.geojson, sha256 239eec57ac17f100a11e2536cffc56752c318b50ae765b0918ff7aab4ce8f255)."
+  },
+  "references": [
+    "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_0_countries.geojson",
+    "https://www.naturalearthdata.com/about/terms-of-use/",
+    "https://afe.easia.columbia.edu/timelines/china_timeline.htm",
+    "https://www.metmuseum.org/toah/ht/07/eac.html",
+    "https://openstax.org/books/world-history-volume-1/pages/14-3-the-mongol-empire-fragments",
+    "Metropolitan Museum of Art — Aztec Civilization: https://www.metmuseum.org/toah/hd/aztc/hd_aztc.htm",
+    "Upstream GPL-3.0 historical-basemaps 1500 snapshot: https://github.com/aourednik/historical-basemaps"
+  ],
+  "operations": [
+    {
+      "op": "replace_geometry",
+      "match": [
+        "Mamluke Sultanate"
+      ],
+      "name": "Mamluke Sultanate",
+      "owner": "Mamluke Sultanate",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                35.483246,
+                33.872463
+              ],
+              [
+                35.479991,
+                33.884263
+              ],
+              [
+                35.473806,
+                33.893866
+              ],
+              [
+                35.47047,
+                33.902086
+              ],
+              [
+                35.475841,
+                33.90998
+              ],
+              [
+                35.486583,
+                33.912991
+              ],
+              [
+                35.499766,
+                33.9112
+              ],
+              [
+                35.509251,
+                33.90777
+              ],
+              [
+                35.491851,
+                33.830825
+              ],
+              [
+                35.479174,
+                33.813163
+              ],
+              [
+                35.481293,
+                33.823676
+              ],
+              [
+                35.483002,
+                33.86518
+              ],
+              [
+                35.483246,
+                33.872463
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                35.665212,
+                34.311347
+              ],
+              [
+                35.688731,
+                34.328315
+              ],
+              [
+                35.705821,
+                34.316596
+              ],
+              [
+                35.722179,
+                34.33747
+              ],
+              [
+                35.737315,
+                34.369208
+              ],
+              [
+                35.750743,
+                34.389797
+              ],
+              [
+                35.806163,
+                34.414984
+              ],
+              [
+                35.823578,
+                34.434516
+              ],
+              [
+                35.805431,
+                34.458686
+              ],
+              [
+                35.805431,
+                34.464911
+              ],
+              [
+                35.823985,
+                34.460842
+              ],
+              [
+                35.859247,
+                34.468455
+              ],
+              [
+                35.873065,
+                34.422287
+              ],
+              [
+                35.821006,
+                34.343776
+              ],
+              [
+                35.716208,
+                34.31237
+              ],
+              [
+                35.648051,
+                34.240682
+              ],
+              [
+                35.648285,
+                34.253607
+              ],
+              [
+                35.653005,
+                34.284857
+              ],
+              [
+                35.665212,
+                34.311347
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "op": "rename",
+      "match": [
+        "Great Khanate"
+      ],
+      "name": "Yuan Empire",
+      "owner": "Yuan Empire"
+    },
+    {
+      "op": "rename",
+      "match": [
+        "Tibet"
+      ],
+      "name": "Tibet (Yuan)",
+      "owner": "Yuan Empire",
+      "style": "approximate"
+    },
+    {
+      "_tag": "e3-europe",
+      "op": "rename",
+      "match": [
+        "Ryazan"
+      ],
+      "name": "Rus' Principalities (Golden Horde vassal)",
+      "owner": "Khanate of the Golden Horde",
+      "style": "administration"
+    },
+    {
+      "op": "add_feature",
+      "name": "Mesoamerican city-states and chiefdoms",
+      "owner": "Mesoamerican city-states and chiefdoms",
+      "style": "polity",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -98.0,
+              20.6
+            ],
+            [
+              -98.0,
+              18.7142
+            ],
+            [
+              -98.6962,
+              19.0023
+            ],
+            [
+              -100.0324,
+              19.8232
+            ],
+            [
+              -99.9495,
+              19.8398
+            ],
+            [
+              -99.9495,
+              20.6
+            ],
+            [
+              -98.0,
+              20.6
+            ]
+          ]
+        ]
+      },
+      "_tag": "a4-americas"
+    }
+  ],
+  "errata": {
+    "zh": "勘误（2026-12-15 追加，中国区域）：Great Khanate 改称 Yuan Empire（元朝）；Tibet 改名 Tibet (Yuan) 并归入 Yuan Empire（宣政院辖地）。 勘误（2026-12-19 追加，欧洲 E3）：上游将横跨基辅至莫斯科的 181 平方度罗斯诸公国整片误标为单一 Ryazan（梁赞）；现更名为 Rus' Principalities (Golden Horde vassal)（罗斯诸公国（金帐汗国附庸），owner=Khanate of the Golden Horde, style=administration）。 勘误（2026-12-20 追加，美洲 A4）：补填上游在墨西哥谷地（含特诺奇蒂特兰与特奥蒂瓦坎遗址）的空白缺口，按 1428 年三国同盟前的后古典时期城邦格局标为 Mesoamerican city-states and chiefdoms（扣除既有米斯特克/萨波特克范围，概略边界源自 1500 阿兹特克核心裁剪）。",
+    "en": "Erratum (added 2026-12-15, China region): 'Great Khanate' is renamed 'Yuan Empire'; 'Tibet' becomes 'Tibet (Yuan)' with owner Yuan Empire (Bureau of Buddhist and Tibetan Affairs). Erratum (added 2026-12-19, Europe E3): Upstream mislabels the entire ~181 deg2 medieval Rus' lands (Kyiv to Moscow) as Ryazan; relabeled Rus' Principalities (Golden Horde vassal) (owner: Khanate of the Golden Horde, style: administration). Erratum (added 2026-12-20, Americas A4): Filled upstream empty hole in the Valley of Mexico (Tenochtitlan & Teotihuacan) as Mesoamerican city-states and chiefdoms (pre-1428 Triple Alliance), carved clean of Mixtec/Zapotec polygons using a schematic clip of the 1500 Aztec core."
+  }
+}

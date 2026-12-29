@@ -1,0 +1,933 @@
+{
+  "notes": {
+    "zh": "补入上游缺失的黎巴嫩北岸（贝鲁特—的黎波里）0.0151 平方度，按相邻要素并入 Empire of Alexander。本补丁只填补该处几何缺口，未改动其他疆域。几何取自 Natural Earth 10m admin-0（https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_0_countries.geojson，sha256 239eec57ac17f100a11e2536cffc56752c318b50ae765b0918ff7aab4ce8f255）。",
+    "en": "Fills the missing northern Lebanese coast (Beirut-Tripoli, 0.0151 deg2) into the adjacent feature(s) Empire of Alexander. This patch only closes that geometry gap and leaves all other territories unchanged. Geometry from Natural Earth 10m admin-0 (https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_0_countries.geojson, sha256 239eec57ac17f100a11e2536cffc56752c318b50ae765b0918ff7aab4ce8f255)."
+  },
+  "references": [
+    "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_0_countries.geojson",
+    "https://www.naturalearthdata.com/about/terms-of-use/",
+    "https://afe.easia.columbia.edu/timelines/china_timeline.htm"
+  ],
+  "operations": [
+    {
+      "op": "replace_geometry",
+      "match": [
+        "Empire of Alexander"
+      ],
+      "name": "Empire of Alexander",
+      "owner": "Empire of Alexander",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                35.483246,
+                33.872463
+              ],
+              [
+                35.479991,
+                33.884263
+              ],
+              [
+                35.473806,
+                33.893866
+              ],
+              [
+                35.47047,
+                33.902086
+              ],
+              [
+                35.475841,
+                33.90998
+              ],
+              [
+                35.486583,
+                33.912991
+              ],
+              [
+                35.499766,
+                33.9112
+              ],
+              [
+                35.509251,
+                33.90777
+              ],
+              [
+                35.491851,
+                33.830825
+              ],
+              [
+                35.479174,
+                33.813163
+              ],
+              [
+                35.481293,
+                33.823676
+              ],
+              [
+                35.483002,
+                33.86518
+              ],
+              [
+                35.483246,
+                33.872463
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                35.665212,
+                34.311347
+              ],
+              [
+                35.688731,
+                34.328315
+              ],
+              [
+                35.705821,
+                34.316596
+              ],
+              [
+                35.722179,
+                34.33747
+              ],
+              [
+                35.737315,
+                34.369208
+              ],
+              [
+                35.750743,
+                34.389797
+              ],
+              [
+                35.806163,
+                34.414984
+              ],
+              [
+                35.823578,
+                34.434516
+              ],
+              [
+                35.805431,
+                34.458686
+              ],
+              [
+                35.805431,
+                34.464911
+              ],
+              [
+                35.823985,
+                34.460842
+              ],
+              [
+                35.859247,
+                34.468455
+              ],
+              [
+                35.873065,
+                34.422287
+              ],
+              [
+                35.821006,
+                34.343776
+              ],
+              [
+                35.716208,
+                34.31237
+              ],
+              [
+                35.648051,
+                34.240682
+              ],
+              [
+                35.648285,
+                34.253607
+              ],
+              [
+                35.653005,
+                34.284857
+              ],
+              [
+                35.665212,
+                34.311347
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "op": "rename",
+      "match": [
+        "Yue"
+      ],
+      "name": "Minyue",
+      "owner": "Minyue",
+      "style": "approximate"
+    },
+    {
+      "op": "partition",
+      "match": [
+        "Qin"
+      ],
+      "name": "Shu",
+      "owner": "Shu",
+      "style": "approximate",
+      "clip": [
+        [
+          101.2,
+          27.6
+        ],
+        [
+          102.4,
+          27.6
+        ],
+        [
+          104.0,
+          27.6
+        ],
+        [
+          105.8,
+          28.2
+        ],
+        [
+          106.4,
+          31.5
+        ],
+        [
+          105.6,
+          33.6
+        ],
+        [
+          104.2,
+          33.8
+        ],
+        [
+          101.2,
+          33.8
+        ]
+      ]
+    },
+    {
+      "op": "partition",
+      "match": [
+        "Qin"
+      ],
+      "name": "Ba",
+      "owner": "Ba",
+      "style": "approximate",
+      "clip": [
+        [
+          105.8,
+          28.2
+        ],
+        [
+          104.0,
+          27.6
+        ],
+        [
+          106.5,
+          27.6
+        ],
+        [
+          108.5,
+          27.6
+        ],
+        [
+          110.1,
+          29.5
+        ],
+        [
+          110.2,
+          33.7
+        ],
+        [
+          105.6,
+          33.6
+        ],
+        [
+          106.4,
+          31.5
+        ]
+      ]
+    },
+    {
+      "op": "add_feature",
+      "name": "Qi",
+      "owner": "Qi",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              114.9,
+              36.2
+            ],
+            [
+              116.4,
+              36.2
+            ],
+            [
+              118.4,
+              35.95
+            ],
+            [
+              119.8,
+              35.5
+            ],
+            [
+              121.0,
+              36.6
+            ],
+            [
+              121.4,
+              37.8
+            ],
+            [
+              119.6,
+              38.2
+            ],
+            [
+              117.4,
+              38.0
+            ],
+            [
+              115.6,
+              37.2
+            ],
+            [
+              114.9,
+              36.2
+            ]
+          ]
+        ]
+      },
+      "carve": [
+        "Zhou states"
+      ],
+      "style": "approximate"
+    },
+    {
+      "op": "add_feature",
+      "name": "Lu",
+      "owner": "Lu",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              115.9,
+              34.95
+            ],
+            [
+              117.4,
+              34.95
+            ],
+            [
+              118.2,
+              35.5
+            ],
+            [
+              117.6,
+              35.9
+            ],
+            [
+              116.0,
+              35.85
+            ],
+            [
+              115.9,
+              34.95
+            ]
+          ]
+        ]
+      },
+      "carve": [
+        "Zhou states"
+      ],
+      "style": "approximate"
+    },
+    {
+      "op": "add_feature",
+      "name": "Yan",
+      "owner": "Yan",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              114.4,
+              38.9
+            ],
+            [
+              115.8,
+              38.4
+            ],
+            [
+              118.0,
+              38.6
+            ],
+            [
+              119.6,
+              39.8
+            ],
+            [
+              118.8,
+              40.6
+            ],
+            [
+              116.2,
+              40.6
+            ],
+            [
+              114.5,
+              39.9
+            ],
+            [
+              114.4,
+              38.9
+            ]
+          ]
+        ]
+      },
+      "carve": [
+        "Zhou states"
+      ],
+      "style": "approximate"
+    },
+    {
+      "op": "add_feature",
+      "name": "Song (state)",
+      "owner": "Song (state)",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              115.1,
+              33.8
+            ],
+            [
+              116.7,
+              33.8
+            ],
+            [
+              117.3,
+              34.5
+            ],
+            [
+              116.6,
+              34.85
+            ],
+            [
+              115.1,
+              34.85
+            ],
+            [
+              115.1,
+              33.8
+            ]
+          ]
+        ]
+      },
+      "carve": [
+        "Zhou states"
+      ],
+      "style": "approximate"
+    },
+    {
+      "op": "add_feature",
+      "name": "Wey",
+      "owner": "Wey",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              114.6,
+              35.45
+            ],
+            [
+              115.7,
+              35.45
+            ],
+            [
+              115.75,
+              36.0
+            ],
+            [
+              114.7,
+              36.05
+            ],
+            [
+              114.6,
+              35.45
+            ]
+          ]
+        ]
+      },
+      "carve": [
+        "Zhou states"
+      ],
+      "style": "approximate"
+    },
+    {
+      "op": "add_feature",
+      "name": "Chu",
+      "owner": "Chu",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              109.4,
+              28.4
+            ],
+            [
+              110.8,
+              29.8
+            ],
+            [
+              112.8,
+              31.0
+            ],
+            [
+              115.4,
+              30.8
+            ],
+            [
+              117.4,
+              29.8
+            ],
+            [
+              116.9,
+              28.2
+            ],
+            [
+              114.4,
+              27.2
+            ],
+            [
+              112.4,
+              27.0
+            ],
+            [
+              110.6,
+              27.2
+            ],
+            [
+              109.2,
+              27.6
+            ],
+            [
+              109.4,
+              28.4
+            ]
+          ]
+        ]
+      },
+      "carve": [
+        "Zhou states"
+      ],
+      "style": "approximate"
+    },
+    {
+      "op": "add_feature",
+      "name": "Zhao",
+      "owner": "Zhao",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              110.6,
+              36.05
+            ],
+            [
+              113.6,
+              35.95
+            ],
+            [
+              114.9,
+              36.4
+            ],
+            [
+              114.7,
+              37.2
+            ],
+            [
+              114.6,
+              38.6
+            ],
+            [
+              113.6,
+              39.4
+            ],
+            [
+              112.2,
+              40.2
+            ],
+            [
+              110.8,
+              39.0
+            ],
+            [
+              110.5,
+              37.4
+            ],
+            [
+              110.6,
+              36.05
+            ]
+          ]
+        ]
+      },
+      "carve": [
+        "Zhou states"
+      ],
+      "style": "approximate"
+    },
+    {
+      "op": "add_feature",
+      "name": "Wei (Warring States)",
+      "owner": "Wei (Warring States)",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              110.4,
+              34.6
+            ],
+            [
+              111.0,
+              34.5
+            ],
+            [
+              112.2,
+              35.0
+            ],
+            [
+              113.8,
+              35.1
+            ],
+            [
+              113.8,
+              34.45
+            ],
+            [
+              114.95,
+              34.45
+            ],
+            [
+              114.95,
+              35.3
+            ],
+            [
+              114.4,
+              35.5
+            ],
+            [
+              114.4,
+              35.95
+            ],
+            [
+              113.0,
+              35.95
+            ],
+            [
+              111.8,
+              35.85
+            ],
+            [
+              110.5,
+              35.6
+            ],
+            [
+              110.4,
+              34.6
+            ]
+          ]
+        ]
+      },
+      "carve": [
+        "Zhou states"
+      ],
+      "style": "approximate"
+    },
+    {
+      "op": "add_feature",
+      "name": "Han (Warring States)",
+      "owner": "Han (Warring States)",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              111.0,
+              33.3
+            ],
+            [
+              113.0,
+              33.3
+            ],
+            [
+              113.75,
+              34.0
+            ],
+            [
+              113.75,
+              34.85
+            ],
+            [
+              112.2,
+              34.9
+            ],
+            [
+              111.0,
+              34.4
+            ],
+            [
+              111.0,
+              33.3
+            ]
+          ]
+        ]
+      },
+      "carve": [
+        "Zhou states"
+      ],
+      "style": "approximate"
+    },
+    {
+      "op": "add_feature",
+      "name": "Zhongshan",
+      "owner": "Zhongshan",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              112.0,
+              38.0
+            ],
+            [
+              114.0,
+              38.0
+            ],
+            [
+              114.0,
+              38.9
+            ],
+            [
+              112.4,
+              39.3
+            ],
+            [
+              111.9,
+              38.6
+            ],
+            [
+              112.0,
+              38.0
+            ]
+          ]
+        ]
+      },
+      "carve": [
+        "Zhou states",
+        "Zhao"
+      ],
+      "style": "approximate"
+    },
+    {
+      "op": "add_feature",
+      "name": "Zhou (state)",
+      "owner": "Zhou (state)",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              111.7,
+              34.35
+            ],
+            [
+              112.55,
+              34.3
+            ],
+            [
+              112.55,
+              35.0
+            ],
+            [
+              111.8,
+              35.0
+            ],
+            [
+              111.7,
+              34.35
+            ]
+          ]
+        ]
+      },
+      "carve": [
+        "Zhou states",
+        "Wei (Warring States)",
+        "Han (Warring States)"
+      ],
+      "style": "approximate"
+    },
+    {
+      "op": "add_feature",
+      "name": "Yue (state)",
+      "owner": "Yue (state)",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              117.4,
+              29.8
+            ],
+            [
+              117.6,
+              31.0
+            ],
+            [
+              119.4,
+              31.9
+            ],
+            [
+              121.0,
+              31.8
+            ],
+            [
+              122.0,
+              31.0
+            ],
+            [
+              121.8,
+              29.4
+            ],
+            [
+              120.8,
+              27.6
+            ],
+            [
+              118.2,
+              27.6
+            ],
+            [
+              116.9,
+              28.2
+            ],
+            [
+              117.4,
+              29.8
+            ]
+          ]
+        ]
+      },
+      "carve": [
+        "Zhou states"
+      ],
+      "style": "approximate"
+    },
+    {
+      "op": "add_feature",
+      "name": "Baiyue",
+      "owner": "Baiyue",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              103.5,
+              19.0
+            ],
+            [
+              116.0,
+              19.0
+            ],
+            [
+              116.0,
+              23.0
+            ],
+            [
+              116.5,
+              23.3
+            ],
+            [
+              116.5,
+              24.2
+            ],
+            [
+              117.2,
+              25.3
+            ],
+            [
+              118.5,
+              26.6
+            ],
+            [
+              119.6,
+              26.7
+            ],
+            [
+              119.6,
+              27.4
+            ],
+            [
+              116.8,
+              27.5
+            ],
+            [
+              114.4,
+              27.2
+            ],
+            [
+              112.4,
+              27.0
+            ],
+            [
+              110.6,
+              27.2
+            ],
+            [
+              109.2,
+              27.6
+            ],
+            [
+              107.4,
+              27.0
+            ],
+            [
+              104.8,
+              26.0
+            ],
+            [
+              103.2,
+              22.5
+            ],
+            [
+              103.5,
+              19.0
+            ]
+          ]
+        ]
+      },
+      "carve": [
+        "Zhou states",
+        "Minyue"
+      ],
+      "style": "approximate"
+    }
+  ],
+  "errata": {
+    "zh": "勘误（2026-12-15 追加，中国区域）：上游仅一块“Zhou states”。概略分出周、齐、鲁、燕、宋、卫、楚、赵、魏、韩、中山与越；上游“Qin”已含巴蜀（秦灭巴蜀在前 316 年，晚于本年），改从 Qin 划出蜀、巴；上游“Yue”块位于福建，实为闽越，改名 Minyue；补入百越。均为手绘概略多边形。",
+    "en": "Erratum (added 2026-12-15, China region): upstream shows a single 'Zhou states' block. Schematic outlines are partitioned out for Zhou, Qi, Lu, Yan, Song, Wey, Chu, Zhao, Wei, Han, Zhongshan and Yue. Upstream 'Qin' already includes Sichuan, but Qin only conquered Shu and Ba in 316 BCE (later than this year), so Shu and Ba are partitioned out of Qin. Upstream 'Yue' sits in Fujian and is really Minyue, renamed accordingly; Baiyue is added. All are hand-drawn generalized polygons."
+  }
+}

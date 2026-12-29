@@ -1,0 +1,67 @@
+{
+  "year": 1990,
+  "operations": [
+    {
+      "op": "rename",
+      "match": [
+        "Vietnam (1975 transition)"
+      ],
+      "name": "Vietnam",
+      "owner": "Vietnam",
+      "style": "polity",
+      "_tag": "eu-p2-af-asia"
+    },
+    {
+      "op": "rename",
+      "match": [
+        "Rhodesia"
+      ],
+      "name": "Zimbabwe",
+      "owner": "Zimbabwe",
+      "style": "polity",
+      "_tag": "eu-p2-af-asia"
+    },
+    {
+      "op": "rename",
+      "match": [
+        "Angola (Portugal)"
+      ],
+      "name": "Angola",
+      "owner": "Angola",
+      "_tag": "global-errata-1"
+    },
+    {
+      "op": "rename",
+      "match": [
+        "Mozambique (Portugal)"
+      ],
+      "name": "Mozambique",
+      "owner": "Mozambique",
+      "_tag": "global-errata-1"
+    },
+    {
+      "op": "rename",
+      "match": [
+        "Spanish Sahara"
+      ],
+      "name": "Western Sahara",
+      "owner": "Western Sahara",
+      "_tag": "global-errata-1"
+    }
+  ],
+  "references": [
+    "Office of the Historian — Countries: Germany: https://history.state.gov/countries/germany",
+    "Office of the Historian — Countries: Zimbabwe: https://history.state.gov/countries/zimbabwe",
+    "https://history.state.gov/countries/angola",
+    "https://history.state.gov/countries/mozambique"
+  ],
+  "errata": {
+    "zh": "勘误（2026-12-21 追加，欧洲二期与亚非）：新增欧洲第二阶段转折快照 1990 年（基于 1975 保留苏联、南斯拉夫与捷克斯洛伐克未解体格局），更新越南与津巴布韦名称，并配合前端 [1990-10-03, ∞) 区间规则实现两德于 1990 年 10 月 3 日按日统一为德国。 勘误（2026-12-22 追加，全球多时代勘误）：消除 1990 年遗留殖民地标签——安哥拉与莫桑比克（1975 年独立）及西属撒哈拉更新为西撒哈拉。",
+    "en": "Erratum (added 2026-12-21, Europe Phase 2 & Africa/Asia): Added Phase 2 European transition snapshot 1990 (base 1975, preserving USSR, Yugoslavia, and Czechoslovakia intact), updated Vietnam and Zimbabwe, and paired with [1990-10-03, inf) in handover.js for exact German reunification on 3 October 1990. Erratum (added 2026-12-22, global multi-era errata): cleared obsolete colonial labels in 1990 for independent Angola and Mozambique (1975) and updated Spanish Sahara to Western Sahara."
+  },
+  "base": 1975,
+  "notes": {
+    "zh": "基于 1975 年底图新增欧洲第二阶段转折快照 1990 年，保留苏联、南斯拉夫与捷克斯洛伐克未解体格局，配合按日区间规则于 1990-10-03 实现两德统一为德国。",
+    "en": "Phase 2 European transition snapshot based on 1975, keeping the USSR, Yugoslavia, and Czechoslovakia intact. Uses exact [start, end) date matching to unify Germany on 3 October 1990."
+  }
+}

@@ -30,7 +30,7 @@ def build_previews():
         previews[path] = pack
     manifest["summaries"] = previews
     (data / "index.json").write_text(
-        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf8"
+        json.dumps(manifest, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf8"
     )
 
 
@@ -43,6 +43,7 @@ labels = [None]
 catalog = {}
 timeline = []
 snapshots = {}
+meta = {}
 for year in years:
     areas = read(dist / f"maps/detail/{year}.json")
     assignments = np.zeros(len(cities), dtype=int)
@@ -50,6 +51,9 @@ for year in years:
         history = snapshots.setdefault(name, [])
         if not history or history[-1] != year:
             history.append(year)
+        style = tail[2] if len(tail) > 2 and isinstance(tail[2], str) else ""
+        if owner != name or style:
+            meta.setdefault(name, {})[str(year)] = [owner, style]
         if names.get(name, {}).get("kind") != "polity":
             continue
         west, south, east, north = bounds
@@ -72,6 +76,6 @@ rows = []
 for city, history in zip(cities, np.array(timeline).T.tolist()):
     changes = [[i, v] for i, v in enumerate(history) if i == 0 or history[i-1] != v]
     rows.append([*city[:3], city[4] if len(city)>4 else "", changes])
-payload = {"years":years, "names":labels, "cities":rows, "snapshots":snapshots}
+payload = {"years":years, "names":labels, "cities":rows, "snapshots":snapshots, "meta":meta}
 (data / "cities.json").write_text(json.dumps(payload, ensure_ascii=False, separators=(",",":")), encoding="utf8")
 print(len(rows), "modern locations,", len(years), "map years,", len(catalog), "mapped names")

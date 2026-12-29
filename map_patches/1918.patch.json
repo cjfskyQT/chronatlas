@@ -1,0 +1,28 @@
+{
+  "year": 1918,
+  "operations": [
+    {
+      "op": "rename",
+      "match": [
+        "Grand Duchy of Finland"
+      ],
+      "name": "Finland",
+      "owner": "Finland",
+      "style": "polity",
+      "_tag": "eu-p2-b2"
+    }
+  ],
+  "references": [
+    "Office of the Historian — Countries: Finland: https://history.state.gov/countries/finland",
+    "Office of the Historian — Milestones: The Paris Peace Conference: https://history.state.gov/milestones/1914-1920/paris-peace"
+  ],
+  "errata": {
+    "zh": "勘误（2026-12-21 追加，欧洲二期二批）：新增 1918 年转折快照（基于 1914 保留一战停战前三大帝国轮廓并更新芬兰独立）。注：1918 年内先后发生《布列斯特和约》（3 月 3 日）、捷克斯洛伐克独立（10 月 28 日）、停战与波兰复国（11 月 11 日）、德意志奥地利（11 月 12 日）、匈牙利（11 月 16 日）与 SHS 王国成立（12 月 1 日），详态衔接 1919 年巴黎和会快照。",
+    "en": "Erratum (added 2026-12-21, Europe Phase 2 Batch 2): Added 1918 transition snapshot (base 1914, reflecting independent Finland while keeping pre-armistice empires). Major late-1918 collapses (Brest-Litovsk Mar 3, Czechoslovakia Oct 28, Armistice/Poland Nov 11, Austria Nov 12, Hungary Nov 16, SHS Kingdom Dec 1) transition in the 1919 snapshot."
+  },
+  "base": 1914,
+  "notes": {
+    "zh": "基于 1914 年底图新增欧洲第二阶段转折快照 1918 年：芬兰大公国独立更名为芬兰（1917-12-06 宣告，1918-01-04 获苏俄承认），保留奥匈、德意志与奥斯曼帝国战末前轮廓。",
+    "en": "Europe Phase 2 transition snapshot for 1918 based on 1914: Finland is separated from the Grand Duchy of Finland (declared Dec 1917, recognized Jan 1918), while preserving pre-armistice Austro-Hungarian, German, and Ottoman empires."
+  }
+}

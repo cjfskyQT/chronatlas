@@ -6,7 +6,7 @@ from pathlib import Path
 
 from shapely.geometry import shape
 
-from .apply import apply_operations
+from .apply import apply_china_layer, apply_operations
 from .feature import Feature
 
 
@@ -24,7 +24,16 @@ class MapSource:
             int(path.name.split(".")[0]): json.loads(path.read_text(encoding="utf8"))
             for path in Path(__file__).parent.glob("*.patch.json")
         }
-        self.years = sorted(self.catalog.keys() | self.patches.keys())
+        china_dir = folder / "china_layers"
+        self.china_layers = (
+            {
+                int(path.stem): json.loads(path.read_text(encoding="utf8"))
+                for path in china_dir.glob("*.json")
+            }
+            if china_dir.exists()
+            else {}
+        )
+        self.years = sorted(self.catalog.keys() | self.patches.keys() | self.china_layers.keys())
         self.building = set()
 
     @cache
@@ -44,19 +53,23 @@ class MapSource:
     @cache
     def snapshot(self, year):
         if year not in self.patches:
-            return self.raw(year)
-        if year in self.building:
-            raise ValueError(f"Circular map patch dependency at {year}")
-        self.building.add(year)
-        try:
-            patch = self.patches[year]
-            base = patch.get("base", year)
-            background = self.raw(year) if base == year else self.snapshot(base)
-            return apply_operations(background, patch["operations"], self.snapshot)
-        except ValueError as error:
-            raise ValueError(f"Patch {year}: {error}") from error
-        finally:
-            self.building.remove(year)
+            features = self.raw(year)
+        else:
+            if year in self.building:
+                raise ValueError(f"Circular map patch dependency at {year}")
+            self.building.add(year)
+            try:
+                patch = self.patches[year]
+                base = patch.get("base", year)
+                background = self.raw(year) if base == year else self.snapshot(base)
+                features = apply_operations(background, patch["operations"], self.snapshot)
+            except ValueError as error:
+                raise ValueError(f"Patch {year}: {error}") from error
+            finally:
+                self.building.remove(year)
+        if year in self.china_layers:
+            features = apply_china_layer(features, self.china_layers[year])
+        return features
 
     @cache
     def upstream(self, year):
@@ -74,10 +87,20 @@ class MapSource:
             return {"year": source_year, "sha": item["sha"], "url": item["download_url"]}
 
         patch = self.patches.get(year)
+        china = self.china_layers.get(year)
         source = {"year": year, "geometrySources": [describe(y) for y in self.upstream(year)]}
         if patch:
-            source.update(notes=patch["notes"], references=patch["references"],
+            refs = list(patch["references"])
+            if china and china.get("source") and china["source"] not in refs:
+                refs.append(china["source"])
+            source.update(notes=patch["notes"], references=refs,
                           baseYear=patch.get("base", year),
+                          kind="corrected" if year in self.catalog else "reconstruction")
+            if patch.get("errata"):
+                source["errata"] = patch["errata"]
+        elif china:
+            source.update(notes=china["note"], references=[china["source"]],
+                          baseYear=year,
                           kind="corrected" if year in self.catalog else "reconstruction")
         else:
             source.update(describe(year), kind="upstream")

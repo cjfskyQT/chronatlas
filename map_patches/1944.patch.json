@@ -1,0 +1,59 @@
+{
+  "year": 1944,
+  "base": 1943,
+  "notes": {
+    "zh": "基于 1943 年底图新增二战逐年快照 1944 年（盟军大反攻）：配合前端按日规则于 1944-08-25（巴黎解放）将法国恢复为自由法国/共和国；比利时、卢森堡（9 月）与希腊（10 月）光复；波罗的海三国重新落入苏联占领。",
+    "en": "WWII annual snapshot 1944 (base 1943, Allied counteroffensive): France flips from German occupation to liberated France on 25 August 1944 via handover.js; Belgium, Luxembourg (Sep), and Greece (Oct) liberated; Baltic states return to Soviet control."
+  },
+  "operations": [
+    {
+      "op": "rename",
+      "match": [
+        "Belgium (German occupation)"
+      ],
+      "name": "Belgium",
+      "owner": "Belgium",
+      "style": "polity",
+      "_tag": "wwii-annual"
+    },
+    {
+      "op": "rename",
+      "match": [
+        "Luxembourg (German occupation)"
+      ],
+      "name": "Luxembourg",
+      "owner": "Luxembourg",
+      "style": "polity",
+      "_tag": "wwii-annual"
+    },
+    {
+      "op": "rename",
+      "match": [
+        "Greece (Axis occupation)"
+      ],
+      "name": "Greece",
+      "owner": "Greece",
+      "style": "polity",
+      "_tag": "wwii-annual"
+    },
+    {
+      "op": "rename",
+      "match": [
+        "Baltic States (German occupation)"
+      ],
+      "name": "Baltic States (Soviet occupation)",
+      "owner": "USSR",
+      "style": "administration",
+      "_tag": "wwii-annual"
+    }
+  ],
+  "references": [
+    "U.S. Holocaust Memorial Museum — World War II in Europe: https://encyclopedia.ushmm.org/content/en/article/world-war-ii-in-europe",
+    "Office of the Historian — Countries: France: https://history.state.gov/countries/france",
+    "U.S. National Archives — World War II Records: https://www.archives.gov/research/military/ww2"
+  ],
+  "errata": {
+    "zh": "勘误（2026-12-21，二战逐年 1944）：1944 年下半年东线（罗马尼亚 8 月、保加利亚 9 月倒戈）与西线诺曼底—阿登战役动态推移剧烈，本图采用年末政权轮廓并以巴黎解放日（1944-08-25）作法国按日切换节点。",
+    "en": "Erratum (2026-12-21, WWII annual 1944): Reflects late-1944 liberation state at country level with exact Paris Liberation switch (25 Aug 1944) for France; shifting Eastern and Western fronts remain documented in event animations."
+  }
+}

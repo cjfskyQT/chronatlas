@@ -1,0 +1,50 @@
+{
+  "year": -1750,
+  "base": -2000,
+  "operations": [
+    {
+      "op": "rename",
+      "match": [
+        "Ur"
+      ],
+      "name": "Babylonia",
+      "owner": "Babylonia",
+      "style": "polity",
+      "_tag": "ancient-10n"
+    },
+    {
+      "op": "rename",
+      "match": [
+        "Hittites"
+      ],
+      "name": "Anatolian Bronze Age kingdoms",
+      "owner": "Anatolian Bronze Age kingdoms",
+      "style": "culture",
+      "_tag": "ancient-10n"
+    },
+    {
+      "op": "rename",
+      "match": [
+        "Norte Chico"
+      ],
+      "name": "Andean coastal societies",
+      "owner": "Andean coastal societies",
+      "style": "culture",
+      "_tag": "ancient-10n"
+    }
+  ],
+  "references": [
+    "OpenStax World History Vol. 1 — Ancient Near East: https://openstax.org/books/world-history-volume-1/pages/3-2-mesopotamia",
+    "UNESCO World Heritage Centre — Sacred City of Caral-Supe (1269): https://whc.unesco.org/en/list/1269/",
+    "UNESCO World Heritage Centre — Dholavira (1645): https://whc.unesco.org/en/list/1645/",
+    "UNESCO World Heritage Centre — Hattusha (377): https://whc.unesco.org/en/list/377/"
+  ],
+  "errata": {
+    "zh": "勘误（2026-12-21 追加，考古 10 节点补齐）：① 乌尔第三王朝已于前 2004 年终结，故将底图 Ur 改标为古巴比伦尼亚 Babylonia（汉谟拉比在位约前 1792–前 1750 年；注：沿用前 2000 年几何时苏萨仍被并入，当时苏萨实属埃兰，待后续两河专项切分）；② 哈图沙赫梯都城阶段始于约前 1650 年，故暂改标文化层 Anatolian Bronze Age kingdoms；③ 卡拉尔—苏佩早期都市窗口止于约前 1800 年，故改标 Andean coastal societies；迈锡尼、梯林斯与波弗蒂波因特尚未进入本图遗址窗口，多拉维拉（-2000 至 -1500）仍属印度河文明后期活跃遗址。",
+    "en": "Erratum (added 2026-12-21, Archaeology 10-node gap snapshots): (1) Ur III fell c. 2004 BCE, so Ur is renamed Babylonia (Old Babylonian Empire, Hammurabi c. 1792-1750 BCE; note inherited 2000 BCE geometry still includes Susa, which belonged to Elam). (2) Hattusha's Hittite capital phase began c. 1650 BCE, so Hittites is relabeled culture-layer Anatolian Bronze Age kingdoms. (3) Caral-Supe's primary window ended c. 1800 BCE, so Norte Chico is relabeled Andean coastal societies. Mycenae, Tiryns, and Poverty Point lie outside this window; Dholavira remains active."
+  },
+  "notes": {
+    "zh": "补齐全球考古 10 节点缺口快照前 1750 年（基于前 2000 年底图）：修正乌尔第三王朝为古巴比伦尼亚，安纳托利亚改标青铜时代诸邦，秘鲁沿海改标早期沿海社会；中国二里头时期沿用夏朝示意轮廓，印度河晚期多拉维拉仍处活跃区间。",
+    "en": "Fills the 1750 BCE archaeology 10-node gap snapshot (base 2000 BCE): renames Ur III to Babylonia (Old Babylonian period under Hammurabi), Anatolia to Bronze Age kingdoms prior to Hattusha's c. 1650 BCE capital phase, and Norte Chico to Andean coastal societies after Caral's early urban window. China aligns with Erlitou/Xia; Dholavira remains active."
+  }
+}
