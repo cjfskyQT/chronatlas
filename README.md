@@ -12,9 +12,11 @@ A zero-build, bilingual world-history atlas: a 3D globe and 2D territory maps si
 
 ## 在线预览 · Live
 
-**https://cjfskyQT.github.io/chronatlas/**
+**https://cjfskyqt.github.io/chronatlas/**
 
-> 该站点由本仓库 `dist/` 目录经 GitHub Pages 发布（`gh-pages` 分支）。仓库 `main` 分支是数据与脚本的源，`gh-pages` 只是构建产物的发布副本。
+> 该站点由本仓库 `dist/` 目录经 GitHub Pages 发布（`gh-pages` 分支，源为 `main`）。仓库 `main` 分支是数据与脚本的源，`gh-pages` 只是构建产物的发布副本；改动 `dist/` 后需重新发布。线上实测（2026-12-31）：首页与数据文件全部可取，86 条都城、115 条引文、21 张导览卡在浏览器端正常加载，console 无报错。
+
+**仓库地址**：https://github.com/cjfskyQT/chronatlas
 
 ---
 
