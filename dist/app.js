@@ -559,8 +559,8 @@ function sourcesPage(content){
   content.append(guide);
   const mapNote=document.createElement("p");
   mapNote.textContent=t(
-    `疆域层包含 ${years.length} 幅地图。边界为近似范围，虚线表示概略范围或地方治理。点右上角地图年份可查看该图的资料年代与说明。地表采用现代影像。`,
-    `${years.length} snapshots show approximate extents. Dashed lines mark generalized outlines or local administration. Select the map year for its source dates and notes. The globe uses modern imagery.`
+    `疆域层包含 ${years.length} 幅世界底图，另叠加 ${chinaStages.length} 期中国分期图层（春秋战国、秦唐、明清、民国），放大后另有 ${years.length} 幅近景特写。边界为近似范围，虚线表示概略范围或地方治理。点右上角地图年份可查看该图的资料年代与说明。地表采用现代影像。`,
+    `${years.length} world snapshots, plus ${chinaStages.length} Chinese period stages (Spring and Autumn to Warring States, Qin to Tang, Ming and Qing, Republic of China) and ${years.length} close-range views. Boundaries are approximate; dashed lines mark generalized outlines or local administration. Select the map year for its source dates and notes. The globe uses modern imagery.`
   );
   content.append(mapNote);
 
