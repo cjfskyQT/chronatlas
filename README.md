@@ -2,9 +2,9 @@
 
 **交互式世界历史地图 · Interactive world history atlas**
 
-一个零构建的中英双语历史地图站点：3D 地球与 2D 疆域图同屏，488 条可溯源事件、100 幅历史疆域快照、86 座带一手史籍引文的都城、21 张时期导览卡，全部数据随时间轴联动。
+一个零构建的中英双语历史地图站点：3D 地球与 2D 疆域图同屏，500 条可溯源事件、484 幅历史疆域快照、86 座带一手史籍引文的都城、21 张时期导览卡，全部数据随时间轴联动。
 
-A zero-build, bilingual world-history atlas: a 3D globe and 2D territory maps side by side, driven by one timeline across 488 sourced events, 100 territory snapshots, 86 capitals with verbatim primary-history citations, and 21 period guide cards.
+A zero-build, bilingual world-history atlas: a 3D globe and 2D territory maps side by side, driven by one timeline across 500 sourced events, 484 territory snapshots, 86 capitals with verbatim primary-history citations, and 21 period guide cards.
 
 ![时境 3D 地球与丝绸之路](docs/images/globe-silk-road.jpg)
 
@@ -14,7 +14,7 @@ A zero-build, bilingual world-history atlas: a 3D globe and 2D territory maps si
 
 **https://cjfskyqt.github.io/chronatlas/**
 
-> 该站点由本仓库 `dist/` 目录经 GitHub Pages 发布（`gh-pages` 分支，源为 `main`）。仓库 `main` 分支是数据与脚本的源，`gh-pages` 只是构建产物的发布副本；改动 `dist/` 后需重新发布。线上实测（2026-12-31）：首页与数据文件全部可取，86 条都城、115 条引文、21 张导览卡在浏览器端正常加载，console 无报错。
+> 该站点由本仓库 `dist/` 目录经 GitHub Pages 发布（`gh-pages` 分支，源为 `main`）。仓库 `main` 分支是数据与脚本的源，`gh-pages` 只是构建产物的发布副本；改动 `dist/` 后需重新发布。线上实测（2026-12-31，Pages 状态 `built`）：首页与数据文件全部可取，500 条事件、86 条都城、115 条引文、21 张导览卡在浏览器端正常加载，console 无报错。
 
 **仓库地址**：https://github.com/cjfskyQT/chronatlas
 
@@ -28,9 +28,9 @@ A zero-build, bilingual world-history atlas: a 3D globe and 2D territory maps si
 | :--- | :--- | :--- |
 | **动画** | 无播放/暂停/倍速，只能手动步进 | 网页端原生动画：时间轴播放、1×/2×/4× 倍速、疆域渐进变迁 |
 | **语言** | 纯英文界面 | 完整双语，**中英文分别撰写**，不是机翻 |
-| **内容广度** | 偏军事政治与欧美史 | 11 类主题、12 个区域，488 条事件 |
+| **内容广度** | 偏军事政治与欧美史 | 11 类主题、12 个区域，500 条事件 |
 | **说明深度** | Factoid 短句 + 维基摘录 | 事件含背景/经过/影响/争议/出处；**都城附一手史籍卷次与逐字校验的原文引文** |
-| **可核验性** | 边界无逐图出处说明 | 100 幅疆域图各有补丁文件、双语说明、史料链接与局限声明 |
+| **可核验性** | 边界无逐图出处说明 | 484 幅疆域快照各有双语说明、史料链接与局限声明，其中 100 幅世界底图另有可重放的补丁文件 |
 
 ---
 
@@ -38,7 +38,7 @@ A zero-build, bilingual world-history atlas: a 3D globe and 2D territory maps si
 
 - **双视图联动**：3D 地球（球面投影 + 地形晕渲）与 2D 疆域图共享同一时间轴，可任意切换、缩放、拖动。
 - **时间轴与疆域演变**：底栏时间轴覆盖前 3000 年至今，拖动即进入疆域模式，按最近的资料年份取图；播放键按资料年代演变。
-- **9 类事件筛选 + 全站检索**：政权与疆域、战争与冲突、科技与发明、变法与改革、制度与法律、革命与起义、外交与条约、贸易与交通、探索与远征。
+- **11 类事件筛选 + 全站检索**：政权与疆域、战争与冲突、科技与发明、变法与改革、制度与法律、革命与起义、外交与条约、贸易与交通、探索与迁徙、文化与宗教、自然灾害。
 - **都城标注**：疆域模式下标出当年在用的都城（金色圆点），点击查看朝代、今地、都城时期、说明、坐标口径与一手史籍出处。
 - **时期导览卡**：21 张，每张写明起止年代、当期都城、期内大事与本期说明，中英文各自撰写。
 - **数据源与声明页**：逐项列出内容、来源、授权与口径说明，并列出"已核对但未纳入产物"的来源及其理由。
@@ -60,14 +60,14 @@ A zero-build, bilingual world-history atlas: a 3D globe and 2D territory maps si
 
 | 项目 | 数量 | 说明 |
 | :--- | ---: | :--- |
-| 事件条目 | 488 | 分布在 39 个事件包文件中 |
-| 事件类型 | 11 | 状态、战争、改革、技术、文化、外交等 |
+| 事件条目 | 500 | 12 条内置事件 + 39 个事件包文件共 488 条，id 全局唯一 |
+| 事件类型 | 11 | 政权与疆域、战争与冲突、科技与发明、变法与改革、制度与法律、革命与起义、外交与条约、贸易与交通、探索与迁徙、文化与宗教、自然灾害 |
 | 覆盖区域 | 12 | 东亚、欧洲、南亚、东南亚、中亚、西亚、北非、撒哈拉以南非洲、北美、南美、中美洲加勒比、大洋洲 |
-| 疆域快照 | 100 | 春秋战国 72 期、秦至明初 170 期中的关键年份、明清 30 期、民国 12 期 |
+| 疆域快照 | 484 | 世界宏观图 100 幅 + 近景特写 100 幅 + 中国分期图层 284 期（春秋战国 72 / 秦唐 170 / 明清 30 / 民国 12） |
 | 疆域补丁 | 100 | `map_patches/{year}.patch.json`，逐图双语说明 + 史料链接 + 有序操作 |
 | 都城 | 86 | 每条附一手史籍卷次 |
 | 一手引文 | 115 | 逐字取自卷次正文，构建时校验 |
-| 时期导览卡 | 21 | 收录期内大事 77 条 |
+| 时期导览卡 | 21 | 收录期内大事 77 处引用（68 条不重复事件） |
 | 城市坐标 | 7 342 | Natural Earth 1:10m 居民点 + 海岸线 + 河流 |
 | 站点体积 | 87.2 MB / 585 文件 | `dist/` 全量 |
 
@@ -165,7 +165,7 @@ node atlas-tools\preview.cjs  # 桌面/移动端渲染截图
 
 - 历史疆域为**示意性近似**，不是测绘成果，也不用于任何领土主张；虚线面表示概略范围或地方治理。
 - 都城坐标落在古城遗址点或今地城市索引上，条目之间口径不完全一致，卡片内逐条注明。
-- 100 幅疆域图的关键年之间保留图源精度，视觉上只改变透明度，**不插值控制边界**。
+- 484 幅疆域快照的关键年之间保留图源精度，视觉上只改变透明度，**不插值控制边界**。
 - 事件库仍在扩充，部分时期（如东晋十六国、西晋）导览卡的大事条目偏少。
 - 中英文分别撰写，详略不逐句对应。
 
@@ -177,7 +177,7 @@ node atlas-tools\preview.cjs  # 桌面/移动端渲染截图
 
 ## English overview
 
-**ChronAtlas** is a zero-build, bilingual interactive atlas of world history. A 3D globe and 2D territory maps share a single timeline spanning 3000 BCE to the present, with 488 sourced events across 12 regions and 11 themes, 100 territory snapshots, 86 capitals, and 21 period guide cards.
+**ChronAtlas** is a zero-build, bilingual interactive atlas of world history. A 3D globe and 2D territory maps share a single timeline spanning 3000 BCE to the present, with 500 sourced events across 12 regions and 11 themes, 484 territory snapshots, 86 capitals, and 21 period guide cards.
 
 What makes it different from comparable sites:
 
