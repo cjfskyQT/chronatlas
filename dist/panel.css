@@ -58,6 +58,30 @@ body.closeup #caravan{display:none}
 .editForm button{background:#ecc889;color:#121926}
 #adminStatus{font-size:14px;color:#ffd296;margin:8px 0}
 #content .help{font-size:14px;line-height:1.6}
+.sourceTable{width:100%;border-collapse:collapse;margin:12px 0 18px;font-size:14px;line-height:1.6}
+.sourceTable th,.sourceTable td{text-align:left;vertical-align:top;padding:7px 10px 7px 0;border-bottom:1px solid #b8cfee22}
+.sourceTable th{color:#f4d399;font-weight:600;white-space:nowrap}
+.sourceTable td:first-child{white-space:nowrap;color:#e9eef5}
+.sourceTable .sourceNote{border-bottom:1px solid #b8cfee33;color:#a9b8ca;font-size:13px;padding-top:0}
+.sourceList{margin:10px 0 20px}
+.sourceRow{border-top:1px solid #b8cfee22;padding:10px 0 12px}
+.sourceRow:first-child{border-top:0}
+.sourceRow b{color:#f0f4fa}
+.sourceFields{display:flex;flex-wrap:wrap;gap:4px 10px;margin:5px 0 4px;font-size:14px;align-items:baseline}
+.sourceLabel{color:#8fa2b8;font-size:12px;min-width:2.6em}
+.sourceNote{color:#a9b8ca;font-size:13px;line-height:1.65;margin:4px 0 0}
+.excludedRow{border-left:2px solid #b8cfee2e;padding:2px 0 2px 12px;margin:10px 0}
+.excludedRow b{color:#e9eef5}
+.excludedRow p{margin:4px 0}
+.excludedRow a{font-size:13px;word-break:break-all}
+#content .samples{display:grid;grid-template-columns:repeat(auto-fill,minmax(116px,1fr));gap:6px;margin:8px 0 16px}
+#content .samples button{padding:7px 10px;text-align:left;font-size:14px;line-height:1.35;background:#0d1f3588;border:1px solid #b8cfee2e;border-radius:6px;color:#dbe5f0}
+#content .samples button:hover{background:#eac57c1c;border-color:#eac57c66}
+.capitalSources{margin:6px 0 12px}
+.capitalSources p{margin:6px 0 2px}
+.capitalSources .retrieved{color:#8fa2b8;font-size:12px}
+.sourceQuote{margin:2px 0 10px;padding:6px 10px;border-left:2px solid #f4d39955;color:#e4ecf5;font-size:13px;line-height:1.65;background:#0b192d66}
+#profileBody .liveCapital{border-color:#ffdf9e;color:#ffe9c2}
 @media(max-width:1270px) and (min-width:801px){
  body:not(.folded){--panel:212px}#sidebar{width:212px;padding:14px 12px 0}
  .actions button{padding:0 11px}.actions{gap:8px}

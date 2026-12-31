@@ -2,7 +2,7 @@ import {surface} from "./surface.js";
 import {effect} from "./effects.js";
 import * as THREE from "./three.js";
 import { miniatures } from "./miniatures.js";
-import { texture,previousTexture,transitionMix,highlightCapital,mapPixels,configureTexture,drawVectorTerritories,drawPolityLabels,drawHandoverLabels,setVisibility } from "./territory.js";
+import { texture,previousTexture,transitionMix,highlightCapital,mapPixels,configureTexture,drawVectorTerritories,drawPolityLabels,drawHandoverLabels,drawCapitalMarkers,setVisibility } from "./territory.js";
 import { createTileLayer } from "./tiles.js";
 
 const rad = Math.PI / 180;
@@ -182,7 +182,8 @@ let lang=0,selected=-1,tour=null,following=false,modelBox=null;
 let viewMode="3d";
 const layers={geography:true,borders:true,cultures:false,earlyChina:true,ancientWorld:true,hdTiles:true,relief:false,labels:true,route:true,grid:false};
 let onPlace=()=>{},onManual=()=>{},onRegion=()=>{},mapData,priorMapData;
-let onEarlySite=()=>{},earlySites=[],ancientSites=[],earlyHits=[];
+let onEarlySite=()=>{},onCapital=()=>{},earlySites=[],ancientSites=[],earlyHits=[];
+let capitalRows=[],capitalYear=null,capitalHits=[];
 let renderedMix=1;
 const pos = ([lng,latitude]) => new THREE.Vector3(
   Math.sin(lng*rad)*Math.cos(latitude*rad), Math.sin(latitude*rad), Math.cos(lng*rad)*Math.cos(latitude*rad)
@@ -353,6 +354,7 @@ function updateScaleBar(){
 }
 function drawDetail(vecBlend,mix){
   cityHits=[];
+  capitalHits=[];
   if(detail.width!==overlay.width||detail.height!==overlay.height){
     detail.width=overlay.width;detail.height=overlay.height;dc.setTransform(pixel,0,0,pixel,0,0);
   }
@@ -395,6 +397,9 @@ function drawDetail(vecBlend,mix){
     polityBoxes=drawPolityLabels(dc,w,h,project,pos,zoom,lang,vecBlend*mix,viewBox,eventBoxes);
   }
   if(layers.borders&&layers.labels)drawHandoverLabels(dc,w,h,project,pos,zoom,lang);
+  if(layers.borders&&layers.labels){
+    capitalHits=drawCapitalMarkers(dc,w,h,project,pos,zoom,lang,capitalRows,capitalYear,polityBoxes);
+  }
   if(!needGeo||!geography||geography.loading)return;
   const occupied=[];
   dc.font="13px Segoe UI, Microsoft Yahei, sans-serif";
@@ -882,6 +887,8 @@ stage.addEventListener("pointerup",e=>{
   if(!dragged){
     const earlyHit=earlyHits.find(p=>Math.hypot(p.x-e.clientX,p.y-e.clientY)<9);
     if(earlyHit)return onEarlySite(earlyHit.site.id);
+    const capitalHit=capitalHits.find(p=>Math.hypot(p.x-e.clientX,p.y-e.clientY)<10);
+    if(capitalHit)return onCapital(capitalHit.city);
     const group=visibleMarkers.find(p=>Math.hypot(p.x-e.clientX,p.y-e.clientY)<15);
     if(group){chooseMarker(group.items.map(m=>m.index));return}
     const hit=labels.find(l=>{
@@ -945,12 +952,17 @@ stage.onkeydown=e=>{
   }
 };
 export const globe={
-  setup(place,move,region,city,earlySite){onPlace=place;onManual=move;onRegion=region;onCity=city;onEarlySite=earlySite},
+  setup(place,move,region,city,earlySite,capital){onPlace=place;onManual=move;onRegion=region;onCity=city;onEarlySite=earlySite;onCapital=capital},
   setArchaeologicalSites(chinaSites, worldSites){
     earlySites=chinaSites.map(site=>({site,node:pos(site.coords)}));
     ancientSites=worldSites.map(site=>({site,node:pos(site.coords)}));
     earlyHits=[];
     overlayDirty=true;
+  },
+  setCapitals(rows, year){
+    capitalRows=rows||[];
+    capitalYear=year;
+    dirty=true;
   },
   view(){
     const [x,y,z]=target||[lon,lat,zoom];

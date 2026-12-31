@@ -12,6 +12,9 @@ import {earlyChinaStages,earlyChinaStart,earlyChinaEnd,earlyChinaSitesAt,earlyCh
 let fullList=events(),routes=fullList;
 const active=new Set(JSON.parse(localStorage.getItem("atlas.types")||"null")||categories().map(c=>c.id));
 import {chinaAt,chinaEnd,chinaStages,chinaSources,chinaNote,chinaPeriod} from "./maps/china-stages.js";
+import {loadCapitals,capitalsForYear} from "./maps/capitals.js";
+import {loadPeriods} from "./maps/periods.js";
+import {SOURCE_ROWS,EXCLUDED_ROWS,DISCLAIMERS} from "./maps/sources-page.js";
 let historyMode=false,historyTimer,mapYear,loading=0,culturesManual=false;
 let pendingMap, pickSequence=0;
 let observedHash=location.hash;
@@ -482,7 +485,7 @@ globe.setup(showPlace,manual,async (lon,lat)=>{
   const name=regionAt(lon,lat,1);
   if(name)inspect("region",name);
   else toast(t("该区域暂无标注","No mapped region here"));
-},city=>inspect("city",city.slice(0,2).join(",")),site=>inspect("earlySite",site));
+},city=>inspect("city",city.slice(0,2).join(",")),site=>inspect("earlySite",site),capital=>inspect("capital",capital.id));
 $("tour").onclick=()=>start(false);
 $("play").onclick=()=>historyMode?playHistory():start(true);
 $("stop").onclick=()=>endTour();
@@ -543,6 +546,131 @@ function list(mode){
   if(!$("content").childElementCount)$("content").textContent=mode==="favorites"?t("还没有收藏。点击事件旁的书签即可收藏。","Use the bookmark beside an event to save it here."):t("没有找到匹配的事件或地点","No matching event or place.");
 }
 function link(url,label){return '<a target="_blank" rel="noopener noreferrer" href="'+escapeText(url)+'">'+label+'</a>'}
+function sourcesPage(content){
+  const L=language?"en":"zh";
+  const heading=document.createElement("h3");
+  heading.textContent=t("使用说明","How to use");
+  content.append(heading);
+  const guide=document.createElement("p");
+  guide.textContent=t(
+    "3D 地球可拖动旋转，滚轮或双指捏合缩放。2D 地图可拖动或用手指滑动平移，使用滚轮、双指捏合或加减按钮缩放。点击地名定位。左侧可多选分类。拖动时间轴进入疆域模式，地图采用最近的资料年份，底部播放键按资料年代演变。放大后，地图显示所选年份前后各 100 年的事件点。左侧列表不限年代。",
+    "In 3D, drag to rotate and scroll or pinch to zoom. In 2D, drag or swipe to pan. Scroll, pinch, or use the zoom buttons to zoom. Select a label to locate a place. Filter events on the left. Scrubbing opens territory mode using the nearest mapped year. Play steps through snapshots. Zoom in for events within 100 years of the selected year. The sidebar includes all dates."
+  );
+  content.append(guide);
+  const mapNote=document.createElement("p");
+  mapNote.textContent=t(
+    `疆域层包含 ${years.length} 幅地图。边界为近似范围，虚线表示概略范围或地方治理。点右上角地图年份可查看该图的资料年代与说明。地表采用现代影像。`,
+    `${years.length} snapshots show approximate extents. Dashed lines mark generalized outlines or local administration. Select the map year for its source dates and notes. The globe uses modern imagery.`
+  );
+  content.append(mapNote);
+
+  const capitalNote=document.createElement("p");
+  capitalNote.textContent=t(
+    "疆域模式下地图会标出当年在用的都城（金色圆点）。点击圆点可查看该城的都城时期、说明、坐标口径与一手史籍出处。",
+    "In territory mode the map marks the capitals in use that year (gold dots). Select one to see its capital period, note, coordinate basis and primary-history sources."
+  );
+  content.append(capitalNote);
+
+  const guideHeading=document.createElement("h3");
+  guideHeading.textContent=t("时期导览","Period guides");
+  content.append(guideHeading);
+  const guideNote=document.createElement("p");
+  guideNote.textContent=t(
+    "每个历史时期都有一张导览卡，写明起止年代、当期都城、期内事件与数据声明。",
+    "Every period has a guide card with its date range, the capitals of the time, the events inside it, and a statement of what the data does and does not claim."
+  );
+  content.append(guideNote);
+  const guideList=document.createElement("div");
+  guideList.className="samples";
+  content.append(guideList);
+  loadPeriods().then(periods=>{
+    guideList.replaceChildren();
+    for(const period of periods){
+      const button=document.createElement("button");
+      button.textContent=(language?period.titleEn:period.titleZh);
+      button.title=date(period.fromYear)+" – "+date(period.toYear);
+      button.onclick=()=>{dialog.close();inspect("period",period.key);};
+      guideList.append(button);
+    }
+  });
+
+  const sourceHeading=document.createElement("h3");
+  sourceHeading.textContent=t("数据来源与授权","Sources and licences");
+  content.append(sourceHeading);
+  const table=document.createElement("div");
+  table.className="sourceList";
+  for(const row of SOURCE_ROWS){
+    const box=document.createElement("div");
+    box.className="sourceRow";
+    const title=document.createElement("b");
+    title.textContent=row[L].title;
+    box.append(title);
+    const fields=document.createElement("div");
+    fields.className="sourceFields";
+    const sourceLabel=document.createElement("span");
+    sourceLabel.className="sourceLabel";
+    sourceLabel.textContent=t("来源","Source");
+    const sourceValue=document.createElement("span");
+    if(row.url){
+      const anchor=document.createElement("a");
+      anchor.href=row.url;
+      anchor.target="_blank";
+      anchor.rel="noopener noreferrer";
+      anchor.textContent=row[L].source;
+      sourceValue.append(anchor);
+    }else{
+      sourceValue.textContent=row[L].source;
+    }
+    const licenseLabel=document.createElement("span");
+    licenseLabel.className="sourceLabel";
+    licenseLabel.textContent=t("授权","Licence");
+    const licenseValue=document.createElement("span");
+    licenseValue.textContent=row[L].license;
+    fields.append(sourceLabel,sourceValue,licenseLabel,licenseValue);
+    box.append(fields);
+    const note=document.createElement("p");
+    note.className="sourceNote";
+    note.textContent=row[L].note;
+    box.append(note);
+    table.append(box);
+  }
+  content.append(table);
+
+  const excludedHeading=document.createElement("h3");
+  excludedHeading.textContent=t("已核对但未纳入产物的来源","Consulted but not included");
+  content.append(excludedHeading);
+  for(const row of EXCLUDED_ROWS){
+    const box=document.createElement("div");
+    box.className="excludedRow";
+    const title=document.createElement("b");
+    title.textContent=row[L].title;
+    const reason=document.createElement("p");
+    reason.textContent=row[L].reason;
+    box.append(title,reason);
+    if(row.url){
+      const anchor=document.createElement("a");
+      anchor.href=row.url;
+      anchor.target="_blank";
+      anchor.rel="noopener noreferrer";
+      anchor.textContent=row.url;
+      box.append(anchor);
+    }
+    content.append(box);
+  }
+
+  const disclaimerHeading=document.createElement("h3");
+  disclaimerHeading.textContent=t("声明","Disclaimer");
+  content.append(disclaimerHeading);
+  for(const line of DISCLAIMERS[L]){
+    const p=document.createElement("p");
+    p.textContent=line;
+    content.append(p);
+  }
+
+  const links=document.createElement("p");
+  links.innerHTML=link("maps/sources.json",t("地图版本","Map versions"))+link("maps-license.txt","GPL-3.0")+link("three-license.txt","Three.js");
+  content.append(links);
+}
 function open(mode){
   setCinema(false);
   if(mode==="detail")return inspect("event",current.id);
@@ -551,9 +679,7 @@ function open(mode){
   $("query").hidden=!["search","catalog"].includes(mode);$("query").value="";
   const content=$("content");content.replaceChildren();
   if(mode==="stories"){storyList()}else if(mode==="edit"){editor(content,t,refreshLibrary)}else if(mode==="info"){
-    content.innerHTML="<p>"+t("3D 地球可拖动旋转，滚轮或双指捏合缩放。2D 地图可拖动或用手指滑动平移，使用滚轮、双指捏合或加减按钮缩放。点击地名定位。左侧可多选分类。拖动时间轴进入疆域模式，地图采用最近的资料年份，底部播放键按资料年代演变。放大后，地图显示所选年份前后各 100 年的事件点。左侧列表不限年代。","In 3D, drag to rotate and scroll or pinch to zoom. In 2D, drag or swipe to pan. Scroll, pinch, or use the zoom buttons to zoom. Select a label to locate a place. Filter events on the left. Scrubbing opens territory mode using the nearest mapped year. Play steps through snapshots. Zoom in for events within 100 years of the selected year. The sidebar includes all dates.")+"</p><p>"+
-      t(`疆域层包含 ${years.length} 幅地图。边界为近似范围，虚线表示概略范围或地方治理。点右上角地图年份可查看该图的资料年代与说明。地表采用现代影像。`,`${years.length} snapshots show approximate extents. Dashed lines mark generalized outlines or local administration. Select the map year for its source dates and notes. The globe uses modern imagery.`)+"</p>"+
-      link("https://github.com/aourednik/historical-basemaps","A. Ourednik · Historical Basemaps")+link("maps-license.txt","GPL-3.0")+link("maps/sources.json",t("地图版本","Map versions"))+link("https://science.nasa.gov/resource/blue-marble/","NASA Blue Marble")+link("https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9","Esri World Imagery / Relief")+link("https://github.com/vasturiano/three-globe/tree/master/example/img",t("地球纹理","Earth textures"))+link("https://www.naturalearthdata.com/","Natural Earth")+link("three-license.txt","Three.js");
+    sourcesPage(content);
   }else{
     $("query").oninput=()=>list(mode);list(mode);
   }
@@ -774,6 +900,13 @@ function playHistory(){
   if(historyTimer){stopHistory();return}
   historyTimer=setInterval(()=>stepMap(1,true),2300/speed);stepMap(1,true);
 }
+// Capital markers follow the timeline year. The dataset is fetched once and
+// reused, so scrubbing the timeline only filters in memory.
+async function updateCapitals(){
+  const rows=await loadCapitals();
+  if(!rows.length){globe.setCapitals([],null);return}
+  globe.setCapitals(capitalsForYear(year,rows),year);
+}
 async function updateMap(){
   const request=++loading;
   $("explore").classList.toggle("active",!historyMode);
@@ -786,6 +919,7 @@ async function updateMap(){
     mapYear=result;
     globe.setArchaeologicalSites(earlyChinaSitesAt(year),historyMode?ancientWorldSitesAt(year):[]);
     globe.mapped();
+    await updateCapitals();
     const archaeology=year>=earlyChinaStart&&year<earlyChinaEnd;
     const mapLabel=archaeology||year!==result?t("底图 · ","Basemap · "):t("疆域 · ","Map · ");
     $("snapshot").textContent=(globe.layers.borders||globe.layers.cultures)?(chinaAt(year)?(chinaAt(year).source?t("分期 · ","Map · "):t("列国 · ","States · "))+date(year):mapLabel+date(result)):t("显示疆域","Show regions");

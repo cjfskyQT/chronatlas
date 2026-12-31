@@ -104,6 +104,54 @@ export function drawHandoverLabels(ctx,w,h,project,pos,zoom,lang){
   }
   ctx.restore();
 }
+// Capital-city markers. The dataset carries one row per city-and-dynasty,
+// so the same place can hold the capital in several periods (Luoyang, for
+// instance). The caller passes the rows whose capital period covers the
+// year on screen, and the label follows the regime that actually held the
+// city in that year.
+export function drawCapitalMarkers(ctx,w,h,project,pos,zoom,lang,rows,year,occupied){
+  const hits=[];
+  if(!rows?.length||year===null||year===undefined)return hits;
+  // Capitals belong to the territory map, so they follow the polity layer.
+  if(!showPolities||zoom<2.05)return hits;
+  const placed=occupied||[];
+  ctx.save();
+  ctx.font="600 12px \"Songti SC\",\"Noto Serif CJK SC\",Georgia,serif";
+  ctx.textBaseline="middle";
+  ctx.textAlign="left";
+  for(const row of rows){
+    const p=project(pos([row.lon,row.lat]));
+    // In 2D the projection always reports z=1, so the horizon test only
+    // applies in 3D. The screen-bounds test covers both.
+    if(p.z<=0||p.x<18||p.x>w-18||p.y<76||p.y>h-96)continue;
+    const label=lang?row.cityEn:row.city;
+    const width=ctx.measureText(label).width;
+    const left=p.x+9,right=left+width;
+    if(right>w-6)continue;
+    // Keep labels from stacking on top of one another or over polity names.
+    if(placed.some(b=>Math.abs(b.y-p.y)<17&&left<b.right+5&&right>b.left-5))continue;
+    placed.push({left,right,y:p.y});
+
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,4.6,0,Math.PI*2);
+    ctx.fillStyle="#0b192df2";
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,2.9,0,Math.PI*2);
+    ctx.fillStyle="#ffdf9e";
+    ctx.fill();
+
+    ctx.fillStyle="#0b192df0";
+    ctx.fillRect(left-4,p.y-9,width+8,18);
+    ctx.fillStyle="#fff1da";
+    ctx.fillText(label,left,p.y);
+
+    hits.push({x:p.x,y:p.y,city:row});
+  }
+  ctx.restore();
+  return hits;
+}
+
 let showPolities=true,showCultures=false;
 let i18n={},aliasColor=new Map(),ownColor=new Set(),colorCache=new Map(),metaReady=false,metaPromise=null;
 

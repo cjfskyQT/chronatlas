@@ -7,12 +7,16 @@ import {translate, nearest, ensureMeta} from "./territory.js";
 import {getDetails} from "./library.js";
 import {parseDate, displayDate} from "./calendar.js";
 import {earlyChinaSites,earlyChinaOutline} from "./maps/early-china.js";
+import {loadCapitals} from "./maps/capitals.js";
+import {loadPeriods} from "./maps/periods.js";
 
 const panel = document.getElementById("inspector");
 const body = document.getElementById("profileBody");
 const tabs = document.getElementById("profileTabs");
 let zhouCities,imperialCities,mqCities,mgCities,chinaRegional={};
 let atlas, profiles, comparisons, sourcesByYear = new Map(), request, selection, renderId = 0;
+let capitals=[];
+let periods=[];
 async function loadProfiles(){
   if (!request) {
     request = Promise.all([
@@ -48,6 +52,36 @@ function sources(entries){
     link.target = "_blank";
     link.rel = "noopener noreferrer";
   }
+}
+// Capital citations carry the sentence that attests the capital status, so
+// the reader can check the claim against the volume itself.
+function quotedSources(entries,label){
+  const box = document.createElement("div");
+  box.className = "capitalSources";
+  for (const entry of entries){
+    const line = document.createElement("p");
+    const link = document.createElement("a");
+    link.href = entry.url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = entry.title;
+    line.append(link);
+    if (entry.retrieved){
+      const stamp = document.createElement("span");
+      stamp.className = "retrieved";
+      stamp.textContent = " · " + entry.retrieved;
+      line.append(stamp);
+    }
+    box.append(line);
+    if (entry.quote){
+      const quote = document.createElement("blockquote");
+      quote.className = "sourceQuote";
+      quote.textContent = entry.quote;
+      box.append(quote);
+    }
+  }
+  if (label) add("h3",label);
+  body.append(box);
 }
 function atYear(changes, yearIndex){
   return atlas.names[changes.findLast(([i])=>i<=yearIndex)?.[1]];
@@ -393,6 +427,78 @@ export function createInspector({t,lang,all,year,selectedDate,visit,move,jump,ma
     sources(site.sources);
     if(focus)move(...site.coords,9);
   }
+  function capitalView(id){
+    const capital=capitals.find(c=>c.id===id);
+    if(!capital)return close();
+    const active=capital.spans?.some(([from,to])=>year()>=from&&year()<=to);
+    kind.textContent=t("都城","Capital city")+" · "+capital.dynastyZh;
+    title.textContent=lang()?capital.cityEn:capital.city;
+    const alternate=lang()?capital.city:capital.cityEn;
+    if(alternate!==title.textContent)add("p",alternate);
+    if(capital.modern&&capital.modern!==capital.city){
+      add("h3",t("今地","Modern location"));
+      add("p",lang()?(capital.modernEn||capital.modern):capital.modern);
+    }
+    if(capital.spans?.length){
+      add("h3",t("都城时期","Capital period"));
+      add("p",capital.spans.map(([from,to])=>when(from)+" – "+when(to)).join(" · "));
+    }
+    if(active){
+      const note=add("small",t("当前年份处于该都城时期。","This capital was in use in the year shown."));
+      note.className="activeNote";
+    }
+    const remark=lang()?capital.remarkEn:capital.remark;
+    if(remark){
+      add("h3",t("说明","Note"));
+      add("p",remark);
+    }
+    const coordNote=lang()?capital.coordNote:capital.coordNoteZh;
+    if(coordNote){
+      add("h3",t("坐标口径","Coordinate basis"));
+      add("p",coordNote);
+    }
+    action(t("在地图上定位","Show on the map"),()=>move(capital.lon,capital.lat,7));
+    const related=all().filter(e=>e.points?.some(p=>p[2]&&Math.hypot(p[0]-capital.lon,p[1]-capital.lat)<1.1));
+    if(related.length){
+      add("h3",t("相关事件","Related events"));
+      events(related.slice(0,8));
+    }
+    quotedSources(capital.sources||[],t("出处","Sources"));
+    action(t("当前地图来源","Current map sources"),mapSources);
+  }
+  function periodView(id){
+    const period=periods.find(p=>p.key===id);
+    if(!period)return close();
+    kind.textContent=t("时期导览","Period guide");
+    title.textContent=lang()?period.titleEn:period.titleZh;
+    add("h3",when(period.fromYear)+" – "+when(period.toYear));
+    const caps=period.capitals||[];
+    const capitalNote=lang()?period.capitalNoteEn:period.capitalNoteZh;
+    if(caps.length||capitalNote){
+      add("h3",t("都城","Capitals"));
+      for(const cap of caps){
+        const spans=cap.spans?.length?" · "+cap.spans.map(([from,to])=>when(from)+"–"+when(to)).join(", "):"";
+        const live=cap.spans?.some(([from,to])=>year()>=from&&year()<=to);
+        const label=(lang()?cap.cityEn:cap.cityZh)+spans+(live?" · "+t("当前年份","current year"):"");
+        const button=action(label,()=>show("capital",cap.id));
+        if(live)button.className="liveCapital";
+      }
+      if(capitalNote)add("p",capitalNote);
+    }
+    const note=lang()?period.noteEn:period.noteZh;
+    if(note){
+      add("h3",t("本期说明","About this period"));
+      add("p",note);
+    }
+    if(period.events?.length){
+      add("h3",t("期内大事","Events in this period"));
+      for(const event of period.events){
+        action(when(event.year)+" · "+(lang()?event.en:event.zh),()=>visit(event.id));
+      }
+    }else{
+      add("p",t("本项目尚未收录该时期的事件条目。","This project has no event records for this period yet."));
+    }
+  }
   async function show(type,id,tab=0,focus=false){
     const stamp=++renderId;
     selection={type,id,tab};
@@ -410,6 +516,26 @@ export function createInspector({t,lang,all,year,selectedDate,visit,move,jump,ma
     tabs.replaceChildren();
     if(type==="earlySite"){
       earlySiteView(id,focus);
+      body.scrollTop=0;
+      return;
+    }
+    if(type==="capital"){
+      try{
+        capitals=await loadCapitals();
+      }catch{
+        capitals=[];
+      }
+      capitalView(id);
+      body.scrollTop=0;
+      return;
+    }
+    if(type==="period"){
+      try{
+        periods=await loadPeriods();
+      }catch{
+        periods=[];
+      }
+      periodView(id);
       body.scrollTop=0;
       return;
     }
