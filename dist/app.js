@@ -326,6 +326,11 @@ function options(){
     input.onchange=()=>{if(key==="cultures")culturesManual=true;globe.toggle(key);hero();updateMap()};
     label.append(input,word(key));$("options").append(label);
   }
+  const guide=document.createElement("button");
+  guide.className="optionGuide";
+  guide.textContent=word("info");
+  guide.onclick=()=>open("info");
+  $("options").append(guide);
 }
 function localize(){
   document.documentElement.lang=language?"en":"zh-CN";

@@ -52,6 +52,8 @@
 .mapStyles button{flex:1;padding:8px;color:#ccd9e5;font-size:14px}
 .mapStyles [aria-pressed=true]{background:#ebcc95;color:#0a1524}
 #options{max-height:65dvh;overflow:auto}
+#options .optionGuide{margin-top:6px;padding:9px 12px;border:1px solid var(--line);border-radius:7px;background:#132231;color:#ccd9e5;font-size:14px;text-align:left}
+#options .optionGuide:hover{color:#ebcc95}
 .plate{overflow:hidden;border-radius:6px;background:#132231;aspect-ratio:2.5}
 .plate svg{display:block}
 #profileBody .plate{margin-top:14px;max-height:150px}
