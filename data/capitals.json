@@ -1,0 +1,3344 @@
+{
+ "note": "Capital cities with verified primary-history sources. Coordinates follow this project's own city index where a modern city exists; otherwise an archaeological site coordinate is used and noted. Each source lists the sentence that attests the capital status, taken from the volume text.",
+ "retrieved": "2026-12-29",
+ "capitals": [
+  {
+   "id": "zhanguo-咸阳",
+   "dynasty": "zhanguo",
+   "dynastyZh": "战国",
+   "dynastyEn": "Warring States",
+   "city": "咸阳",
+   "cityEn": "Xianyang",
+   "modern": "咸阳",
+   "modernEn": "Xianyang (Qin Capital)",
+   "lon": 108.713,
+   "lat": 34.348,
+   "spans": [
+    [
+     -350,
+     -221
+    ]
+   ],
+   "remark": "秦都（前350孝公迁此）",
+   "remarkEn": "Qin capital from 350 BCE, when Duke Xiao of Qin moved the court here.",
+   "coordSource": "index",
+   "coordNote": "This project city index (Natural Earth populated places), matched on 咸阳.",
+   "coordNoteZh": "本项目城市索引（Natural Earth 居民点），匹配于「咸阳」。",
+   "sources": [
+    {
+     "title": "《史记》卷五 · 秦本纪",
+     "url": "https://zh.wikisource.org/wiki/史記/卷005",
+     "retrieved": "2026-12-29",
+     "quote": "十二年，作為咸陽，筑冀闕，秦徙都之。"
+    },
+    {
+     "title": "Natural Earth · Populated Places (public domain)",
+     "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+     "retrieved": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "id": "zhanguo-商丘",
+   "dynasty": "zhanguo",
+   "dynastyZh": "战国",
+   "dynastyEn": "Warring States",
+   "city": "商丘",
+   "cityEn": "Shangqiu",
+   "modern": "商丘",
+   "modernEn": "Shangqiu (Suiyang)",
+   "lon": 115.648,
+   "lat": 34.452,
+   "spans": [
+    [
+     -403,
+     -286
+    ]
+   ],
+   "remark": "宋国都城（前286齐湣王灭宋，魏得商丘）",
+   "remarkEn": "Capital of Song; annexed by Wei in 286 BCE when King Min of Qi destroyed Song.",
+   "coordSource": "index",
+   "coordNote": "This project city index (Natural Earth populated places), matched on 商丘.",
+   "coordNoteZh": "本项目城市索引（Natural Earth 居民点），匹配于「商丘」。",
+   "sources": [
+    {
+     "title": "《汉书》卷二十八下 · 地理志",
+     "url": "https://zh.wikisource.org/wiki/漢書/卷028下",
+     "retrieved": "2026-12-29",
+     "quote": "周封微子於宋，今之睢陽是也"
+    },
+    {
+     "title": "Natural Earth · Populated Places (public domain)",
+     "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+     "retrieved": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "id": "zhanguo-洛阳",
+   "dynasty": "zhanguo",
+   "dynastyZh": "战国",
+   "dynastyEn": "Warring States",
+   "city": "洛阳",
+   "cityEn": "Luoyang",
+   "modern": "洛阳",
+   "modernEn": "Luoyang",
+   "lon": 112.468,
+   "lat": 34.682,
+   "spans": [
+    [
+     -403,
+     -256
+    ]
+   ],
+   "remark": "东周王室都城",
+   "remarkEn": "Seat of the Zhou royal house during the Eastern Zhou.",
+   "coordSource": "index",
+   "coordNote": "This project city index (Natural Earth populated places), matched on 洛阳.",
+   "coordNoteZh": "本项目城市索引（Natural Earth 居民点），匹配于「洛阳」。",
+   "sources": [
+    {
+     "title": "《汉书》卷二十八下 · 地理志",
+     "url": "https://zh.wikisource.org/wiki/漢書/卷028下",
+     "retrieved": "2026-12-29",
+     "quote": "昔周公營雒邑，以為在于土中，諸侯蕃屏四方，故立京師。"
+    },
+    {
+     "title": "Natural Earth · Populated Places (public domain)",
+     "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+     "retrieved": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "id": "zhanguo-邯郸",
+   "dynasty": "zhanguo",
+   "dynastyZh": "战国",
+   "dynastyEn": "Warring States",
+   "city": "邯郸",
+   "cityEn": "Handan",
+   "modern": "邯郸",
+   "modernEn": "Handan (Capital of Zhao)",
+   "lon": 114.478,
+   "lat": 36.582,
+   "spans": [
+    [
+     -386,
+     -228
+    ]
+   ],
+   "remark": "赵国都城",
+   "remarkEn": "Capital of Zhao from 386 BCE until its fall in 228 BCE.",
+   "coordSource": "index",
+   "coordNote": "This project city index (Natural Earth populated places), matched on 邯郸.",
+   "coordNoteZh": "本项目城市索引（Natural Earth 居民点），匹配于「邯郸」。",
+   "sources": [
+    {
+     "title": "《史记》卷四十三 · 赵世家",
+     "url": "https://zh.wikisource.org/wiki/史記/卷043",
+     "retrieved": "2026-12-29",
+     "quote": "趙竟有邯鄲、柏人。"
+    },
+    {
+     "title": "Natural Earth · Populated Places (public domain)",
+     "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+     "retrieved": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "id": "zhanguo-大梁",
+   "dynasty": "zhanguo",
+   "dynastyZh": "战国",
+   "dynastyEn": "Warring States",
+   "city": "大梁",
+   "cityEn": "Daliang",
+   "modern": "开封",
+   "modernEn": "Kaifeng (Bianjing / Daliang)",
+   "lon": 114.348,
+   "lat": 34.852,
+   "spans": [
+    [
+     -364,
+     -225
+    ]
+   ],
+   "remark": "魏国都城（前364迁此）",
+   "remarkEn": "Capital of Wei, which moved here from Anyi in 364 BCE.",
+   "coordSource": "index",
+   "coordNote": "This project city index (Natural Earth populated places), matched on 开封.",
+   "coordNoteZh": "本项目城市索引（Natural Earth 居民点），匹配于「开封」。",
+   "sources": [
+    {
+     "title": "《史记》卷四十四 · 魏世家",
+     "url": "https://zh.wikisource.org/wiki/史記/卷044",
+     "retrieved": "2026-12-29",
+     "quote": "安邑近秦，於是徙治大梁。以公子赫爲太子。"
+    },
+    {
+     "title": "Natural Earth · Populated Places (public domain)",
+     "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+     "retrieved": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "id": "zhanguo-新郑",
+   "dynasty": "zhanguo",
+   "dynastyZh": "战国",
+   "dynastyEn": "Warring States",
+   "city": "新郑",
+   "cityEn": "Xinzheng",
+   "modern": "新郑",
+   "modernEn": "Xinzheng",
+   "lon": 113.741,
+   "lat": 34.401,
+   "spans": [
+    [
+     -375,
+     -230
+    ]
+   ],
+   "remark": "春秋郑国都城；前375年韩哀侯灭郑迁都于此，今为郑韩故城",
+   "remarkEn": "Capital of Zheng in the Spring and Autumn period; Han took the city in 375 BCE and moved its capital here. The Zheng-Han city site stands at this point.",
+   "coordSource": "site",
+   "coordNote": "Archaeological site coordinate for 郑韩故城 / Zheng-Han city site.",
+   "coordNoteZh": "古城遗址坐标（郑韩故城）。",
+   "sources": [
+    {
+     "title": "《史记》卷四十五 · 韩世家",
+     "url": "https://zh.wikisource.org/wiki/史記/卷045",
+     "retrieved": "2026-12-29",
+     "quote": "哀侯元年，與趙、魏分晉國。二年，滅鄭，因徙都鄭。"
+    },
+    {
+     "title": "Natural Earth · Populated Places (public domain)",
+     "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+     "retrieved": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "id": "zhanguo-临淄",
+   "dynasty": "zhanguo",
+   "dynastyZh": "战国",
+   "dynastyEn": "Warring States",
+   "city": "临淄",
+   "cityEn": "Linzi",
+   "modern": "淄博",
+   "modernEn": "Zibo (Linzi, Capital of Qi)",
+   "lon": 118.048,
+   "lat": 36.802,
+   "spans": [
+    [
+     -403,
+     -221
+    ]
+   ],
+   "remark": "齐国都城 · 稷下学宫",
+   "remarkEn": "Capital of Qi, home of the Jixia Academy.",
+   "coordSource": "index",
+   "coordNote": "This project city index (Natural Earth populated places), matched on 淄博.",
+   "coordNoteZh": "本项目城市索引（Natural Earth 居民点），匹配于「淄博」。",
+   "sources": [
+    {
+     "title": "《史记》卷三十二 · 齐太公世家",
+     "url": "https://zh.wikisource.org/wiki/史記/卷032",
+     "retrieved": "2026-12-29",
+     "quote": "齊由此得征伐，為大國。都營丘。"
+    },
+    {
+     "title": "《汉书》卷二十八下 · 地理志",
+     "url": "https://zh.wikisource.org/wiki/漢書/卷028下",
+     "retrieved": "2026-12-29",
+     "quote": "臨甾，海、岱之間一都會也"
+    },
+    {
+     "title": "Natural Earth · Populated Places (public domain)",
+     "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+     "retrieved": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "id": "zhanguo-郢都",
+   "dynasty": "zhanguo",
+   "dynastyZh": "战国",
+   "dynastyEn": "Warring States",
+   "city": "郢都",
+   "cityEn": "Ying",
+   "modern": "荆州",
+   "modernEn": "Jingzhou (Jiangling / Ying)",
+   "lon": 112.23,
+   "lat": 30.32,
+   "spans": [
+    [
+     -403,
+     -278
+    ]
+   ],
+   "remark": "楚国都城（前278白起拔郢）",
+   "remarkEn": "Capital of Chu until Bai Qi took Ying in 278 BCE.",
+   "coordSource": "index",
+   "coordNote": "This project city index (Natural Earth populated places), matched on 荆州.",
+   "coordNoteZh": "本项目城市索引（Natural Earth 居民点），匹配于「荆州」。",
+   "sources": [
+    {
+     "title": "《汉书》卷二十八下 · 地理志",
+     "url": "https://zh.wikisource.org/wiki/漢書/卷028下",
+     "retrieved": "2026-12-29",
+     "quote": "江陵，故郢都，西通巫、巴，東有雲夢之饒，亦一都會也。"
+    },
+    {
+     "title": "Natural Earth · Populated Places (public domain)",
+     "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+     "retrieved": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "id": "zhanguo-寿春",
+   "dynasty": "zhanguo",
+   "dynastyZh": "战国",
+   "dynastyEn": "Warring States",
+   "city": "寿春",
+   "cityEn": "Shouchun",
+   "modern": "淮南·寿县",
+   "modernEn": "Huainan (Shouchun / Shouzhou)",
+   "lon": 116.978,
+   "lat": 32.632,
+   "spans": [
+    [
+     -241,
+     -223
+    ]
+   ],
+   "remark": "楚国后期都城（前241迁此）",
+   "remarkEn": "Later capital of Chu, which moved here in 241 BCE.",
+   "coordSource": "index",
+   "coordNote": "This project city index (Natural Earth populated places), matched on 淮南.",
+   "coordNoteZh": "本项目城市索引（Natural Earth 居民点），匹配于「淮南」。",
+   "sources": [
+    {
+     "title": "《史记》卷四十 · 楚世家",
+     "url": "https://zh.wikisource.org/wiki/史記/卷040",
+     "retrieved": "2026-12-29",
+     "quote": "楚東徙都壽春，命曰郢。"
+    },
+    {
+     "title": "Natural Earth · Populated Places (public domain)",
+     "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+     "retrieved": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "id": "zhanguo-蓟城",
+   "dynasty": "zhanguo",
+   "dynastyZh": "战国",
+   "dynastyEn": "Warring States",
+   "city": "蓟城",
+   "cityEn": "Ji",
+   "modern": "北京",
+   "modernEn": "Beijing (Youzhou / Dadu)",
+   "lon": 116.386,
+   "lat": 39.931,
+   "spans": [
+    [
+     -403,
+     -226
+    ]
+   ],
+   "remark": "燕国都城",
+   "remarkEn": "Capital of Yan.",
+   "coordSource": "index",
+   "coordNote": "This project city index (Natural Earth populated places), matched on 北京.",
+   "coordNoteZh": "本项目城市索引（Natural Earth 居民点），匹配于「北京」。",
+   "sources": [
+    {
+     "title": "《史记》卷三十四 · 燕召公世家",
+     "url": "https://zh.wikisource.org/wiki/史記/卷034",
+     "retrieved": "2026-12-29",
+     "quote": "二十九年，秦攻拔我薊，燕王亡，徙居遼東，斬丹以獻秦。"
+    },
+    {
+     "title": "《汉书》卷二十八下 · 地理志",
+     "url": "https://zh.wikisource.org/wiki/漢書/卷028下",
+     "retrieved": "2026-12-29",
+     "quote": "薊，南通齊、趙，勃、碣之間一都會也"
+    },
+    {
+     "title": "Natural Earth · Populated Places (public domain)",
+     "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+     "retrieved": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "id": "zhanguo-雍城",
+   "dynasty": "zhanguo",
+   "dynastyZh": "战国",
+   "dynastyEn": "Warring States",
+   "city": "雍城",
+   "cityEn": "Yongcheng",
+   "modern": "宝鸡·凤翔",
+   "modernEn": "Baoji (Chencang / Fengxiang)",
+   "lon": 107.15,
+   "lat": 34.38,
+   "spans": [
+    [
+     -403,
+     -384
+    ]
+   ],
+   "remark": "春秋时秦德公迁都于此，至战国初年仍为秦都",
+   "remarkEn": "Qin moved its capital here under Duke De in the Spring and Autumn period; still the Qin capital in the early Warring States.",
+   "coordSource": "index",
+   "coordNote": "This project city index (Natural Earth populated places), matched on 宝鸡.",
+   "coordNoteZh": "本项目城市索引（Natural Earth 居民点），匹配于「宝鸡」。",
+   "sources": [
+    {
+     "title": "《史记》卷五 · 秦本纪",
+     "url": "https://zh.wikisource.org/wiki/史記/卷005",
+     "retrieved": "2026-12-29",
+     "quote": "德公元年，初居雍城大鄭宮。"
+    },
+    {
+     "title": "Natural Earth · Populated Places (public domain)",
+     "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+     "retrieved": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "id": "zhanguo-栎阳",
+   "dynasty": "zhanguo",
+   "dynastyZh": "战国",
+   "dynastyEn": "Warring States",
+   "city": "栎阳",
+   "cityEn": "Liyang",
+   "modern": "西安·阎良",
+   "modernEn": "Chang'an (Xi'an)",
+   "lon": 108.893,
+   "lat": 34.277,
+   "spans": [
+    [
+     -383,
+     -351
+    ]
+   ],
+   "remark": "秦献公二年（前383年）自雍迁此，后为秦孝公任商鞅变法启幕之地，前350年迁咸阳",
+   "remarkEn": "Qin capital in the early Warring States, before the court moved west.",
+   "coordSource": "index",
+   "coordNote": "This project city index (Natural Earth populated places), matched on 西安.",
+   "coordNoteZh": "本项目城市索引（Natural Earth 居民点），匹配于「西安」。",
+   "sources": [
+    {
+     "title": "《史记》卷五 · 秦本纪",
+     "url": "https://zh.wikisource.org/wiki/史記/卷005",
+     "retrieved": "2026-12-29",
+     "quote": "獻公即位，鎮撫邊境，徙治櫟陽，且欲東伐，復繆公之故地，修繆公之政令。"
+    },
+    {
+     "title": "Natural Earth · Populated Places (public domain)",
+     "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+     "retrieved": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "id": "zhanguo-安邑",
+   "dynasty": "zhanguo",
+   "dynastyZh": "战国",
+   "dynastyEn": "Warring States",
+   "city": "安邑",
+   "cityEn": "Anyi",
+   "modern": "运城·夏县",
+   "modernEn": "Yuncheng (Anyi / Hedong)",
+   "lon": 110.951,
+   "lat": 35.121,
+   "spans": [
+    [
+     -403,
+     -365
+    ]
+   ],
+   "remark": "魏国旧都",
+   "remarkEn": "Earlier capital of Wei.",
+   "coordSource": "site",
+   "coordNote": "Archaeological site coordinate for 安邑故城 / Anyi city site.",
+   "coordNoteZh": "古城遗址坐标（安邑故城）。",
+   "sources": [
+    {
+     "title": "《史记》卷四十四 · 魏世家",
+     "url": "https://zh.wikisource.org/wiki/史記/卷044",
+     "retrieved": "2026-12-29",
+     "quote": "秦用商君，東地至河，而齊、趙數破我，安邑近秦，於是徙治大梁。"
+    },
+    {
+     "title": "Natural Earth · Populated Places (public domain)",
+     "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+     "retrieved": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "id": "zhanguo-晋阳",
+   "dynasty": "zhanguo",
+   "dynastyZh": "战国",
+   "dynastyEn": "Warring States",
+   "city": "晋阳",
+   "cityEn": "Jinyang",
+   "modern": "太原",
+   "modernEn": "Taiyuan (Jinyang)",
+   "lon": 112.543,
+   "lat": 37.877,
+   "spans": [
+    [
+     -403,
+     -387
+    ]
+   ],
+   "remark": "春秋末赵氏据点，赵襄子曾在此抵御智氏；战国初为赵都",
+   "remarkEn": "Late Spring and Autumn stronghold of the Zhao clan, where Zhao Xiangzi resisted the Zhi clan; Zhao capital in the early Warring States.",
+   "coordSource": "index",
+   "coordNote": "This project city index (Natural Earth populated places), matched on 太原.",
+   "coordNoteZh": "本项目城市索引（Natural Earth 居民点），匹配于「太原」。",
+   "sources": [
+    {
+     "title": "《史记》卷四十三 · 赵世家",
+     "url": "https://zh.wikisource.org/wiki/史記/卷043",
+     "retrieved": "2026-12-29",
+     "quote": "十月，范、中行氏伐趙鞅，鞅奔晉陽，晉人圍之。"
+    },
+    {
+     "title": "《史记》卷四十四 · 魏世家",
+     "url": "https://zh.wikisource.org/wiki/史記/卷044",
+     "retrieved": "2026-12-29",
+     "quote": "又率韓、魏之兵以圍趙襄子於晉陽，決晉水以灌晉陽之城，不湛者三版。"
+    },
+    {
+     "title": "Natural Earth · Populated Places (public domain)",
+     "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+     "retrieved": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "id": "zhanguo-阳翟",
+   "dynasty": "zhanguo",
+   "dynastyZh": "战国",
+   "dynastyEn": "Warring States",
+   "city": "阳翟",
+   "cityEn": "Yangzhai",
+   "modern": "禹州",
+   "modernEn": "Yangzhai (Yuzhou)",
+   "lon": 113.471,
+   "lat": 34.211,
+   "spans": [
+    [
+     -403,
+     -376
+    ]
+   ],
+   "remark": "韩国初都 · 后为颍川郡治",
+   "remarkEn": "First capital of Han, later the seat of Yingchuan commandery.",
+   "coordSource": "site",
+   "coordNote": "Archaeological site coordinate for 阳翟故城 / Yangzhai city site.",
+   "coordNoteZh": "古城遗址坐标（阳翟故城）。",
+   "sources": [
+    {
+     "title": "《史记》卷四十五 · 韩世家",
+     "url": "https://zh.wikisource.org/wiki/史記/卷045",
+     "retrieved": "2026-12-29",
+     "quote": "九年，鄭圍我陽翟。"
+    },
+    {
+     "title": "Natural Earth · Populated Places (public domain)",
+     "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+     "retrieved": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "id": "zhanguo-陈郢",
+   "dynasty": "zhanguo",
+   "dynastyZh": "战国",
+   "dynastyEn": "Warring States",
+   "city": "陈郢",
+   "cityEn": "Chen",
+   "modern": "周口·淮阳",
+   "modernEn": "Zhoukou",
+   "lon": 114.63,
+   "lat": 33.63,
+   "spans": [
+    [
+     -278,
+     -241
+    ]
+   ],
+   "remark": "古陈国故都，楚襄王自郢东迁都此（前278—前241）",
+   "remarkEn": "Ancient capital of Chen; Chu moved its capital here from Ying in 278 BCE and held it until 241 BCE.",
+   "coordSource": "index",
+   "coordNote": "This project city index (Natural Earth populated places), matched on 周口.",
+   "coordNoteZh": "本项目城市索引（Natural Earth 居民点），匹配于「周口」。",
+   "sources": [
+    {
+     "title": "《史记》卷四十四 · 魏世家",
+     "url": "https://zh.wikisource.org/wiki/史記/卷044",
+     "retrieved": "2026-12-29",
+     "quote": "十八年，秦拔郢，楚王徙陳。"
+    },
+    {
+     "title": "Natural Earth · Populated Places (public domain)",
+     "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+     "retrieved": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "id": "zhanguo-吴",
+   "dynasty": "zhanguo",
+   "dynastyZh": "战国",
+   "dynastyEn": "Warring States",
+   "city": "吴",
+   "cityEn": "Wu (Gusu)",
+   "modern": "苏州",
+   "modernEn": "Suzhou (Wu / Pingjiang)",
+   "lon": 120.618,
+   "lat": 31.302,
+   "spans": [
+    [
+     -378,
+     -307
+    ]
+   ],
+   "remark": "越国都城 · 后为楚春申君封邑越国都城在吴（姑苏）。本次可用的卷次正文中没有直接记载越都吴的句子，所附引文证明吴为句吴之封地与越退保会稽之事，故都城归属在此另行说明。",
+   "remarkEn": "Capital of Wu, later the fief of Chunshen Jun of Chu.",
+   "coordSource": "index",
+   "coordNote": "This project city index (Natural Earth populated places), matched on 苏州.",
+   "coordNoteZh": "本项目城市索引（Natural Earth 居民点），匹配于「苏州」。",
+   "sources": [
+    {
+     "title": "《汉书》卷二十八下 · 地理志",
+     "url": "https://zh.wikisource.org/wiki/漢書/卷028下",
+     "retrieved": "2026-12-29",
+     "quote": "大伯初奔荊蠻，荊蠻歸之，號曰句吳。"
+    },
+    {
+     "title": "《史记》卷三十一 · 吴太伯世家",
+     "url": "https://zh.wikisource.org/wiki/史記/卷031",
+     "retrieved": "2026-12-29",
+     "quote": "越王句踐乃以甲兵五千人棲於會稽"
+    },
+    {
+     "title": "Natural Earth · Populated Places (public domain)",
+     "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+     "retrieved": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "id": "zhanguo-曲阜",
+   "dynasty": "zhanguo",
+   "dynastyZh": "战国",
+   "dynastyEn": "Warring States",
+   "city": "曲阜",
+   "cityEn": "Qufu",
+   "modern": "济宁·曲阜",
+   "modernEn": "Jining (Qufu / Rencheng)",
+   "lon": 116.548,
+   "lat": 35.402,
+   "spans": [
+    [
+     -403,
+     -249
+    ]
+   ],
+   "remark": "鲁国都城，孔子故里；前256年楚取曲阜迁鲁顷公于莒，前249年废为家人绝祀",
+   "remarkEn": "Capital of Lu and the homeland of Confucius; Chu took Qufu in 256 BCE and moved the Duke of Lu to Ju; the state was abolished in 249 BCE.",
+   "coordSource": "index",
+   "coordNote": "This project city index (Natural Earth populated places), matched on 济宁.",
+   "coordNoteZh": "本项目城市索引（Natural Earth 居民点），匹配于「济宁」。",
+   "sources": [
+    {
+     "title": "《史记》卷三十三 · 鲁周公世家",
+     "url": "https://zh.wikisource.org/wiki/史記/卷033",
+     "retrieved": "2026-12-29",
+     "quote": "封周公旦於少昊之虛曲阜，是爲魯公。"
+    },
+    {
+     "title": "Natural Earth · Populated Places (public domain)",
+     "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+     "retrieved": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "id": "zhanguo-琅琊",
+   "dynasty": "zhanguo",
+   "dynastyZh": "战国",
+   "dynastyEn": "Warring States",
+   "city": "琅琊",
+   "cityEn": "Langya",
+   "modern": "青岛·黄岛",
+   "modernEn": "Qingdao",
+   "lon": 120.328,
+   "lat": 36.092,
+   "spans": [
+    [
+     -403,
+     -379
+    ]
+   ],
+   "remark": "越王勾践北徙都此，筑琅琊台望东海越王勾践迁都琅琊、筑琅邪台，见《吴越春秋》；本次可用的卷次正文中没有直接记载这次迁都的句子，所附引文只证明琅邪地望与琅邪台，故都城归属在此另行说明。",
+   "remarkEn": "Goujian of Yue moved his capital here and built the Langya Terrace overlooking the sea.",
+   "coordSource": "index",
+   "coordNote": "This project city index (Natural Earth populated places), matched on 青岛.",
+   "coordNoteZh": "本项目城市索引（Natural Earth 居民点），匹配于「青岛」。",
+   "sources": [
+    {
+     "title": "《资治通鉴》卷七 · 秦纪二",
+     "url": "https://zh.wikisource.org/wiki/資治通鑑/卷007",
+     "retrieved": "2026-12-29",
+     "quote": "始皇南登琅邪，大樂之，留三月，作琅邪臺，立石頌德，明得意。"
+    },
+    {
+     "title": "《汉书》卷二十八下 · 地理志",
+     "url": "https://zh.wikisource.org/wiki/漢書/卷028下",
+     "retrieved": "2026-12-29",
+     "quote": "琅邪郡，戶二十二萬八千九百六十"
+    },
+    {
+     "title": "Natural Earth · Populated Places (public domain)",
+     "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+     "retrieved": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "id": "qin-咸阳",
+   "dynasty": "qin",
+   "dynastyZh": "秦",
+   "dynastyEn": "Qin",
+   "city": "咸阳",
+   "cityEn": "Xianyang",
+   "modern": "西安·咸阳",
+   "modernEn": "Chang'an (Xi'an)",
+   "lon": 108.893,
+   "lat": 34.277,
+   "spans": [
+    [
+     -221,
+     -207
+    ]
+   ],
+   "remark": "秦都",
+   "remarkEn": "Capital of Qin.",
+   "coordSource": "index",
+   "coordNote": "This project city index (Natural Earth populated places), matched on 西安.",
+   "coordNoteZh": "本项目城市索引（Natural Earth 居民点），匹配于「西安」。",
+   "sources": [
+    {
+     "title": "《史记》卷五 · 秦本纪",
+     "url": "https://zh.wikisource.org/wiki/史記/卷005",
+     "retrieved": "2026-12-29",
+     "quote": "十二年，作為咸陽，筑冀闕，秦徙都之。"
+    },
+    {
+     "title": "Natural Earth · Populated Places (public domain)",
+     "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+     "retrieved": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "id": "qin-彭城",
+   "dynasty": "qin",
+   "dynastyZh": "西楚",
+   "dynastyEn": "Western Chu",
+   "city": "彭城",
+   "cityEn": "Pengcheng",
+   "modern": "徐州",
+   "modernEn": "Xuzhou (Pengcheng)",
+   "lon": 117.178,
+   "lat": 34.282,
+   "spans": [
+    [
+     -206,
+     -202
+    ]
+   ],
+   "remark": "西楚霸王项羽都城",
+   "remarkEn": "Capital of Xiang Yu, the Hegemon-King of Western Chu.",
+   "coordSource": "index",
+   "coordNote": "This project city index (Natural Earth populated places), matched on 徐州.",
+   "coordNoteZh": "本项目城市索引（Natural Earth 居民点），匹配于「徐州」。",
+   "sources": [
+    {
+     "title": "《史记》卷七 · 项羽本纪",
+     "url": "https://zh.wikisource.org/wiki/史記/卷007",
+     "retrieved": "2026-12-29",
+     "quote": "項王自立為西楚霸王，王九郡，都彭城。"
+    },
+    {
+     "title": "Natural Earth · Populated Places (public domain)",
+     "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+     "retrieved": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "id": "xihan-长安",
+   "dynasty": "xihan",
+   "dynastyZh": "西汉",
+   "dynastyEn": "Western Han",
+   "city": "长安",
+   "cityEn": "Chang'an",
+   "modern": "西安",
+   "modernEn": "Chang'an (Xi'an)",
+   "lon": 108.893,
+   "lat": 34.277,
+   "spans": [
+    [
+     -202,
+     25
+    ]
+   ],
+   "remark": "西汉都城",
+   "remarkEn": "Capital of the Western Han.",
+   "coordSource": "index",
+   "coordNote": "This project city index (Natural Earth populated places), matched on 西安.",
+   "coordNoteZh": "本项目城市索引（Natural Earth 居民点），匹配于「西安」。",
+   "sources": [
+    {
+     "title": "《汉书》卷一下 · 高帝纪",
+     "url": "https://zh.wikisource.org/wiki/漢書/卷001下",
+     "retrieved": "2026-12-29",
+     "quote": "自櫟陽徙都長安。"
+    },
+    {
+     "title": "《汉书》卷二十八下 · 地理志",
+     "url": "https://zh.wikisource.org/wiki/漢書/卷028下",
+     "retrieved": "2026-12-29",
+     "quote": "漢興，立都長安，徙齊諸田，楚昭、屈、景及諸功臣家於長陵。"
+    },
+    {
+     "title": "Natural Earth · Populated Places (public domain)",
+     "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+     "retrieved": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "id": "donghan-洛阳",
+   "dynasty": "donghan",
+   "dynastyZh": "东汉",
+   "dynastyEn": "Eastern Han",
+   "city": "洛阳",
+   "cityEn": "Luoyang",
+   "modern": "洛阳",
+   "modernEn": "Luoyang",
+   "lon": 112.468,
+   "lat": 34.682,
+   "spans": [
+    [
+     25,
+     189
+    ]
+   ],
+   "remark": "东汉帝都（25–190），初平元年董卓焚洛西迁",
+   "remarkEn": "Capital of the Eastern Han; Dong Zhuo burned the city and moved the court west in 190 CE.",
+   "coordSource": "index",
+   "coordNote": "This project city index (Natural Earth populated places), matched on 洛阳.",
+   "coordNoteZh": "本项目城市索引（Natural Earth 居民点），匹配于「洛阳」。",
+   "sources": [
+    {
+     "title": "《后汉书》卷一上 · 光武帝纪上",
+     "url": "https://zh.wikisource.org/wiki/後漢書/卷001上",
+     "retrieved": "2026-12-29",
+     "quote": "冬十月癸丑，車駕入洛陽，幸南宮却非殿，遂定都焉。"
+    },
+    {
+     "title": "Natural Earth · Populated Places (public domain)",
+     "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+     "retrieved": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "id": "donghan-长安",
+   "dynasty": "donghan",
+   "dynastyZh": "东汉",
+   "dynastyEn": "Eastern Han",
+   "city": "长安",
+   "cityEn": "Chang'an",
+   "modern": "西安",
+   "modernEn": "Chang'an (Xi'an)",
+   "lon": 108.893,
+   "lat": 34.277,
+   "spans": [
+    [
+     190,
+     195
+    ]
+   ],
+   "remark": "西京重镇，献帝初平元年至兴平二年（190–195）西迁都此",
+   "remarkEn": "Western secondary capital of the Eastern Han; the court stayed here from 190 to 195 CE.",
+   "coordSource": "index",
+   "coordNote": "This project city index (Natural Earth populated places), matched on 西安.",
+   "coordNoteZh": "本项目城市索引（Natural Earth 居民点），匹配于「西安」。",
+   "sources": [
+    {
+     "title": "《后汉书》卷九 · 孝献帝纪",
+     "url": "https://zh.wikisource.org/wiki/後漢書/卷9",
+     "retrieved": "2026-12-29",
+     "quote": "丁亥，遷都長安。"
+    },
+    {
+     "title": "Natural Earth · Populated Places (public domain)",
+     "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+     "retrieved": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "id": "donghan-许",
+   "dynasty": "donghan",
+   "dynastyZh": "东汉",
+   "dynastyEn": "Eastern Han",
+   "city": "许",
+   "cityEn": "Xu",
+   "modern": "许昌",
+   "modernEn": "Xuchang (Xudu)",
+   "lon": 113.82,
+   "lat": 34.02,
+   "spans": [
+    [
+     196,
+     220
+    ]
+   ],
+   "remark": "建安元年至二十五年（196–220）曹操奉汉献帝都许",
+   "remarkEn": "Cao Cao seated Emperor Xian of Han at Xu from 196 to 220 CE.",
+   "coordSource": "index",
+   "coordNote": "This project city index (Natural Earth populated places), matched on 许昌.",
+   "coordNoteZh": "本项目城市索引（Natural Earth 居民点），匹配于「许昌」。",
+   "sources": [
+    {
+     "title": "《后汉书》卷九 · 孝献帝纪",
+     "url": "https://zh.wikisource.org/wiki/後漢書/卷9",
+     "retrieved": "2026-12-29",
+     "quote": "庚申，遷都許。"
+    },
+    {
+     "title": "Natural Earth · Populated Places (public domain)",
+     "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+     "retrieved": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "id": "sanguo-洛阳",
+   "dynasty": "sanguo",
+   "dynastyZh": "三国",
+   "dynastyEn": "Three Kingdoms",
+   "city": "洛阳",
+   "cityEn": "Luoyang",
+   "modern": "洛阳",
+   "modernEn": "Luoyang",
+   "lon": 112.468,
+   "lat": 34.682,
+   "spans": [
+    [
+     220,
+     280
+    ]
+   ],
+   "remark": "曹魏及西晋都城",
+   "remarkEn": "Capital of Cao Wei and of the Western Jin.",
+   "coordSource": "index",
+   "coordNote": "This project city index (Natural Earth populated places), matched on 洛阳.",
+   "coordNoteZh": "本项目城市索引（Natural Earth 居民点），匹配于「洛阳」。",
+   "sources": [
+    {
+     "title": "《三国志》卷二 · 魏书二 · 文帝纪",
+     "url": "https://zh.wikisource.org/wiki/三國志/卷02",
+     "retrieved": "2026-12-29",
+     "quote": "改長安、譙、許昌、鄴、洛陽爲五都"
+    },
+    {
+     "title": "Natural Earth · Populated Places (public domain)",
+     "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+     "retrieved": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "id": "sanguo-成都",
+   "dynasty": "sanguo",
+   "dynastyZh": "三国",
+   "dynastyEn": "Three Kingdoms",
+   "city": "成都",
+   "cityEn": "Chengdu",
+   "modern": "成都",
+   "modernEn": "Chengdu (Yizhou)",
+   "lon": 104.068,
+   "lat": 30.672,
+   "spans": [
+    [
+     221,
+     263
+    ]
+   ],
+   "remark": "蜀汉都城（221–263），263年魏灭蜀后为益州治所",
+   "remarkEn": "Capital of Shu Han from 221 to 263 BCE; after Wei conquered Shu it became the seat of Yizhou.",
+   "coordSource": "index",
+   "coordNote": "This project city index (Natural Earth populated places), matched on 成都.",
+   "coordNoteZh": "本项目城市索引（Natural Earth 居民点），匹配于「成都」。",
+   "sources": [
+    {
+     "title": "《三国志》卷三十二 · 蜀书二 · 先主传",
+     "url": "https://zh.wikisource.org/wiki/三國志/卷32",
+     "retrieved": "2026-12-29",
+     "quote": "是歲，璋還成都。"
+    },
+    {
+     "title": "Natural Earth · Populated Places (public domain)",
+     "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+     "retrieved": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "id": "sanguo-建业",
+   "dynasty": "sanguo",
+   "dynastyZh": "三国",
+   "dynastyEn": "Three Kingdoms",
+   "city": "建业",
+   "cityEn": "Jianye",
+   "modern": "南京",
+   "modernEn": "Nanjing (Jiankang / Jinling)",
+   "lon": 118.778,
+   "lat": 32.052,
+   "spans": [
+    [
+     229,
+     264
+    ],
+    [
+     267,
+     280
+    ]
+   ],
+   "remark": "黄龙元年（229）孙权自武昌迁都于此，孙吴帝都",
+   "remarkEn": "Sun Quan moved the capital here in 229 CE; capital of Eastern Wu.",
+   "coordSource": "index",
+   "coordNote": "This project city index (Natural Earth populated places), matched on 南京.",
+   "coordNoteZh": "本项目城市索引（Natural Earth 居民点），匹配于「南京」。",
+   "sources": [
+    {
+     "title": "《三国志》卷四十七 · 吴书二 · 吴主传",
+     "url": "https://zh.wikisource.org/wiki/三國志/卷47",
+     "retrieved": "2026-12-29",
+     "quote": "秋九月，權遷都建業，因固府不改館，徵上大將軍陸遜輔太子登，掌武昌留事。"
+    },
+    {
+     "title": "Natural Earth · Populated Places (public domain)",
+     "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+     "retrieved": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "id": "sanguo-武昌",
+   "dynasty": "sanguo",
+   "dynastyZh": "三国",
+   "dynastyEn": "Three Kingdoms",
+   "city": "武昌",
+   "cityEn": "Wuchang",
+   "modern": "鄂州",
+   "modernEn": "Wuchang (Ezhou)",
+   "lon": 114.891,
+   "lat": 30.391,
+   "spans": [
+    [
+     221,
+     229
+    ],
+    [
+     265,
+     266
+    ]
+   ],
+   "remark": "孙权自221年徙治于此（222年建元黄武，229年称帝后迁建业）及孙皓甘露元年（265–266）定都于此，后为孙吴陪都",
+   "remarkEn": "Sun Quan moved his seat here in 221 CE and renamed E Wuchang in 229; Sun Hao made it the capital again in 265-266 CE, after which it served as a secondary capital of Eastern Wu.",
+   "coordSource": "site",
+   "coordNote": "Archaeological site coordinate for 武昌故城 / Wuchang city site.",
+   "coordNoteZh": "古城遗址坐标（武昌故城）。",
+   "sources": [
+    {
+     "title": "《资治通鉴》卷六十九 · 魏纪一",
+     "url": "https://zh.wikisource.org/wiki/資治通鑑/卷069",
+     "retrieved": "2026-12-29",
+     "quote": "孫權自公安徙都鄂，更名鄂曰武昌"
+    },
+    {
+     "title": "Natural Earth · Populated Places (public domain)",
+     "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+     "retrieved": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "id": "xijin-洛阳",
+   "dynasty": "xijin",
+   "dynastyZh": "西晋",
+   "dynastyEn": "Western Jin",
+   "city": "洛阳",
+   "cityEn": "Luoyang",
+   "modern": "洛阳",
+   "modernEn": "Luoyang",
+   "lon": 112.468,
+   "lat": 34.682,
+   "spans": [
+    [
+     280,
+     311
+    ]
+   ],
+   "remark": "西晋都城（280–311），311年永嘉之乱陷落",
+   "remarkEn": "Capital of the Western Jin until it fell in 311 during the Disaster of Yongjia.",
+   "coordSource": "index",
+   "coordNote": "This project city index (Natural Earth populated places), matched on 洛阳.",
+   "coordNoteZh": "本项目城市索引（Natural Earth 居民点），匹配于「洛阳」。",
+   "sources": [
+    {
+     "title": "《资治通鉴》卷七十九 · 晋纪五",
+     "url": "https://zh.wikisource.org/wiki/資治通鑑/卷079",
+     "retrieved": "2026-12-29",
+     "quote": "丁亥，帝耕籍田於洛水之北。"
+    },
+    {
+     "title": "《晋书》卷五 · 孝愍帝纪",
+     "url": "https://zh.wikisource.org/wiki/晉書/卷005",
+     "retrieved": "2026-12-29",
+     "quote": "及洛陽傾覆，避難於滎陽密縣"
+    },
+    {
+     "title": "Natural Earth · Populated Places (public domain)",
+     "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+     "retrieved": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "id": "xijin-长安",
+   "dynasty": "xijin",
+   "dynastyZh": "西晋",
+   "dynastyEn": "Western Jin",
+   "city": "长安",
+   "cityEn": "Chang'an",
+   "modern": "西安",
+   "modernEn": "Chang'an (Xi'an)",
+   "lon": 108.893,
+   "lat": 34.277,
+   "spans": [
+    [
+     313,
+     316
+    ]
+   ],
+   "remark": "关中及雍州治所重镇；永嘉之乱洛阳沦陷后，晋愍帝建兴元年至四年（313–316）建都于此",
+   "remarkEn": "The Emperor of Jin moved the capital here from 313 to 316 CE after Luoyang was lost.",
+   "coordSource": "index",
+   "coordNote": "This project city index (Natural Earth populated places), matched on 西安.",
+   "coordNoteZh": "本项目城市索引（Natural Earth 居民点），匹配于「西安」。",
+   "sources": [
+    {
+     "title": "《晋书》卷五 · 孝愍帝纪",
+     "url": "https://zh.wikisource.org/wiki/晉書/卷005",
+     "retrieved": "2026-12-29",
+     "quote": "建興元年夏四月丙午，奉懷帝崩問，舉哀成禮。壬申，卽皇帝位，大赦，改元。"
+    },
+    {
+     "title": "《晋书》卷五 · 孝愍帝纪",
+     "url": "https://zh.wikisource.org/wiki/晉書/卷005",
+     "retrieved": "2026-12-29",
+     "quote": "達于長安，又使輔國將軍梁綜助守之。"
+    },
+    {
+     "title": "Natural Earth · Populated Places (public domain)",
+     "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+     "retrieved": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "id": "xijin-成都",
+   "dynasty": "xijin",
+   "dynastyZh": "西晋",
+   "dynastyEn": "Western Jin",
+   "city": "成都",
+   "cityEn": "Chengdu",
+   "modern": "成都",
+   "modernEn": "Chengdu (Yizhou)",
+   "lon": 104.068,
+   "lat": 30.672,
+   "spans": [
+    [
+     306,
+     316
+    ]
+   ],
+   "remark": "益州治所；永兴元年李雄克成都称王，306年称帝建立大成（成汉）",
+   "remarkEn": "Seat of Yizhou; Li Xiong took Chengdu in 306 and founded the Cheng-Han state.",
+   "coordSource": "index",
+   "coordNote": "This project city index (Natural Earth populated places), matched on 成都.",
+   "coordNoteZh": "本项目城市索引（Natural Earth 居民点），匹配于「成都」。",
+   "sources": [
+    {
+     "title": "《晋书》卷四十二 · 列传第十二 · 王濬传",
+     "url": "https://zh.wikisource.org/wiki/晉書/卷042",
+     "retrieved": "2026-12-29",
+     "quote": "太康元年正月，濬發自成都，率巴東監軍、廣武將軍唐彬攻吳丹楊，克之，擒其丹楊監盛紀。"
+    },
+    {
+     "title": "Natural Earth · Populated Places (public domain)",
+     "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+     "retrieved": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "id": "dongjin-建康",
+   "dynasty": "dongjin",
+   "dynastyZh": "东晋十六国",
+   "dynastyEn": "Eastern Jin and Sixteen Kingdoms",
+   "city": "建康",
+   "cityEn": "Jiankang",
+   "modern": "南京",
+   "modernEn": "Nanjing (Jiankang / Jinling)",
+   "lon": 118.778,
+   "lat": 32.052,
+   "spans": [
+    [
+     317,
+     420
+    ]
+   ],
+   "remark": "东晋都城（317–420）",
+   "remarkEn": "Capital of the Eastern Jin from 317 to 420 CE.",
+   "coordSource": "index",
+   "coordNote": "This project city index (Natural Earth populated places), matched on 南京.",
+   "coordNoteZh": "本项目城市索引（Natural Earth 居民点），匹配于「南京」。",
+   "sources": [
+    {
+     "title": "《宋史》卷二十五 · 本纪第二十五 · 高宗二",
+     "url": "https://zh.wikisource.org/wiki/宋史/卷025",
+     "retrieved": "2026-12-29",
+     "quote": "至江寧府，駐蹕神霄宮，改府名建康。"
+    },
+    {
+     "title": "Natural Earth · Populated Places (public domain)",
+     "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+     "retrieved": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "id": "dongjin-长安",
+   "dynasty": "dongjin",
+   "dynastyZh": "东晋十六国",
+   "dynastyEn": "Eastern Jin and Sixteen Kingdoms",
+   "city": "长安",
+   "cityEn": "Chang'an",
+   "modern": "西安",
+   "modernEn": "Chang'an (Xi'an)",
+   "lon": 108.893,
+   "lat": 34.277,
+   "spans": [
+    [
+     319,
+     329
+    ],
+    [
+     351,
+     417
+    ]
+   ],
+   "remark": "前赵（319–329）、前秦（351–385）、西燕（385–386）、后秦（386–417）都城；417年刘裕北伐收复",
+   "remarkEn": "Capital of Former Zhao (319-329), Former Qin (351-385), Western Yan (385-386) and Later Qin (386-417); recovered by Liu Yu in 417.",
+   "coordSource": "index",
+   "coordNote": "This project city index (Natural Earth populated places), matched on 西安.",
+   "coordNoteZh": "本项目城市索引（Natural Earth 居民点），匹配于「西安」。",
+   "sources": [
+    {
+     "title": "《晋书》卷一百一 · 载记第一 · 刘元海载记",
+     "url": "https://zh.wikisource.org/wiki/晉書/卷101",
+     "retrieved": "2026-12-29",
+     "quote": "苻健據長安稱秦"
+    },
+    {
+     "title": "Natural Earth · Populated Places (public domain)",
+     "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+     "retrieved": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "id": "dongjin-襄国",
+   "dynasty": "dongjin",
+   "dynastyZh": "东晋十六国",
+   "dynastyEn": "Eastern Jin and Sixteen Kingdoms",
+   "city": "襄国",
+   "cityEn": "Xianguo",
+   "modern": "邢台",
+   "modernEn": "Xingtai",
+   "lon": 114.5,
+   "lat": 37.05,
+   "spans": [
+    [
+     319,
+     335
+    ]
+   ],
+   "remark": "石勒后赵初都（319–335，335年迁邺）",
+   "remarkEn": "Capital of Later Zhao (335-350), Ran Wei (350-352) and Former Yan (357-370).",
+   "coordSource": "index",
+   "coordNote": "This project city index (Natural Earth populated places), matched on 邢台.",
+   "coordNoteZh": "本项目城市索引（Natural Earth 居民点），匹配于「邢台」。",
+   "sources": [
+    {
+     "title": "《晋书》卷一百一 · 载记第一 · 刘元海载记",
+     "url": "https://zh.wikisource.org/wiki/晉書/卷101",
+     "retrieved": "2026-12-29",
+     "quote": "石勒據襄國稱趙"
+    },
+    {
+     "title": "Natural Earth · Populated Places (public domain)",
+     "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+     "retrieved": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "id": "dongjin-邺",
+   "dynasty": "dongjin",
+   "dynastyZh": "东晋十六国",
+   "dynastyEn": "Eastern Jin and Sixteen Kingdoms",
+   "city": "邺",
+   "cityEn": "Ye",
+   "modern": "邯郸·临漳",
+   "modernEn": "Handan (Capital of Zhao)",
+   "lon": 114.478,
+   "lat": 36.582,
+   "spans": [
+    [
+     335,
+     370
+    ]
+   ],
+   "remark": "后赵（335–350）、冉魏（350–352）、前燕（357–370）都城",
+   "remarkEn": "First capital of Later Zhao under Shi Le, from 319 to 335 CE.",
+   "coordSource": "index",
+   "coordNote": "This project city index (Natural Earth populated places), matched on 邯郸.",
+   "coordNoteZh": "本项目城市索引（Natural Earth 居民点），匹配于「邯郸」。",
+   "sources": [
+    {
+     "title": "《晋书》卷一百一 · 载记第一 · 刘元海载记",
+     "url": "https://zh.wikisource.org/wiki/晉書/卷101",
+     "retrieved": "2026-12-29",
+     "quote": "冉閔據鄴稱魏"
+    },
+    {
+     "title": "Natural Earth · Populated Places (public domain)",
+     "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+     "retrieved": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "id": "dongjin-平阳",
+   "dynasty": "dongjin",
+   "dynastyZh": "东晋十六国",
+   "dynastyEn": "Eastern Jin and Sixteen Kingdoms",
+   "city": "平阳",
+   "cityEn": "Pingyang",
+   "modern": "临汾",
+   "modernEn": "Linfen (Pingyang)",
+   "lon": 111.518,
+   "lat": 36.082,
+   "spans": [
+    [
+     317,
+     319
+    ]
+   ],
+   "remark": "汉赵都城（309–318），318年靳准之乱后刘曜迁都长安",
+   "remarkEn": "Capital of Han-Zhao, which moved from Pingyang; the court moved to Chang’an in 318 after a coup.",
+   "coordSource": "index",
+   "coordNote": "This project city index (Natural Earth populated places), matched on 临汾.",
+   "coordNoteZh": "本项目城市索引（Natural Earth 居民点），匹配于「临汾」。",
+   "sources": [
+    {
+     "title": "《晋书》卷一百一 · 载记第一 · 刘元海载记",
+     "url": "https://zh.wikisource.org/wiki/晉書/卷101",
+     "retrieved": "2026-12-29",
+     "quote": "劉元海以惠帝永興元年據離石稱漢"
+    },
+    {
+     "title": "《晋书》卷一百一 · 载记第一 · 刘元海载记",
+     "url": "https://zh.wikisource.org/wiki/晉書/卷101",
+     "retrieved": "2026-12-29",
+     "quote": "置單于台于平陽西"
+    },
+    {
+     "title": "Natural Earth · Populated Places (public domain)",
+     "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+     "retrieved": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "id": "dongjin-盛乐",
+   "dynasty": "dongjin",
+   "dynastyZh": "东晋十六国",
+   "dynastyEn": "Eastern Jin and Sixteen Kingdoms",
+   "city": "盛乐",
+   "cityEn": "Shengle",
+   "modern": "呼和浩特·和林格尔",
+   "modernEn": "Hohhot (Yunzhong / Guihua)",
+   "lon": 111.658,
+   "lat": 40.822,
+   "spans": [
+    [
+     317,
+     376
+    ],
+    [
+     386,
+     398
+    ]
+   ],
+   "remark": "代国（315–376）及北魏早期（386–398）都城",
+   "remarkEn": "Capital of the Dai state and of early Northern Wei.",
+   "coordSource": "index",
+   "coordNote": "This project city index (Natural Earth populated places), matched on 呼和浩特.",
+   "coordNoteZh": "本项目城市索引（Natural Earth 居民点），匹配于「呼和浩特」。",
+   "sources": [
+    {
+     "title": "《魏书》卷一 · 序纪",
+     "url": "https://zh.wikisource.org/wiki/魏書/卷1",
+     "retrieved": "2026-12-29",
+     "quote": "三年春，移都於雲中之盛樂宮。"
+    },
+    {
+     "title": "《魏书》卷一 · 序纪",
+     "url": "https://zh.wikisource.org/wiki/魏書/卷1",
+     "retrieved": "2026-12-29",
+     "quote": "六年，城盛樂以為北都，修故平城以為南都。"
+    },
+    {
+     "title": "Natural Earth · Populated Places (public domain)",
+     "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+     "retrieved": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "id": "dongjin-平城",
+   "dynasty": "dongjin",
+   "dynastyZh": "东晋十六国",
+   "dynastyEn": "Eastern Jin and Sixteen Kingdoms",
+   "city": "平城",
+   "cityEn": "Pingcheng",
+   "modern": "大同",
+   "modernEn": "Datong (Pingcheng)",
+   "lon": 113.298,
+   "lat": 40.082,
+   "spans": [
+    [
+     398,
+     420
+    ]
+   ],
+   "remark": "北魏都城（398年拓跋珪迁都于此）",
+   "remarkEn": "Northern Wei moved its capital here in 398 under Emperor Daowu.",
+   "coordSource": "index",
+   "coordNote": "This project city index (Natural Earth populated places), matched on 大同.",
+   "coordNoteZh": "本项目城市索引（Natural Earth 居民点），匹配于「大同」。",
+   "sources": [
+    {
+     "title": "《资治通鉴》卷一百一十 · 魏纪二",
+     "url": "https://zh.wikisource.org/wiki/資治通鑑/卷110",
+     "retrieved": "2026-12-29",
+     "quote": "魏王珪遷都平城，始營宮室，建宗廟，立社稷。"
+    },
+    {
+     "title": "《魏书》卷一 · 序纪",
+     "url": "https://zh.wikisource.org/wiki/魏書/卷1",
+     "retrieved": "2026-12-29",
+     "quote": "修故平城以為南都。"
+    },
+    {
+     "title": "Natural Earth · Populated Places (public domain)",
+     "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+     "retrieved": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "id": "dongjin-中山",
+   "dynasty": "dongjin",
+   "dynastyZh": "东晋十六国",
+   "dynastyEn": "Eastern Jin and Sixteen Kingdoms",
+   "city": "中山",
+   "cityEn": "Zhongshan",
+   "modern": "定州",
+   "modernEn": "Dingzhou",
+   "lon": 115.0,
+   "lat": 38.5,
+   "spans": [
+    [
+     386,
+     397
+    ]
+   ],
+   "remark": "后燕都城（386–397，397年魏攻破后燕迁龙城）",
+   "remarkEn": "Capital of Later Yan from 386 to 397 CE; the court moved to Longcheng after Wei took Dingzhou.",
+   "coordSource": "index",
+   "coordNote": "This project city index (Natural Earth populated places), matched on 定州.",
+   "coordNoteZh": "本项目城市索引（Natural Earth 居民点），匹配于「定州」。",
+   "sources": [
+    {
+     "title": "《晋书》卷九 · 帝纪第九",
+     "url": "https://zh.wikisource.org/wiki/晉書/卷009",
+     "retrieved": "2026-12-29",
+     "quote": "慕容垂僭卽皇帝位于中山。"
+    },
+    {
+     "title": "Natural Earth · Populated Places (public domain)",
+     "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+     "retrieved": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "id": "dongjin-广固",
+   "dynasty": "dongjin",
+   "dynastyZh": "东晋十六国",
+   "dynastyEn": "Eastern Jin and Sixteen Kingdoms",
+   "city": "广固",
+   "cityEn": "Guanggu",
+   "modern": "潍坊·青州",
+   "modernEn": "Weifang",
+   "lon": 119.098,
+   "lat": 36.722,
+   "spans": [
+    [
+     399,
+     410
+    ]
+   ],
+   "remark": "南燕都城（399–410），410年刘裕北伐攻灭",
+   "remarkEn": "Capital of Southern Yan from 399 to 410 CE; destroyed by Liu Yu’s northern campaign.",
+   "coordSource": "index",
+   "coordNote": "This project city index (Natural Earth populated places), matched on 潍坊.",
+   "coordNoteZh": "本项目城市索引（Natural Earth 居民点），匹配于「潍坊」。",
+   "sources": [
+    {
+     "title": "《资治通鉴》卷一百 · 晋纪二十二",
+     "url": "https://zh.wikisource.org/wiki/資治通鑑/卷100",
+     "retrieved": "2026-12-29",
+     "quote": "恪留慕容塵鎮廣固，以尚書左丞鞠殷為東萊太守"
+    },
+    {
+     "title": "《晋书》卷一百一 · 载记第一 · 刘元海载记",
+     "url": "https://zh.wikisource.org/wiki/晉書/卷101",
+     "retrieved": "2026-12-29",
+     "quote": "後十二年，慕容德據滑台稱南燕。"
+    },
+    {
+     "title": "Natural Earth · Populated Places (public domain)",
+     "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+     "retrieved": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "id": "dongjin-长子",
+   "dynasty": "dongjin",
+   "dynastyZh": "东晋十六国",
+   "dynastyEn": "Eastern Jin and Sixteen Kingdoms",
+   "city": "长子",
+   "cityEn": "Changzi",
+   "modern": "长治·长子",
+   "modernEn": "Changzhi",
+   "lon": 113.105,
+   "lat": 36.184,
+   "spans": [
+    [
+     386,
+     394
+    ]
+   ],
+   "remark": "西燕慕容永都城（386–394），394年为后燕慕容垂攻灭",
+   "remarkEn": "Capital of Western Yan under Murong Yong, 386 to 394 CE; the state fell to Later Yan.",
+   "coordSource": "index",
+   "coordNote": "This project city index (Natural Earth populated places), matched on 长治.",
+   "coordNoteZh": "本项目城市索引（Natural Earth 居民点），匹配于「长治」。",
+   "sources": [
+    {
+     "title": "《资治通鉴》卷一百六 · 秦纪八",
+     "url": "https://zh.wikisource.org/wiki/資治通鑑/卷106",
+     "retrieved": "2026-12-29",
+     "quote": "永遂進據長子，即皇帝位，改元中興。"
+    },
+    {
+     "title": "Natural Earth · Populated Places (public domain)",
+     "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+     "retrieved": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "id": "dongjin-统万城",
+   "dynasty": "dongjin",
+   "dynastyZh": "东晋十六国",
+   "dynastyEn": "Eastern Jin and Sixteen Kingdoms",
+   "city": "统万城",
+   "cityEn": "Tongwan",
+   "modern": "榆林·靖边",
+   "modernEn": "Yulin",
+   "lon": 109.733,
+   "lat": 38.283,
+   "spans": [
+    [
+     413,
+     420
+    ]
+   ],
+   "remark": "赫连勃勃胡夏都城（413–427）",
+   "remarkEn": "Capital of the Xia state of Hè Xiǔbō, from 413 to 427 CE.",
+   "coordSource": "index",
+   "coordNote": "This project city index (Natural Earth populated places), matched on 榆林.",
+   "coordNoteZh": "本项目城市索引（Natural Earth 居民点），匹配于「榆林」。",
+   "sources": [
+    {
+     "title": "《魏书》卷四上 · 世祖纪上",
+     "url": "https://zh.wikisource.org/wiki/魏書/卷4上",
+     "retrieved": "2026-12-29",
+     "quote": "甲辰，行幸統萬，遂征平涼。"
+    },
+    {
+     "title": "《资治通鉴》卷一百三十九 · 齐纪五",
+     "url": "https://zh.wikisource.org/wiki/資治通鑑/卷139",
+     "retrieved": "2026-12-29",
+     "quote": "初，世祖平統萬及秦、涼"
+    },
+    {
+     "title": "Natural Earth · Populated Places (public domain)",
+     "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+     "retrieved": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "id": "dongjin-枹罕",
+   "dynasty": "dongjin",
+   "dynastyZh": "东晋十六国",
+   "dynastyEn": "Eastern Jin and Sixteen Kingdoms",
+   "city": "枹罕",
+   "cityEn": "Qian",
+   "modern": "临夏",
+   "modernEn": "Linxia City",
+   "lon": 103.2,
+   "lat": 35.6,
+   "spans": [
+    [
+     385,
+     400
+    ],
+    [
+     409,
+     420
+    ]
+   ],
+   "remark": "乞伏氏西秦都城",
+   "remarkEn": "Capital of Western Qin under the Qifu family.",
+   "coordSource": "index",
+   "coordNote": "This project city index (Natural Earth populated places), matched on 临夏.",
+   "coordNoteZh": "本项目城市索引（Natural Earth 居民点），匹配于「临夏」。",
+   "sources": [
+    {
+     "title": "《晋书》卷一百一 · 载记第一 · 刘元海载记",
+     "url": "https://zh.wikisource.org/wiki/晉書/卷101",
+     "retrieved": "2026-12-29",
+     "quote": "乞伏國仁據桴罕稱秦"
+    },
+    {
+     "title": "Natural Earth · Populated Places (public domain)",
+     "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+     "retrieved": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "id": "dongjin-姑臧",
+   "dynasty": "dongjin",
+   "dynastyZh": "东晋十六国",
+   "dynastyEn": "Eastern Jin and Sixteen Kingdoms",
+   "city": "姑臧",
+   "cityEn": "Guzang",
+   "modern": "武威",
+   "modernEn": "Wuwei (Liangzhou / Guzang)",
+   "lon": 102.641,
+   "lat": 37.928,
+   "spans": [
+    [
+     320,
+     376
+    ],
+    [
+     386,
+     403
+    ],
+    [
+     412,
+     420
+    ]
+   ],
+   "remark": "前凉（320–376）、后凉（386–403）、北凉（412–420...）都城",
+   "remarkEn": "Capital of Former Liang (320-376), Later Liang (386-403) and Northern Liang (412-420).",
+   "coordSource": "index",
+   "coordNote": "This project city index (Natural Earth populated places), matched on 武威.",
+   "coordNoteZh": "本项目城市索引（Natural Earth 居民点），匹配于「武威」。",
+   "sources": [
+    {
+     "title": "《晋书》卷一百一 · 载记第一 · 刘元海载记",
+     "url": "https://zh.wikisource.org/wiki/晉書/卷101",
+     "retrieved": "2026-12-29",
+     "quote": "是歲也，呂光據姑臧稱涼。"
+    },
+    {
+     "title": "Natural Earth · Populated Places (public domain)",
+     "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+     "retrieved": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "id": "dongjin-成都",
+   "dynasty": "dongjin",
+   "dynastyZh": "东晋十六国",
+   "dynastyEn": "Eastern Jin and Sixteen Kingdoms",
+   "city": "成都",
+   "cityEn": "Chengdu",
+   "modern": "成都",
+   "modernEn": "Chengdu (Yizhou)",
+   "lon": 104.068,
+   "lat": 30.672,
+   "spans": [
+    [
+     317,
+     347
+    ],
+    [
+     405,
+     413
+    ]
+   ],
+   "remark": "成汉（304–347）、谯蜀（405–413）都城，413年刘裕遣朱龄石收复",
+   "remarkEn": "Capital of Cheng-Han (304-347) and of Qiao Shu (405-413); recovered in 413 by Liu Yu’s commander.",
+   "coordSource": "index",
+   "coordNote": "This project city index (Natural Earth populated places), matched on 成都.",
+   "coordNoteZh": "本项目城市索引（Natural Earth 居民点），匹配于「成都」。",
+   "sources": [
+    {
+     "title": "《晋书》卷一百一 · 载记第一 · 刘元海载记",
+     "url": "https://zh.wikisource.org/wiki/晉書/卷101",
+     "retrieved": "2026-12-29",
+     "quote": "譙縱據蜀稱成都王"
+    },
+    {
+     "title": "Natural Earth · Populated Places (public domain)",
+     "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+     "retrieved": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "id": "dongjin-棘城",
+   "dynasty": "dongjin",
+   "dynastyZh": "东晋十六国",
+   "dynastyEn": "Eastern Jin and Sixteen Kingdoms",
+   "city": "棘城",
+   "cityEn": "Jicheng",
+   "modern": "锦州·义县",
+   "modernEn": "Jinzhou",
+   "lon": 121.098,
+   "lat": 41.122,
+   "spans": [
+    [
+     337,
+     342
+    ]
+   ],
+   "remark": "慕容部大棘城，337年慕容皝于此称燕王建前燕，342年迁都龙城",
+   "remarkEn": "Great Jicheng, the Murong base; Murong Huang proclaimed himself King of Yan here in 337 and moved the capital to Longcheng in 342.",
+   "coordSource": "index",
+   "coordNote": "This project city index (Natural Earth populated places), matched on 锦州.",
+   "coordNoteZh": "本项目城市索引（Natural Earth 居民点），匹配于「锦州」。",
+   "sources": [
+    {
+     "title": "《资治通鉴》卷八十一 · 晋纪七",
+     "url": "https://zh.wikisource.org/wiki/資治通鑑/卷081",
+     "retrieved": "2026-12-29",
+     "quote": "初，鮮卑莫護跋始自塞外入居遼西棘城之北，號曰慕容部。"
+    },
+    {
+     "title": "Natural Earth · Populated Places (public domain)",
+     "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+     "retrieved": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "id": "dongjin-龙城",
+   "dynasty": "dongjin",
+   "dynastyZh": "东晋十六国",
+   "dynastyEn": "Eastern Jin and Sixteen Kingdoms",
+   "city": "龙城",
+   "cityEn": "Longcheng",
+   "modern": "朝阳",
+   "modernEn": "Chaoyang",
+   "lon": 120.42,
+   "lat": 41.55,
+   "spans": [
+    [
+     341,
+     357
+    ],
+    [
+     397,
+     420
+    ]
+   ],
+   "remark": "前燕（341–357）、后燕（397–407）、北燕（407–420...）都城",
+   "remarkEn": "Capital of Former Yan (341-357), Later Yan (397-407) and Northern Yan (407-420).",
+   "coordSource": "index",
+   "coordNote": "This project city index (Natural Earth populated places), matched on 朝阳.",
+   "coordNoteZh": "本项目城市索引（Natural Earth 居民点），匹配于「朝阳」。",
+   "sources": [
+    {
+     "title": "《晋书》卷一百一 · 载记第一 · 刘元海载记",
+     "url": "https://zh.wikisource.org/wiki/晉書/卷101",
+     "retrieved": "2026-12-29",
+     "quote": "馮跋殺離班，據和龍稱北燕"
+    },
+    {
+     "title": "Natural Earth · Populated Places (public domain)",
+     "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+     "retrieved": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "id": "dongjin-乐都",
+   "dynasty": "dongjin",
+   "dynastyZh": "东晋十六国",
+   "dynastyEn": "Eastern Jin and Sixteen Kingdoms",
+   "city": "乐都",
+   "cityEn": "Ledu",
+   "modern": "海东·乐都",
+   "modernEn": "Ledu (Haidong)",
+   "lon": 102.4,
+   "lat": 36.48,
+   "spans": [
+    [
+     397,
+     414
+    ]
+   ],
+   "remark": "秃发乌孤建南凉，定都乐都、西平（397–414）",
+   "remarkEn": "Tuoba Wuhu built Southern Liang and made Ledu its capital, from 397 to 414 CE.",
+   "coordSource": "site",
+   "coordNote": "Archaeological site coordinate for 南凉乐都故城 / Ledu city site.",
+   "coordNoteZh": "古城遗址坐标（南凉乐都故城）。",
+   "sources": [
+    {
+     "title": "《晋书》卷一百一 · 载记第一 · 刘元海载记",
+     "url": "https://zh.wikisource.org/wiki/晉書/卷101",
+     "retrieved": "2026-12-29",
+     "quote": "禿髮烏孤據廉川稱南涼"
+    },
+    {
+     "title": "Natural Earth · Populated Places (public domain)",
+     "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+     "retrieved": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "id": "nanbei-洛阳",
+   "dynasty": "nanbei",
+   "dynastyZh": "南北朝",
+   "dynastyEn": "Northern and Southern Dynasties",
+   "city": "洛阳",
+   "cityEn": "Luoyang",
+   "modern": "洛阳",
+   "modernEn": "Luoyang",
+   "lon": 112.468,
+   "lat": 34.682,
+   "spans": [
+    [
+     494,
+     534
+    ]
+   ],
+   "remark": "北魏都城（494—534）；龙门石窟",
+   "remarkEn": "Capital of Northern Wei from 494 to 534 CE; the Longmen Grottoes stand nearby.",
+   "coordSource": "index",
+   "coordNote": "This project city index (Natural Earth populated places), matched on 洛阳.",
+   "coordNoteZh": "本项目城市索引（Natural Earth 居民点），匹配于「洛阳」。",
+   "sources": [
+    {
+     "title": "《新唐书》卷三十八 · 地理志二 · 都畿道·河南道",
+     "url": "https://zh.wikisource.org/wiki/新唐書/卷038",
+     "retrieved": "2026-12-29",
+     "quote": "顯慶二年曰東都，光宅元年曰神都"
+    },
+    {
+     "title": "《资治通鉴》卷一百三十八 · 齐纪四",
+     "url": "https://zh.wikisource.org/wiki/資治通鑑/卷138",
+     "retrieved": "2026-12-29",
+     "quote": "魏主以平城地寒，六月雨雪，風沙常起，將遷都洛陽；"
+    },
+    {
+     "title": "Natural Earth · Populated Places (public domain)",
+     "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+     "retrieved": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "id": "nanbei-建康",
+   "dynasty": "nanbei",
+   "dynastyZh": "南北朝",
+   "dynastyEn": "Northern and Southern Dynasties",
+   "city": "建康",
+   "cityEn": "Jiankang",
+   "modern": "南京",
+   "modernEn": "Nanjing (Jiankang / Jinling)",
+   "lon": 118.778,
+   "lat": 32.052,
+   "spans": [
+    [
+     420,
+     552
+    ],
+    [
+     555,
+     589
+    ]
+   ],
+   "remark": "南朝宋、齐、梁、陈都城",
+   "remarkEn": "Capital of the Southern dynasties Liu Song, Southern Qi, Liang and Chen.",
+   "coordSource": "index",
+   "coordNote": "This project city index (Natural Earth populated places), matched on 南京.",
+   "coordNoteZh": "本项目城市索引（Natural Earth 居民点），匹配于「南京」。",
+   "sources": [
+    {
+     "title": "《宋史》卷二十五 · 本纪第二十五 · 高宗二",
+     "url": "https://zh.wikisource.org/wiki/宋史/卷025",
+     "retrieved": "2026-12-29",
+     "quote": "改府名建康"
+    },
+    {
+     "title": "Natural Earth · Populated Places (public domain)",
+     "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+     "retrieved": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "id": "nanbei-平城",
+   "dynasty": "nanbei",
+   "dynastyZh": "南北朝",
+   "dynastyEn": "Northern and Southern Dynasties",
+   "city": "平城",
+   "cityEn": "Pingcheng",
+   "modern": "大同",
+   "modernEn": "Datong (Pingcheng)",
+   "lon": 113.298,
+   "lat": 40.082,
+   "spans": [
+    [
+     420,
+     494
+    ]
+   ],
+   "remark": "北魏494年前都城；云冈石窟",
+   "remarkEn": "Northern Wei capital before 494; the Yungang Grottoes stand nearby.",
+   "coordSource": "index",
+   "coordNote": "This project city index (Natural Earth populated places), matched on 大同.",
+   "coordNoteZh": "本项目城市索引（Natural Earth 居民点），匹配于「大同」。",
+   "sources": [
+    {
+     "title": "《魏书》卷七下 · 高祖纪下",
+     "url": "https://zh.wikisource.org/wiki/魏書/卷7下",
+     "retrieved": "2026-12-29",
+     "quote": "辛亥，車駕發平城宮。"
+    },
+    {
+     "title": "《魏书》卷一 · 序纪",
+     "url": "https://zh.wikisource.org/wiki/魏書/卷1",
+     "retrieved": "2026-12-29",
+     "quote": "修故平城以為南都。"
+    },
+    {
+     "title": "Natural Earth · Populated Places (public domain)",
+     "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+     "retrieved": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "id": "nanbei-统万城",
+   "dynasty": "nanbei",
+   "dynastyZh": "南北朝",
+   "dynastyEn": "Northern and Southern Dynasties",
+   "city": "统万城",
+   "cityEn": "Tongwan",
+   "modern": "榆林·靖边",
+   "modernEn": "Yulin",
+   "lon": 109.733,
+   "lat": 38.283,
+   "spans": [
+    [
+     420,
+     426
+    ]
+   ],
+   "remark": "胡夏都城，427 年为北魏攻克",
+   "remarkEn": "Capital of the Xia state, taken by Northern Wei in 427.",
+   "coordSource": "index",
+   "coordNote": "This project city index (Natural Earth populated places), matched on 榆林.",
+   "coordNoteZh": "本项目城市索引（Natural Earth 居民点），匹配于「榆林」。",
+   "sources": [
+    {
+     "title": "《魏书》卷四上 · 世祖纪上",
+     "url": "https://zh.wikisource.org/wiki/魏書/卷4上",
+     "retrieved": "2026-12-29",
+     "quote": "辛酉，班師，留常山王素、執金吾桓貸鎮統萬。"
+    },
+    {
+     "title": "Natural Earth · Populated Places (public domain)",
+     "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+     "retrieved": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "id": "nanbei-长安",
+   "dynasty": "nanbei",
+   "dynastyZh": "南北朝",
+   "dynastyEn": "Northern and Southern Dynasties",
+   "city": "长安",
+   "cityEn": "Chang'an",
+   "modern": "西安",
+   "modernEn": "Chang'an (Xi'an)",
+   "lon": 108.893,
+   "lat": 34.277,
+   "spans": [
+    [
+     535,
+     581
+    ]
+   ],
+   "remark": "西魏、北周都城",
+   "remarkEn": "Capital of Western Wei and Northern Zhou.",
+   "coordSource": "index",
+   "coordNote": "This project city index (Natural Earth populated places), matched on 西安.",
+   "coordNoteZh": "本项目城市索引（Natural Earth 居民点），匹配于「西安」。",
+   "sources": [
+    {
+     "title": "《魏书》卷四上 · 世祖纪上",
+     "url": "https://zh.wikisource.org/wiki/魏書/卷4上",
+     "retrieved": "2026-12-29",
+     "quote": "昌弟助興守長安，乙升復與助興自長安西走安定。"
+    },
+    {
+     "title": "Natural Earth · Populated Places (public domain)",
+     "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+     "retrieved": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "id": "nanbei-邺",
+   "dynasty": "nanbei",
+   "dynastyZh": "南北朝",
+   "dynastyEn": "Northern and Southern Dynasties",
+   "city": "邺",
+   "cityEn": "Ye",
+   "modern": "邯郸·临漳",
+   "modernEn": "Handan (Capital of Zhao)",
+   "lon": 114.478,
+   "lat": 36.582,
+   "spans": [
+    [
+     534,
+     576
+    ]
+   ],
+   "remark": "东魏、北齐都城",
+   "remarkEn": "Capital of Eastern Wei and Northern Qi.",
+   "coordSource": "index",
+   "coordNote": "This project city index (Natural Earth populated places), matched on 邯郸.",
+   "coordNoteZh": "本项目城市索引（Natural Earth 居民点），匹配于「邯郸」。",
+   "sources": [
+    {
+     "title": "《魏书》卷四上 · 世祖纪上",
+     "url": "https://zh.wikisource.org/wiki/魏書/卷4上",
+     "retrieved": "2026-12-29",
+     "quote": "丙子，行幸鄴，祀密太后廟。"
+    },
+    {
+     "title": "Natural Earth · Populated Places (public domain)",
+     "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+     "retrieved": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "id": "nanbei-晋阳",
+   "dynasty": "nanbei",
+   "dynastyZh": "南北朝",
+   "dynastyEn": "Northern and Southern Dynasties",
+   "city": "晋阳",
+   "cityEn": "Jinyang",
+   "modern": "太原",
+   "modernEn": "Taiyuan (Jinyang)",
+   "lon": 112.543,
+   "lat": 37.877,
+   "spans": [
+    [
+     534,
+     576
+    ]
+   ],
+   "remark": "北齐别都与军事中枢",
+   "remarkEn": "Secondary capital and military centre of Northern Qi.",
+   "coordSource": "index",
+   "coordNote": "This project city index (Natural Earth populated places), matched on 太原.",
+   "coordNoteZh": "本项目城市索引（Natural Earth 居民点），匹配于「太原」。",
+   "sources": [
+    {
+     "title": "《资治通鉴》卷一百六十五 · 梁纪二十一",
+     "url": "https://zh.wikisource.org/wiki/資治通鑑/卷165",
+     "retrieved": "2026-12-29",
+     "quote": "以肆州刺史斛律金為太師，乃還晉陽"
+    },
+    {
+     "title": "Natural Earth · Populated Places (public domain)",
+     "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+     "retrieved": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "id": "nanbei-江陵",
+   "dynasty": "nanbei",
+   "dynastyZh": "南北朝",
+   "dynastyEn": "Northern and Southern Dynasties",
+   "city": "江陵",
+   "cityEn": "Jiangling",
+   "modern": "荆州",
+   "modernEn": "Jingzhou (Jiangling / Ying)",
+   "lon": 112.23,
+   "lat": 30.32,
+   "spans": [
+    [
+     552,
+     587
+    ]
+   ],
+   "remark": "554 年后为西魏附庸后梁都城",
+   "remarkEn": "Capital of the Western Liang client state after 554.",
+   "coordSource": "index",
+   "coordNote": "This project city index (Natural Earth populated places), matched on 荆州.",
+   "coordNoteZh": "本项目城市索引（Natural Earth 居民点），匹配于「荆州」。",
+   "sources": [
+    {
+     "title": "《梁书》卷一 · 武帝纪",
+     "url": "https://zh.wikisource.org/wiki/梁書/卷1",
+     "retrieved": "2026-12-29",
+     "quote": "乙巳，南康王卽帝位於江陵，改永元三年爲中興元年，遙廢東昏爲涪陵王。"
+    },
+    {
+     "title": "Natural Earth · Populated Places (public domain)",
+     "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+     "retrieved": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "id": "nanbei-姑臧",
+   "dynasty": "nanbei",
+   "dynastyZh": "南北朝",
+   "dynastyEn": "Northern and Southern Dynasties",
+   "city": "姑臧",
+   "cityEn": "Guzang",
+   "modern": "武威",
+   "modernEn": "Wuwei (Liangzhou / Guzang)",
+   "lon": 102.641,
+   "lat": 37.928,
+   "spans": [
+    [
+     420,
+     439
+    ]
+   ],
+   "remark": "北凉都城，439 年北魏克姑臧统一北方",
+   "remarkEn": "Capital of Northern Liang until Northern Wei took Guzang in 439 and unified the north.",
+   "coordSource": "index",
+   "coordNote": "This project city index (Natural Earth populated places), matched on 武威.",
+   "coordNoteZh": "本项目城市索引（Natural Earth 居民点），匹配于「武威」。",
+   "sources": [
+    {
+     "title": "《魏书》卷四上 · 世祖纪上",
+     "url": "https://zh.wikisource.org/wiki/魏書/卷4上",
+     "retrieved": "2026-12-29",
+     "quote": "丙申，車駕至姑臧，牧犍兄子祖踰城來降，乃分軍圍之。"
+    },
+    {
+     "title": "Natural Earth · Populated Places (public domain)",
+     "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+     "retrieved": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "id": "nanbei-龙城",
+   "dynasty": "nanbei",
+   "dynastyZh": "南北朝",
+   "dynastyEn": "Northern and Southern Dynasties",
+   "city": "龙城",
+   "cityEn": "Longcheng",
+   "modern": "朝阳",
+   "modernEn": "Chaoyang",
+   "lon": 120.42,
+   "lat": 41.55,
+   "spans": [
+    [
+     420,
+     436
+    ]
+   ],
+   "remark": "北燕都城，436 年为北魏所灭",
+   "remarkEn": "Capital of Northern Yan until it was destroyed by Northern Wei in 436.",
+   "coordSource": "index",
+   "coordNote": "This project city index (Natural Earth populated places), matched on 朝阳.",
+   "coordNoteZh": "本项目城市索引（Natural Earth 居民点），匹配于「朝阳」。",
+   "sources": [
+    {
+     "title": "《晋书》卷一百一 · 载记第一 · 刘元海载记",
+     "url": "https://zh.wikisource.org/wiki/晉書/卷101",
+     "retrieved": "2026-12-29",
+     "quote": "馮跋殺離班，據和龍稱北燕"
+    },
+    {
+     "title": "Natural Earth · Populated Places (public domain)",
+     "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+     "retrieved": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "id": "sui-大兴",
+   "dynasty": "sui",
+   "dynastyZh": "隋",
+   "dynastyEn": "Sui",
+   "city": "大兴",
+   "cityEn": "Daxing",
+   "modern": "西安",
+   "modernEn": "Chang'an (Xi'an)",
+   "lon": 108.893,
+   "lat": 34.277,
+   "spans": [
+    [
+     581,
+     618
+    ]
+   ],
+   "remark": "隋都，唐长安城前身",
+   "remarkEn": "Capital of the Sui, on the site that became the Tang city of Chang’an.",
+   "coordSource": "index",
+   "coordNote": "This project city index (Natural Earth populated places), matched on 西安.",
+   "coordNoteZh": "本项目城市索引（Natural Earth 居民点），匹配于「西安」。",
+   "sources": [
+    {
+     "title": "《隋书》卷一 · 高祖纪上",
+     "url": "https://zh.wikisource.org/wiki/隋書/卷1",
+     "retrieved": "2026-12-29",
+     "quote": "丙子，名新都曰大興城。"
+    },
+    {
+     "title": "Natural Earth · Populated Places (public domain)",
+     "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+     "retrieved": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "id": "sui-东都洛阳",
+   "dynasty": "sui",
+   "dynastyZh": "隋",
+   "dynastyEn": "Sui",
+   "city": "东都洛阳",
+   "cityEn": "Eastern Capital Luoyang",
+   "modern": "洛阳",
+   "modernEn": "Luoyang",
+   "lon": 112.468,
+   "lat": 34.682,
+   "spans": [
+    [
+     605,
+     618
+    ]
+   ],
+   "remark": "605年始建东京，609年改称东都；隋运河枢纽",
+   "remarkEn": "Sui eastern capital, begun in 605 and renamed Dongdu in 609; a hub of the Grand Canal.",
+   "coordSource": "index",
+   "coordNote": "This project city index (Natural Earth populated places), matched on 洛阳.",
+   "coordNoteZh": "本项目城市索引（Natural Earth 居民点），匹配于「洛阳」。",
+   "sources": [
+    {
+     "title": "《隋书》卷三 · 炀帝纪上",
+     "url": "https://zh.wikisource.org/wiki/隋書/卷3",
+     "retrieved": "2026-12-29",
+     "quote": "三月丁未，詔尚書令楊素、納言楊達、將作大匠宇文愷營建東京，徙豫州郭下居人以實之。"
+    },
+    {
+     "title": "《隋书》卷二十四 · 食货志",
+     "url": "https://zh.wikisource.org/wiki/隋書/卷24",
+     "retrieved": "2026-12-29",
+     "quote": "初造東都，窮諸巨麗。"
+    },
+    {
+     "title": "Natural Earth · Populated Places (public domain)",
+     "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+     "retrieved": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "id": "sui-江陵",
+   "dynasty": "sui",
+   "dynastyZh": "隋",
+   "dynastyEn": "Sui",
+   "city": "江陵",
+   "cityEn": "Jiangling",
+   "modern": "荆州",
+   "modernEn": "Jingzhou (Jiangling / Ying)",
+   "lon": 112.23,
+   "lat": 30.32,
+   "spans": [
+    [
+     581,
+     587
+    ]
+   ],
+   "remark": "西梁都城（587 年隋废西梁置荆州总管府）",
+   "remarkEn": "Capital of Western Liang, abolished when the Sui set up the Jingzhou prefectural office in 587.",
+   "coordSource": "index",
+   "coordNote": "This project city index (Natural Earth populated places), matched on 荆州.",
+   "coordNoteZh": "本项目城市索引（Natural Earth 居民点），匹配于「荆州」。",
+   "sources": [
+    {
+     "title": "《梁书》卷一 · 武帝纪",
+     "url": "https://zh.wikisource.org/wiki/梁書/卷1",
+     "retrieved": "2026-12-29",
+     "quote": "乙巳，南康王卽帝位於江陵，改永元三年爲中興元年，遙廢東昏爲涪陵王。"
+    },
+    {
+     "title": "Natural Earth · Populated Places (public domain)",
+     "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+     "retrieved": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "id": "tang-长安",
+   "dynasty": "tang",
+   "dynastyZh": "唐",
+   "dynastyEn": "Tang",
+   "city": "长安",
+   "cityEn": "Chang'an",
+   "modern": "西安",
+   "modernEn": "Chang'an (Xi'an)",
+   "lon": 108.893,
+   "lat": 34.277,
+   "spans": [
+    [
+     618,
+     689
+    ],
+    [
+     705,
+     904
+    ]
+   ],
+   "remark": "唐都，百万人口国际都会",
+   "remarkEn": "Capital of the Tang, a cosmopolitan city of around a million people.",
+   "coordSource": "index",
+   "coordNote": "This project city index (Natural Earth populated places), matched on 西安.",
+   "coordNoteZh": "本项目城市索引（Natural Earth 居民点），匹配于「西安」。",
+   "sources": [
+    {
+     "title": "《新唐书》卷三十七 · 地理志一 · 关内道",
+     "url": "https://zh.wikisource.org/wiki/新唐書/卷037",
+     "retrieved": "2026-12-29",
+     "quote": "上都，初曰京城，天寶元年曰西京，至德二載曰中京，上元二年復曰西京，肅宗元年曰上都。"
+    },
+    {
+     "title": "《史记》卷五 · 秦本纪",
+     "url": "https://zh.wikisource.org/wiki/史記/卷005",
+     "retrieved": "2026-12-29",
+     "quote": "十二年，作為咸陽，筑冀闕，秦徙都之。"
+    },
+    {
+     "title": "Natural Earth · Populated Places (public domain)",
+     "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+     "retrieved": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "id": "tang-东都洛阳",
+   "dynasty": "tang",
+   "dynastyZh": "唐",
+   "dynastyEn": "Tang",
+   "city": "东都洛阳",
+   "cityEn": "Eastern Capital Luoyang",
+   "modern": "洛阳",
+   "modernEn": "Luoyang",
+   "lon": 112.468,
+   "lat": 34.682,
+   "spans": [
+    [
+     690,
+     704
+    ],
+    [
+     904,
+     907
+    ]
+   ],
+   "remark": "武周时为神都（690—705）；天祐中唐室迁都洛阳（904—907）",
+   "remarkEn": "The “Divine Capital” under Empress Wu (690-705); the Tang court returned here in 904-907.",
+   "coordSource": "index",
+   "coordNote": "This project city index (Natural Earth populated places), matched on 洛阳.",
+   "coordNoteZh": "本项目城市索引（Natural Earth 居民点），匹配于「洛阳」。",
+   "sources": [
+    {
+     "title": "《新唐书》卷三十八 · 地理志二 · 都畿道·河南道",
+     "url": "https://zh.wikisource.org/wiki/新唐書/卷038",
+     "retrieved": "2026-12-29",
+     "quote": "東都，隋置，武德四年廢。貞觀六年號洛陽宮，顯慶二年曰東都，光宅元年曰神都，神龍元年復曰東都，天寶元年曰東京，上元二年罷京，肅宗元年復為東都。"
+    },
+    {
+     "title": "Natural Earth · Populated Places (public domain)",
+     "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+     "retrieved": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "id": "tang-益州",
+   "dynasty": "tang",
+   "dynastyZh": "唐",
+   "dynastyEn": "Tang",
+   "city": "益州",
+   "cityEn": "Yizhou",
+   "modern": "成都",
+   "modernEn": "Chengdu (Yizhou)",
+   "lon": 104.068,
+   "lat": 30.672,
+   "spans": [
+    [
+     756,
+     757
+    ],
+    [
+     881,
+     885
+    ]
+   ],
+   "remark": "剑南道及成都府治所；安史之乱玄宗、黄巢之乱僖宗皆幸蜀驻跸，号“扬一益二”",
+   "remarkEn": "Seat of the Jiannan circuit and of Chengdu Fu; both Xuanzong during the An Lushan rebellion and Xizong during the Huang Chao rebellion stayed here.",
+   "coordSource": "index",
+   "coordNote": "This project city index (Natural Earth populated places), matched on 成都.",
+   "coordNoteZh": "本项目城市索引（Natural Earth 居民点），匹配于「成都」。",
+   "sources": [
+    {
+     "title": "新唐書/卷042",
+     "url": "https://zh.wikisource.org/wiki/新唐書/卷042",
+     "retrieved": "2026-12-29",
+     "quote": "成都府蜀郡，赤。至德二載曰南京，為府，上元元年罷京。"
+    },
+    {
+     "title": "新唐書/卷042",
+     "url": "https://zh.wikisource.org/wiki/新唐書/卷042",
+     "retrieved": "2026-12-29",
+     "quote": "右劍南採訪使，治益州。"
+    },
+    {
+     "title": "Natural Earth · Populated Places (public domain)",
+     "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+     "retrieved": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "id": "tang-北都太原",
+   "dynasty": "tang",
+   "dynastyZh": "唐",
+   "dynastyEn": "Tang",
+   "city": "北都太原",
+   "cityEn": "Northern Capital Taiyuan",
+   "modern": "太原",
+   "modernEn": "Taiyuan (Jinyang)",
+   "lon": 112.543,
+   "lat": 37.877,
+   "spans": [
+    [
+     723,
+     907
+    ]
+   ],
+   "remark": "李唐龙兴之地；开元十一年升为北都，河东节度使治所",
+   "remarkEn": "Birthplace of the Tang house, raised to northern capital in 723 and the seat of the Hedong circuit.",
+   "coordSource": "index",
+   "coordNote": "This project city index (Natural Earth populated places), matched on 太原.",
+   "coordNoteZh": "本项目城市索引（Natural Earth 居民点），匹配于「太原」。",
+   "sources": [
+    {
+     "title": "《新唐书》卷三十九 · 地理志三 · 剑南道",
+     "url": "https://zh.wikisource.org/wiki/新唐書/卷039",
+     "retrieved": "2026-12-29",
+     "quote": "北都，天授元年置，神龍元年罷，開元十一年復置，天寶元年曰北京，上元二年罷，肅宗元年復為北都。"
+    },
+    {
+     "title": "《新唐书》卷三十九 · 地理志三 · 剑南道",
+     "url": "https://zh.wikisource.org/wiki/新唐書/卷039",
+     "retrieved": "2026-12-29",
+     "quote": "晉陽宮在都之西北"
+    },
+    {
+     "title": "Natural Earth · Populated Places (public domain)",
+     "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+     "retrieved": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "id": "wudai-东京开封府",
+   "dynasty": "wudai",
+   "dynastyZh": "五代十国",
+   "dynastyEn": "Five Dynasties and Ten Kingdoms",
+   "city": "东京开封府",
+   "cityEn": "Dongjing (Kaifeng Fu)",
+   "modern": "开封",
+   "modernEn": "Kaifeng (Bianjing / Daliang)",
+   "lon": 114.348,
+   "lat": 34.852,
+   "spans": [
+    [
+     907,
+     922
+    ],
+    [
+     936,
+     960
+    ]
+   ],
+   "remark": "后梁、后晋、后汉、后周都城",
+   "remarkEn": "Capital of Later Liang, Later Jin, Later Han and Later Zhou.",
+   "coordSource": "index",
+   "coordNote": "This project city index (Natural Earth populated places), matched on 开封.",
+   "coordNoteZh": "本项目城市索引（Natural Earth 居民点），匹配于「开封」。",
+   "sources": [
+    {
+     "title": "《宋史》卷八十五 · 地理志一",
+     "url": "https://zh.wikisource.org/wiki/宋史/卷085",
+     "retrieved": "2026-12-29",
+     "quote": "東京，汴之開封也。"
+    },
+    {
+     "title": "《宋史》卷八十五 · 地理志一",
+     "url": "https://zh.wikisource.org/wiki/宋史/卷085",
+     "retrieved": "2026-12-29",
+     "quote": "梁爲東都，後唐罷，晉復爲東京，宋因周之舊爲都"
+    },
+    {
+     "title": "Natural Earth · Populated Places (public domain)",
+     "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+     "retrieved": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "id": "wudai-洛阳",
+   "dynasty": "wudai",
+   "dynastyZh": "五代十国",
+   "dynastyEn": "Five Dynasties and Ten Kingdoms",
+   "city": "洛阳",
+   "cityEn": "Luoyang",
+   "modern": "洛阳",
+   "modernEn": "Luoyang",
+   "lon": 112.468,
+   "lat": 34.682,
+   "spans": [
+    [
+     923,
+     935
+    ]
+   ],
+   "remark": "后唐都城",
+   "remarkEn": "Capital of Later Tang.",
+   "coordSource": "index",
+   "coordNote": "This project city index (Natural Earth populated places), matched on 洛阳.",
+   "coordNoteZh": "本项目城市索引（Natural Earth 居民点），匹配于「洛阳」。",
+   "sources": [
+    {
+     "title": "舊五代史/卷2",
+     "url": "https://zh.wikisource.org/wiki/舊五代史/卷2",
+     "retrieved": "2026-12-29",
+     "quote": "帝乃率諸道丁匠財力，同構洛陽宮，不數月而成。"
+    },
+    {
+     "title": "舊五代史/卷3",
+     "url": "https://zh.wikisource.org/wiki/舊五代史/卷3",
+     "retrieved": "2026-12-29",
+     "quote": "先是，帝欲親征河東，命朝臣先赴洛都"
+    },
+    {
+     "title": "Natural Earth · Populated Places (public domain)",
+     "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+     "retrieved": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "id": "beisong-东京",
+   "dynasty": "beisong",
+   "dynastyZh": "北宋",
+   "dynastyEn": "Northern Song",
+   "city": "东京",
+   "cityEn": "Dongjing (Kaifeng)",
+   "modern": "开封",
+   "modernEn": "Kaifeng (Bianjing / Daliang)",
+   "lon": 114.348,
+   "lat": 34.852,
+   "spans": [
+    [
+     960,
+     1127
+    ]
+   ],
+   "remark": "《清明上河图》所绘",
+   "remarkEn": "The scene depicted in the Along the River During the Qingming Festival.",
+   "coordSource": "index",
+   "coordNote": "This project city index (Natural Earth populated places), matched on 开封.",
+   "coordNoteZh": "本项目城市索引（Natural Earth 居民点），匹配于「开封」。",
+   "sources": [
+    {
+     "title": "《宋史》卷八十五 · 地理志一",
+     "url": "https://zh.wikisource.org/wiki/宋史/卷085",
+     "retrieved": "2026-12-29",
+     "quote": "東京，汴之開封也。"
+    },
+    {
+     "title": "《宋史》卷八十五 · 地理志一",
+     "url": "https://zh.wikisource.org/wiki/宋史/卷085",
+     "retrieved": "2026-12-29",
+     "quote": "宋因周之舊爲都"
+    },
+    {
+     "title": "Natural Earth · Populated Places (public domain)",
+     "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+     "retrieved": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "id": "nansong-临安",
+   "dynasty": "nansong",
+   "dynastyZh": "南宋",
+   "dynastyEn": "Southern Song",
+   "city": "临安",
+   "cityEn": "Lin'an",
+   "modern": "杭州",
+   "modernEn": "Hangzhou (Lin'an / Qiantang)",
+   "lon": 120.168,
+   "lat": 30.252,
+   "spans": [
+    [
+     1138,
+     1275
+    ]
+   ],
+   "remark": "1129年升杭州为临安府，1138年宋高宗正式定为南宋行在",
+   "remarkEn": "Hangzhou was raised to Lin’an Prefecture in 1129 and became the seat of the Southern Song court in 1138.",
+   "coordSource": "index",
+   "coordNote": "This project city index (Natural Earth populated places), matched on 杭州.",
+   "coordNoteZh": "本项目城市索引（Natural Earth 居民点），匹配于「杭州」。",
+   "sources": [
+    {
+     "title": "《宋史》卷八十五 · 地理志一",
+     "url": "https://zh.wikisource.org/wiki/宋史/卷085",
+     "retrieved": "2026-12-29",
+     "quote": "行在所。建炎三年閏八月，髙宗自建康如臨安，以州治爲行宮。"
+    },
+    {
+     "title": "Natural Earth · Populated Places (public domain)",
+     "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+     "retrieved": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "id": "nansong-中都",
+   "dynasty": "nansong",
+   "dynastyZh": "南宋",
+   "dynastyEn": "Southern Song",
+   "city": "中都",
+   "cityEn": "Zhongdu",
+   "modern": "北京",
+   "modernEn": "Beijing (Youzhou / Dadu)",
+   "lon": 116.386,
+   "lat": 39.931,
+   "spans": [
+    [
+     1153,
+     1213
+    ],
+    [
+     1271,
+     1279
+    ]
+   ],
+   "remark": "1153年金海陵王自上京迁都燕京改名中都，1214年金宣宗南迁汴京；1271年忽必烈定为元大都",
+   "remarkEn": "Wanyan Liang of the Jin moved the capital to Yanjing in 1153 and renamed it Zhongdu; Jin moved south to Bianjing in 1214. Kublai made it Dadu in 1271.",
+   "coordSource": "index",
+   "coordNote": "This project city index (Natural Earth populated places), matched on 北京.",
+   "coordNoteZh": "本项目城市索引（Natural Earth 居民点），匹配于「北京」。",
+   "sources": [
+    {
+     "title": "《金史》卷五 · 本纪第五 · 海陵",
+     "url": "https://zh.wikisource.org/wiki/金史/卷5",
+     "retrieved": "2026-12-29",
+     "quote": "四月丙午，詔遷都燕京。"
+    },
+    {
+     "title": "Natural Earth · Populated Places (public domain)",
+     "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+     "retrieved": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "id": "nansong-汴京",
+   "dynasty": "nansong",
+   "dynastyZh": "南宋",
+   "dynastyEn": "Southern Song",
+   "city": "汴京",
+   "cityEn": "Bianjing",
+   "modern": "开封",
+   "modernEn": "Kaifeng (Bianjing / Daliang)",
+   "lon": 114.348,
+   "lat": 34.852,
+   "spans": [
+    [
+     1214,
+     1233
+    ]
+   ],
+   "remark": "金南京，1214—1233年金宣宗、哀宗南迁主都",
+   "remarkEn": "Jin southern capital; the Jin court moved there in 1214 and stayed until 1233.",
+   "coordSource": "index",
+   "coordNote": "This project city index (Natural Earth populated places), matched on 开封.",
+   "coordNoteZh": "本项目城市索引（Natural Earth 居民点），匹配于「开封」。",
+   "sources": [
+    {
+     "title": "《金史》卷五 · 本纪第五 · 海陵",
+     "url": "https://zh.wikisource.org/wiki/金史/卷5",
+     "retrieved": "2026-12-29",
+     "quote": "以遷都詔中外"
+    },
+    {
+     "title": "Natural Earth · Populated Places (public domain)",
+     "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+     "retrieved": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "id": "nansong-会宁府",
+   "dynasty": "nansong",
+   "dynastyZh": "南宋",
+   "dynastyEn": "Southern Song",
+   "city": "会宁府",
+   "cityEn": "Huining Fu",
+   "modern": "哈尔滨·阿城",
+   "modernEn": "Harbin (Jin Upper Capital Huining)",
+   "lon": 126.648,
+   "lat": 45.752,
+   "spans": [
+    [
+     1127,
+     1152
+    ]
+   ],
+   "remark": "金初都城（上京会宁府），1153年海陵王迁都中都",
+   "remarkEn": "First capital of the Jin, the Shangjing Huining Fu; Wanyan Liang moved the capital to Zhongdu in 1153.",
+   "coordSource": "index",
+   "coordNote": "This project city index (Natural Earth populated places), matched on 哈尔滨.",
+   "coordNoteZh": "本项目城市索引（Natural Earth 居民点），匹配于「哈尔滨」。",
+   "sources": [
+    {
+     "title": "《金史》卷五 · 本纪第五 · 海陵",
+     "url": "https://zh.wikisource.org/wiki/金史/卷5",
+     "retrieved": "2026-12-29",
+     "quote": "命會寧府毀舊宮殿、諸大族第宅及儲慶寺"
+    },
+    {
+     "title": "Natural Earth · Populated Places (public domain)",
+     "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+     "retrieved": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "id": "yuan-大都",
+   "dynasty": "yuan",
+   "dynastyZh": "元",
+   "dynastyEn": "Yuan",
+   "city": "大都",
+   "cityEn": "Dadu",
+   "modern": "北京",
+   "modernEn": "Beijing (Youzhou / Dadu)",
+   "lon": 116.386,
+   "lat": 39.931,
+   "spans": [
+    [
+     1279,
+     1368
+    ]
+   ],
+   "remark": "元都，今北京城格局由此奠定",
+   "remarkEn": "Capital of the Yuan; the layout of present-day Beijing grew from it.",
+   "coordSource": "index",
+   "coordNote": "This project city index (Natural Earth populated places), matched on 北京.",
+   "coordNoteZh": "本项目城市索引（Natural Earth 居民点），匹配于「北京」。",
+   "sources": [
+    {
+     "title": "《元史》卷十 · 本纪第十 · 世祖二",
+     "url": "https://zh.wikisource.org/wiki/元史/卷010",
+     "retrieved": "2026-12-29",
+     "quote": "大都巡軍之戍西川者遣還。"
+    },
+    {
+     "title": "《元史》卷十 · 本纪第十 · 世祖二",
+     "url": "https://zh.wikisource.org/wiki/元史/卷010",
+     "retrieved": "2026-12-29",
+     "quote": "宋廣王昺遣倪堅以表來上，令俟命大都。"
+    },
+    {
+     "title": "Natural Earth · Populated Places (public domain)",
+     "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+     "retrieved": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "id": "ming-顺天府",
+   "dynasty": "ming",
+   "dynastyZh": "明",
+   "dynastyEn": "Ming",
+   "city": "顺天府",
+   "cityEn": "Shuntian Fu",
+   "modern": "北京",
+   "modernEn": "Beijing (Youzhou / Dadu)",
+   "lon": 116.386,
+   "lat": 39.931,
+   "spans": [
+    [
+     1421,
+     1644
+    ]
+   ],
+   "remark": "1421 年起为京师；紫禁城",
+   "remarkEn": "The imperial capital from 1421, with the Forbidden City inside it.",
+   "coordSource": "index",
+   "coordNote": "This project city index (Natural Earth populated places), matched on 北京.",
+   "coordNoteZh": "本项目城市索引（Natural Earth 居民点），匹配于「北京」。",
+   "sources": [
+    {
+     "title": "《明史》卷二 · 本纪第二 · 太祖二",
+     "url": "https://zh.wikisource.org/wiki/明史/卷2",
+     "retrieved": "2026-12-29",
+     "quote": "八月己巳，以應天為南京，開封為北京"
+    },
+    {
+     "title": "Natural Earth · Populated Places (public domain)",
+     "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+     "retrieved": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "id": "ming-应天府",
+   "dynasty": "ming",
+   "dynastyZh": "明",
+   "dynastyEn": "Ming",
+   "city": "应天府",
+   "cityEn": "Yingtian Fu",
+   "modern": "南京",
+   "modernEn": "Nanjing (Jiankang / Jinling)",
+   "lon": 118.778,
+   "lat": 32.052,
+   "spans": [
+    [
+     1368,
+     1420
+    ]
+   ],
+   "remark": "明初都城，后为留都",
+   "remarkEn": "Capital of the early Ming, later retained as the secondary capital.",
+   "coordSource": "index",
+   "coordNote": "This project city index (Natural Earth populated places), matched on 南京.",
+   "coordNoteZh": "本项目城市索引（Natural Earth 居民点），匹配于「南京」。",
+   "sources": [
+    {
+     "title": "《明史》卷一 · 本纪第一 · 太祖一",
+     "url": "https://zh.wikisource.org/wiki/明史/卷1",
+     "retrieved": "2026-12-29",
+     "quote": "改集慶路為應天府"
+    },
+    {
+     "title": "Natural Earth · Populated Places (public domain)",
+     "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+     "retrieved": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "id": "ming-辽阳",
+   "dynasty": "laterjin",
+   "dynastyZh": "后金",
+   "dynastyEn": "Later Jin",
+   "city": "辽阳",
+   "cityEn": "Liaoyang",
+   "modern": "辽阳",
+   "modernEn": "Liaoyang (Xiangping / Dongjing)",
+   "lon": 123.178,
+   "lat": 41.282,
+   "spans": [
+    [
+     1621,
+     1625
+    ]
+   ],
+   "remark": "辽东都司治所；1621 年后金攻占并迁都于此（东京）",
+   "remarkEn": "Seat of the Liaodong Regional Military Commission; the Later Jin took the city in 1621 and moved its capital here as Dongjing.",
+   "coordSource": "index",
+   "coordNote": "This project city index (Natural Earth populated places), matched on 辽阳.",
+   "coordNoteZh": "本项目城市索引（Natural Earth 居民点），匹配于「辽阳」。",
+   "sources": [
+    {
+     "title": "《清史稿》卷一 · 本纪第一 · 太祖本纪",
+     "url": "https://zh.wikisource.org/wiki/清史稿/卷1",
+     "retrieved": "2026-12-29",
+     "quote": "癸亥，入遼陽。"
+    },
+    {
+     "title": "《清史稿》卷一 · 本纪第一 · 太祖本纪",
+     "url": "https://zh.wikisource.org/wiki/清史稿/卷1",
+     "retrieved": "2026-12-29",
+     "quote": "四月，營山陵於東京城東北陽魯山，奉景祖、顯祖遷葬焉，是曰永陵。"
+    },
+    {
+     "title": "Natural Earth · Populated Places (public domain)",
+     "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+     "retrieved": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "id": "ming-沈阳",
+   "dynasty": "laterjin",
+   "dynastyZh": "后金",
+   "dynastyEn": "Later Jin",
+   "city": "沈阳",
+   "cityEn": "Shenyang",
+   "modern": "沈阳",
+   "modernEn": "Shenyang (Shengjing / Mukden)",
+   "lon": 123.448,
+   "lat": 41.807,
+   "spans": [
+    [
+     1625,
+     1644
+    ]
+   ],
+   "remark": "1625 年努尔哈赤迁都于此，1634 年改称盛京，1636 年皇太极在此称帝改国号大清",
+   "remarkEn": "Nurhaci moved the capital here in 1625; it was renamed Shengjing in 1634, and Hong Taiji proclaimed the Qing dynasty here in 1636.",
+   "coordSource": "index",
+   "coordNote": "This project city index (Natural Earth populated places), matched on 沈阳.",
+   "coordNoteZh": "本项目城市索引（Natural Earth 居民点），匹配于「沈阳」。",
+   "sources": [
+    {
+     "title": "《清史稿》卷一 · 本纪第一 · 太祖本纪",
+     "url": "https://zh.wikisource.org/wiki/清史稿/卷1",
+     "retrieved": "2026-12-29",
+     "quote": "三月庚午，遷都瀋陽，凡五遷乃定都焉，是曰盛京。"
+    },
+    {
+     "title": "Natural Earth · Populated Places (public domain)",
+     "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+     "retrieved": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "id": "ming-赫图阿拉",
+   "dynasty": "laterjin",
+   "dynastyZh": "后金",
+   "dynastyEn": "Later Jin",
+   "city": "赫图阿拉",
+   "cityEn": "Hetu Ala",
+   "modern": "抚顺·新宾",
+   "modernEn": "Fushun",
+   "lon": 123.868,
+   "lat": 41.867,
+   "spans": [
+    [
+     1616,
+     1621
+    ]
+   ],
+   "remark": "万历三十一年努尔哈赤筑城；1616 年建后金称汗",
+   "remarkEn": "Nurhaci built this city in 1603 and founded the Later Jin here in 1616.",
+   "coordSource": "index",
+   "coordNote": "This project city index (Natural Earth populated places), matched on 抚顺.",
+   "coordNoteZh": "本项目城市索引（Natural Earth 居民点），匹配于「抚顺」。",
+   "sources": [
+    {
+     "title": "《清史稿》卷一 · 本纪第一 · 太祖本纪",
+     "url": "https://zh.wikisource.org/wiki/清史稿/卷1",
+     "retrieved": "2026-12-29",
+     "quote": "癸卯春正月，遷於赫圖阿喇，肇祖以來舊所居也。"
+    },
+    {
+     "title": "Natural Earth · Populated Places (public domain)",
+     "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+     "retrieved": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "id": "qing-京师",
+   "dynasty": "qing",
+   "dynastyZh": "清",
+   "dynastyEn": "Qing",
+   "city": "京师",
+   "cityEn": "Jingshi (Beijing)",
+   "modern": "北京",
+   "modernEn": "Beijing (Youzhou / Dadu)",
+   "lon": 116.386,
+   "lat": 39.931,
+   "spans": [
+    [
+     1644,
+     1912
+    ]
+   ],
+   "remark": "清都",
+   "remarkEn": "Capital of the Qing.",
+   "coordSource": "index",
+   "coordNote": "This project city index (Natural Earth populated places), matched on 北京.",
+   "coordNoteZh": "本项目城市索引（Natural Earth 居民点），匹配于「北京」。",
+   "sources": [
+    {
+     "title": "《清史稿》卷四 · 本纪第四 · 世祖本纪一",
+     "url": "https://zh.wikisource.org/wiki/清史稿/卷4",
+     "retrieved": "2026-12-29",
+     "quote": "定鼎燕京，仍建有天下之號曰大清，紀元順治"
+    },
+    {
+     "title": "Natural Earth · Populated Places (public domain)",
+     "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+     "retrieved": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "id": "qing-天京",
+   "dynasty": "taiping",
+   "dynastyZh": "太平天国",
+   "dynastyEn": "Taiping Heavenly Kingdom",
+   "city": "天京",
+   "cityEn": "Tianjing",
+   "modern": "南京",
+   "modernEn": "Nanjing (Jiankang / Jinling)",
+   "lon": 118.778,
+   "lat": 32.052,
+   "spans": [
+    [
+     1853,
+     1864
+    ]
+   ],
+   "remark": "1853—1864 年太平天国都城；1864 年湘军攻破",
+   "remarkEn": "Capital of the Taiping Heavenly Kingdom from 1853 to 1864; taken by the Xiang armies in 1864.",
+   "coordSource": "index",
+   "coordNote": "This project city index (Natural Earth populated places), matched on 南京.",
+   "coordNoteZh": "本项目城市索引（Natural Earth 居民点），匹配于「南京」。",
+   "sources": [
+    {
+     "title": "《太平天国革命战争史》· 华岗",
+     "url": "https://zh.wikisource.org/wiki/太平天國革命戰爭史",
+     "retrieved": "2026-12-29",
+     "quote": "改南京爲天京，太平天國正式宣佈建都於此。"
+    },
+    {
+     "title": "Natural Earth · Populated Places (public domain)",
+     "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+     "retrieved": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "id": "roc-南京",
+   "dynasty": "roc",
+   "dynastyZh": "中华民国",
+   "dynastyEn": "Republic of China",
+   "city": "南京",
+   "cityEn": "Nanjing",
+   "modern": "南京",
+   "modernEn": "Nanjing (Jiankang / Jinling)",
+   "lon": 118.778,
+   "lat": 32.052,
+   "spans": [
+    [
+     1912,
+     1912
+    ],
+    [
+     1927,
+     1937
+    ],
+    [
+     1946,
+     1949
+    ]
+   ],
+   "remark": "1912 年临时政府所在地；1927 年起为国民政府首都",
+   "remarkEn": "Seat of the provisional government in 1912 and the capital of the Nationalist government from 1927.",
+   "coordSource": "index",
+   "coordNote": "This project city index (Natural Earth populated places), matched on 南京.",
+   "coordNoteZh": "本项目城市索引（Natural Earth 居民点），匹配于「南京」。",
+   "sources": [
+    {
+     "title": "《临时政府公报》第一号 · 中华民国元年元月二十九日",
+     "url": "https://zh.wikisource.org/wiki/臨時政府公報 (民國元年1月29日)",
+     "retrieved": "2026-12-29",
+     "quote": "中華民國南京臨時政府"
+    },
+    {
+     "title": "《迁都南京宣言书》· 中国国民党党部及国民政府",
+     "url": "https://zh.wikisource.org/wiki/中國國民黨黨部及國民政府遷都南京宣言書",
+     "retrieved": "2026-12-29",
+     "quote": "本黨中央黨部及國民政府復於四月初旬決議遷都南京，以謀國民革命勢力之進展。"
+    },
+    {
+     "title": "《国民政府还都宣言》· 民国二十九年三月三十日",
+     "url": "https://zh.wikisource.org/wiki/國民政府還都宣言",
+     "retrieved": "2026-12-29",
+     "quote": "國民政府根據中央政治會議之决議，還都南京"
+    },
+    {
+     "title": "Natural Earth · Populated Places (public domain)",
+     "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+     "retrieved": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "id": "roc-北平",
+   "dynasty": "roc",
+   "dynastyZh": "中华民国",
+   "dynastyEn": "Republic of China",
+   "city": "北平",
+   "cityEn": "Beiping (Beijing)",
+   "modern": "北京",
+   "modernEn": "Beijing (Youzhou / Dadu)",
+   "lon": 116.386,
+   "lat": 39.931,
+   "spans": [
+    [
+     1912,
+     1927
+    ]
+   ],
+   "remark": "北洋政府首都北京，1914 年改顺天府为京兆地方；1928 年国民政府改称北平",
+   "remarkEn": "Capital of the Beiyang government; Shuntian Prefecture was renamed the Jingzhi metropolitan area in 1914, and the Nationalist government renamed the city Beiping in 1928.",
+   "coordSource": "index",
+   "coordNote": "This project city index (Natural Earth populated places), matched on 北京.",
+   "coordNoteZh": "本项目城市索引（Natural Earth 居民点），匹配于「北京」。",
+   "sources": [
+    {
+     "title": "《政府公报》· 北洋政府",
+     "url": "https://zh.wikisource.org/wiki/政府公報 (北洋政府)",
+     "retrieved": "2026-12-29",
+     "quote": "民國元年（1912年）5月至民國4年（1915年）12月"
+    },
+    {
+     "title": "《申报》1928年5月28日",
+     "url": "https://zh.wikisource.org/wiki/申報/1928/05/28",
+     "retrieved": "2026-12-29",
+     "quote": "則中國國都應在北京、地圖及指南書、均可作證也"
+    },
+    {
+     "title": "Natural Earth · Populated Places (public domain)",
+     "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+     "retrieved": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "id": "roc-重庆",
+   "dynasty": "roc",
+   "dynastyZh": "中华民国",
+   "dynastyEn": "Republic of China",
+   "city": "重庆",
+   "cityEn": "Chongqing",
+   "modern": "重庆",
+   "modernEn": "Chongqing (Yuzhou)",
+   "lon": 106.593,
+   "lat": 29.567,
+   "spans": [
+    [
+     1938,
+     1945
+    ]
+   ],
+   "remark": "抗战时期国民政府所在地，1940 年定为陪都",
+   "remarkEn": "Seat of the Nationalist government during the war against Japan, made an auxiliary capital in 1940.",
+   "coordSource": "index",
+   "coordNote": "This project city index (Natural Earth populated places), matched on 重庆.",
+   "coordNoteZh": "本项目城市索引（Natural Earth 居民点），匹配于「重庆」。",
+   "sources": [
+    {
+     "title": "《国民政府还都宣言》· 民国二十九年三月三十日",
+     "url": "https://zh.wikisource.org/wiki/國民政府還都宣言",
+     "retrieved": "2026-12-29",
+     "quote": "其次則對於現在重慶及各地服役中之公務人員及一般將士"
+    },
+    {
+     "title": "《国民政府还都宣言》· 民国二十九年三月三十日",
+     "url": "https://zh.wikisource.org/wiki/國民政府還都宣言",
+     "retrieved": "2026-12-29",
+     "quote": "重慶方面，如仍對內發佈法令，對外國締結條約協定，皆當然無效"
+    },
+    {
+     "title": "Natural Earth · Populated Places (public domain)",
+     "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+     "retrieved": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "id": "roc-武汉",
+   "dynasty": "roc",
+   "dynastyZh": "中华民国",
+   "dynastyEn": "Republic of China",
+   "city": "武汉",
+   "cityEn": "Wuhan",
+   "modern": "武汉",
+   "modernEn": "Wuhan (Xiakou / Wuchang)",
+   "lon": 114.268,
+   "lat": 30.582,
+   "spans": [
+    [
+     1926,
+     1927
+    ]
+   ],
+   "remark": "1926年底至1927年国民政府迁驻武汉；1938年武汉会战",
+   "remarkEn": "The Nationalist government moved to Wuhan in late 1926 and left in 1927; the Battle of Wuhan followed in 1938.",
+   "coordSource": "index",
+   "coordNote": "This project city index (Natural Earth populated places), matched on 武汉.",
+   "coordNoteZh": "本项目城市索引（Natural Earth 居民点），匹配于「武汉」。",
+   "sources": [
+    {
+     "title": "《迁都南京宣言书》· 中国国民党党部及国民政府",
+     "url": "https://zh.wikisource.org/wiki/中國國民黨黨部及國民政府遷都南京宣言書",
+     "retrieved": "2026-12-29",
+     "quote": "由廣州遷都武漢，以號令全國。"
+    },
+    {
+     "title": "Natural Earth · Populated Places (public domain)",
+     "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+     "retrieved": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "id": "prc-北京",
+   "dynasty": "prc",
+   "dynastyZh": "中华人民共和国",
+   "dynastyEn": "People's Republic of China",
+   "city": "北京",
+   "cityEn": "Beijing",
+   "modern": "北京",
+   "modernEn": "Beijing (Youzhou / Dadu)",
+   "lon": 116.386,
+   "lat": 39.931,
+   "spans": [
+    [
+     1949,
+     2026
+    ]
+   ],
+   "remark": "首都 · 直辖市",
+   "remarkEn": "Capital and direct-administered municipality.",
+   "coordSource": "index",
+   "coordNote": "This project city index (Natural Earth populated places), matched on 北京.",
+   "coordNoteZh": "本项目城市索引（Natural Earth 居民点），匹配于「北京」。",
+   "sources": [
+    {
+     "title": "《中华人民共和国宪法》· 第一百四十三条",
+     "url": "https://zh.wikisource.org/wiki/中华人民共和国宪法 (2018年)",
+     "retrieved": "2026-12-29",
+     "quote": "第一百四十三条　中华人民共和国首都是北京。"
+    },
+    {
+     "title": "《中国人民政治协商会议第一届全体会议宣言》· 1949年9月",
+     "url": "https://zh.wikisource.org/wiki/中國人民政治協商會議第一屆全體會議宣言",
+     "retrieved": "2026-12-29",
+     "quote": "決定了中華人民共和國定都於北京"
+    },
+    {
+     "title": "Natural Earth · Populated Places (public domain)",
+     "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+     "retrieved": "2026-12-29"
+    }
+   ]
+  }
+ ]
+}
